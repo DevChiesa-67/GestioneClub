@@ -6,6 +6,7 @@ import {
   BookOpen,
   ChevronDown,
   ClipboardCheck,
+  Copy,
   Dumbbell,
   FileDown,
   FileUp,
@@ -29,7 +30,11 @@ import ScaricaTemplateAllenamentiModal from "@/components/allenamenti/ScaricaTem
 import PdfPreviewModal from "@/components/allenamenti/PdfPreviewModal";
 import DettaglioLavoroModal from "@/components/allenamenti/DettaglioLavoroModal";
 import { generaPdfAllenamento, scaricaPdfAllenamento } from "@/lib/pdf-allenamento";
-import { eliminaAllenamentiInBlocco } from "@/app/(dashboard)/allenamenti/[id]/actions";
+import {
+  duplicaSettimanaAllenamenti,
+  eliminaAllenamentiInBlocco,
+  type ModificaSedutaCopia,
+} from "@/app/(dashboard)/allenamenti/[id]/actions";
 import {
   leggiFiltriAllenamenti,
   salvaFiltriAllenamenti,
@@ -262,6 +267,46 @@ function fineSettimanaISO() {
   return inizio.toISOString().slice(0, 10);
 }
 
+function spostaDataISO(dataIso: string, giorni: number) {
+  const data = new Date(`${dataIso}T12:00:00`);
+  data.setDate(data.getDate() + giorni);
+  return data.toISOString().slice(0, 10);
+}
+
+function valoreSettimanaDaLunedi(lunediIso: string) {
+  const lunedi = new Date(`${lunediIso}T12:00:00Z`);
+  const giovedi = new Date(lunedi);
+  giovedi.setUTCDate(giovedi.getUTCDate() + 3);
+  const annoIso = giovedi.getUTCFullYear();
+  const quattroGennaio = new Date(Date.UTC(annoIso, 0, 4, 12));
+  const giornoQuattroGennaio = quattroGennaio.getUTCDay() || 7;
+  const primoLunedi = new Date(quattroGennaio);
+  primoLunedi.setUTCDate(
+    quattroGennaio.getUTCDate() - giornoQuattroGennaio + 1
+  );
+  const numero =
+    1 +
+    Math.round(
+      (lunedi.getTime() - primoLunedi.getTime()) / (7 * 86_400_000)
+    );
+
+  return `${annoIso}-W${String(numero).padStart(2, "0")}`;
+}
+
+function lunediDaValoreSettimana(settimana: string) {
+  const match = /^(\d{4})-W(\d{2})$/.exec(settimana);
+  if (!match) return "";
+
+  const anno = Number(match[1]);
+  const numero = Number(match[2]);
+  const quattroGennaio = new Date(Date.UTC(anno, 0, 4, 12));
+  const giornoQuattroGennaio = quattroGennaio.getUTCDay() || 7;
+  quattroGennaio.setUTCDate(
+    quattroGennaio.getUTCDate() - giornoQuattroGennaio + 1 + (numero - 1) * 7
+  );
+  return quattroGennaio.toISOString().slice(0, 10);
+}
+
 function formattaData(data: string) {
   return new Intl.DateTimeFormat("it-IT", {
     weekday: "long",
@@ -482,6 +527,34 @@ function TabellaLavoriPalestra({
   );
 }
 
+function CampoNumeroCopia({
+  label,
+  value,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  value: number | null;
+  disabled: boolean;
+  onChange: (value: number | null) => void;
+}) {
+  return (
+    <label className="text-xs text-zinc-500">
+      {label}
+      <input
+        type="number"
+        min={0}
+        value={value ?? ""}
+        onChange={(event) =>
+          onChange(event.target.value ? Number(event.target.value) : null)
+        }
+        disabled={disabled}
+        className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-2 text-sm text-white outline-none"
+      />
+    </label>
+  );
+}
+
 export default function Page() {
   const [vista, setVista] = useState<Vista>("riepilogo");
   const [allenamenti, setAllenamenti] = useState<Allenamento[]>([]);
@@ -523,6 +596,23 @@ export default function Page() {
   const [openRegistraPresenze, setOpenRegistraPresenze] = useState(false);
   const [openImportaExcel, setOpenImportaExcel] = useState(false);
   const [openScaricaTemplate, setOpenScaricaTemplate] = useState(false);
+  const [confermaCopiaSettimana, setConfermaCopiaSettimana] = useState(false);
+  const [copiandoSettimana, setCopiandoSettimana] = useState(false);
+  const [esitoCopiaSettimana, setEsitoCopiaSettimana] = useState<string | null>(
+    null
+  );
+  const [settimanaSorgenteCopia, setSettimanaSorgenteCopia] = useState(() =>
+    valoreSettimanaDaLunedi(spostaDataISO(inizioSettimanaISO(), -7))
+  );
+  const [settimanaDestinazioneCopia, setSettimanaDestinazioneCopia] = useState(
+    () => valoreSettimanaDaLunedi(inizioSettimanaISO())
+  );
+  const [modificheCopiaSettimana, setModificheCopiaSettimana] = useState<
+    Record<string, ModificaSedutaCopia>
+  >({});
+  const [seduteCopiaAperte, setSeduteCopiaAperte] = useState<Set<string>>(
+    new Set()
+  );
   const [pdfInAnteprima, setPdfInAnteprima] = useState<{
     doc: Awaited<ReturnType<typeof generaPdfAllenamento>>["doc"];
     blobUrl: string;
@@ -1215,6 +1305,79 @@ export default function Page() {
     }
   }
 
+  function lavoriModificabiliCopia(allenamentoId: string) {
+    return lavori
+      .filter((lavoro) => lavoro.allenamento_id === allenamentoId)
+      .sort((a, b) => (a.ordine ?? 0) - (b.ordine ?? 0))
+      .map((lavoro, index) => ({
+        id: lavoro.id,
+        sezione: lavoro.sezione,
+        descrizione: lavoro.descrizione ?? "",
+        obbiettivo: lavoro.obbiettivo ?? "",
+        tempoLavoro: lavoro.tempo_lavoro,
+        ripetizione: lavoro.ripetizione,
+        tempoRecupero: lavoro.tempo_recupero,
+        tempoTotale: lavoro.tempo_totale,
+        ordine: lavoro.ordine ?? index + 1,
+      }));
+  }
+
+  async function eseguiCopiaSettimana() {
+    if (!isAdmin || copiandoSettimana) return;
+
+    const lunediSorgente = lunediDaValoreSettimana(settimanaSorgenteCopia);
+    const lunediDestinazione = lunediDaValoreSettimana(
+      settimanaDestinazioneCopia
+    );
+
+    if (!lunediSorgente || !lunediDestinazione) {
+      setEsitoCopiaSettimana(
+        "Seleziona la settimana sorgente e quella di destinazione."
+      );
+      return;
+    }
+
+    setCopiandoSettimana(true);
+    setEsitoCopiaSettimana(null);
+
+    try {
+      const esito = await duplicaSettimanaAllenamenti(
+        lunediSorgente,
+        lunediDestinazione,
+        anteprimaCopiaSettimana.map(({ seduta, nuovaData }) =>
+          modificheCopiaSettimana[seduta.id] ?? {
+            allenamentoId: seduta.id,
+            includi: true,
+            dataAllenamento: nuovaData,
+            titolo: seduta.titolo
+              ? seduta.titolo.replace(seduta.data_allenamento, nuovaData)
+              : "",
+            tipoAllenamento: seduta.tipo_allenamento ?? "",
+            oraInizio: seduta.ora_inizio ?? "",
+            oraFine: seduta.ora_fine ?? "",
+            lavori: lavoriModificabiliCopia(seduta.id),
+          }
+        )
+      );
+
+      if (!esito.success) {
+        setEsitoCopiaSettimana(esito.message);
+        return;
+      }
+
+      setConfermaCopiaSettimana(false);
+      await caricaDati();
+    } catch (error) {
+      setEsitoCopiaSettimana(
+        error instanceof Error
+          ? error.message
+          : "Errore durante la copia della settimana."
+      );
+    } finally {
+      setCopiandoSettimana(false);
+    }
+  }
+
   const lavoriPerAllenamento = (allenamentoId: string) => {
     return lavori.filter((lavoro) => lavoro.allenamento_id === allenamentoId);
   };
@@ -1559,6 +1722,61 @@ export default function Page() {
         (a.ora_inizio ?? "").localeCompare(b.ora_inizio ?? "")
       );
   }, [allenamentiOrdinari]);
+
+  const anteprimaCopiaSettimana = useMemo(() => {
+    const lunediSorgente = lunediDaValoreSettimana(settimanaSorgenteCopia);
+    const lunediDestinazione = lunediDaValoreSettimana(
+      settimanaDestinazioneCopia
+    );
+
+    if (!lunediSorgente || !lunediDestinazione) return [];
+
+    const fineSorgente = spostaDataISO(lunediSorgente, 6);
+    const scartoGiorni = Math.round(
+      (new Date(`${lunediDestinazione}T12:00:00`).getTime() -
+        new Date(`${lunediSorgente}T12:00:00`).getTime()) /
+        86_400_000
+    );
+
+    return allenamentiOrdinari
+      .filter(
+        (seduta) =>
+          seduta.data_allenamento >= lunediSorgente &&
+          seduta.data_allenamento <= fineSorgente
+      )
+      .sort(
+        (a, b) =>
+          a.data_allenamento.localeCompare(b.data_allenamento) ||
+          (a.ora_inizio ?? "").localeCompare(b.ora_inizio ?? "")
+      )
+      .map((seduta) => {
+        const nuovaData = spostaDataISO(
+          seduta.data_allenamento,
+          scartoGiorni
+        );
+        const giaPresente = allenamentiOrdinari.some(
+          (esistente) =>
+            esistente.data_allenamento === nuovaData &&
+            String(esistente.tipo_allenamento ?? "").trim().toLowerCase() ===
+              String(seduta.tipo_allenamento ?? "").trim().toLowerCase()
+        );
+
+        return {
+          seduta,
+          nuovaData,
+          giaPresente,
+          numeroLavori: lavori.filter(
+            (lavoro) => lavoro.allenamento_id === seduta.id
+          ).length,
+        };
+      });
+  }, [
+    allenamentiOrdinari,
+    lavori,
+    settimanaDestinazioneCopia,
+    settimanaSorgenteCopia,
+  ]);
+
   const tabButtonStyle = (tab: Vista) =>
     vista === tab
       ? {
@@ -1618,6 +1836,21 @@ export default function Page() {
       >
         <FileDown className="h-4 w-4" />
         Scarica template
+      </button>
+
+      <button
+        type="button"
+        onClick={() => {
+          setEsitoCopiaSettimana(null);
+          setModificheCopiaSettimana({});
+          setSeduteCopiaAperte(new Set());
+          setConfermaCopiaSettimana(true);
+        }}
+        className="inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98]"
+        style={{ borderColor: `${themeColor}55` }}
+      >
+        <Copy className="h-4 w-4" />
+        Copia settimana
       </button>
 
       <button
@@ -1782,6 +2015,23 @@ export default function Page() {
       >
         <Plus className="h-4 w-4" />
         Crea seduta
+      </button>
+      )}
+
+      {isAdmin && (
+      <button
+        type="button"
+        onClick={() => {
+          setEsitoCopiaSettimana(null);
+          setModificheCopiaSettimana({});
+          setSeduteCopiaAperte(new Set());
+          setConfermaCopiaSettimana(true);
+        }}
+        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98] lg:hidden"
+        style={{ borderColor: `${themeColor}55` }}
+      >
+        <Copy className="h-4 w-4" />
+        Copia settimana
       </button>
       )}
     </div>
@@ -3097,7 +3347,7 @@ export default function Page() {
       {confermaEliminazione && selezionatiVisibili.length > 0 && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6">
           <div
-            className="w-full max-w-lg rounded-3xl border bg-[#090909] p-5 shadow-2xl sm:p-6"
+            className="w-full max-w-3xl rounded-3xl border bg-[#090909] p-5 shadow-2xl sm:p-6"
             style={{ borderColor: "#ef444455" }}
           >
             <div className="flex items-start justify-between gap-3">
@@ -3174,6 +3424,500 @@ export default function Page() {
                     Elimina definitivamente
                   </>
                 )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confermaCopiaSettimana && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6">
+          <div
+            className="max-h-[94vh] w-full max-w-[1500px] overflow-y-auto rounded-3xl border bg-[#090909] p-5 shadow-2xl sm:p-6 lg:p-7"
+            style={{ borderColor: `${themeColor}55` }}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-lg font-black text-white">
+                  Copia settimana di allenamento
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">
+                  Scegli la settimana da usare come modello e quella nella
+                  quale replicare le sedute.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setConfermaCopiaSettimana(false)}
+                disabled={copiandoSettimana}
+                className="rounded-xl p-1 text-zinc-500 hover:text-white disabled:opacity-40"
+                aria-label="Chiudi"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-5 grid gap-4 lg:grid-cols-2">
+              <label className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
+                <span className="block text-xs font-black uppercase tracking-wide text-zinc-500">
+                  Settimana da copiare
+                </span>
+                <input
+                  type="week"
+                  value={settimanaSorgenteCopia}
+                  onChange={(event) => {
+                    setSettimanaSorgenteCopia(event.target.value);
+                    setEsitoCopiaSettimana(null);
+                    setModificheCopiaSettimana({});
+                    setSeduteCopiaAperte(new Set());
+                  }}
+                  disabled={copiandoSettimana}
+                  className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 font-bold text-white outline-none"
+                />
+                {lunediDaValoreSettimana(settimanaSorgenteCopia) && (
+                  <span className="mt-2 block text-xs text-zinc-500">
+                    {formatDataITBreve(
+                      lunediDaValoreSettimana(settimanaSorgenteCopia)
+                    )}{" "}
+                    –{" "}
+                    {formatDataITBreve(
+                      spostaDataISO(
+                        lunediDaValoreSettimana(settimanaSorgenteCopia),
+                        6
+                      )
+                    )}
+                  </span>
+                )}
+              </label>
+
+              <label className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
+                <span className="block text-xs font-black uppercase tracking-wide text-zinc-500">
+                  Settimana di destinazione
+                </span>
+                <input
+                  type="week"
+                  value={settimanaDestinazioneCopia}
+                  onChange={(event) => {
+                    setSettimanaDestinazioneCopia(event.target.value);
+                    setEsitoCopiaSettimana(null);
+                    setModificheCopiaSettimana({});
+                    setSeduteCopiaAperte(new Set());
+                  }}
+                  disabled={copiandoSettimana}
+                  className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 font-bold text-white outline-none"
+                />
+                {lunediDaValoreSettimana(settimanaDestinazioneCopia) && (
+                  <span className="mt-2 block text-xs text-zinc-500">
+                    {formatDataITBreve(
+                      lunediDaValoreSettimana(settimanaDestinazioneCopia)
+                    )}{" "}
+                    –{" "}
+                    {formatDataITBreve(
+                      spostaDataISO(
+                        lunediDaValoreSettimana(settimanaDestinazioneCopia),
+                        6
+                      )
+                    )}
+                  </span>
+                )}
+              </label>
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h4 className="font-black text-white">Anteprima settimana</h4>
+                <span className="rounded-full bg-zinc-900 px-2.5 py-1 text-xs font-bold text-zinc-400">
+                  {anteprimaCopiaSettimana.length} sedute
+                </span>
+              </div>
+
+              {settimanaSorgenteCopia === settimanaDestinazioneCopia ? (
+                <p className="mt-3 text-sm text-amber-400">
+                  Scegli due settimane diverse.
+                </p>
+              ) : anteprimaCopiaSettimana.length === 0 ? (
+                <p className="mt-3 text-sm text-zinc-500">
+                  Nessuna seduta ordinaria nella settimana selezionata.
+                </p>
+              ) : (
+                <div className="mt-4 max-h-[60vh] space-y-3 overflow-y-auto pr-1 sm:pr-2">
+                  {anteprimaCopiaSettimana.map(
+                    ({ seduta, nuovaData, numeroLavori }) => {
+                      const modifica = modificheCopiaSettimana[seduta.id] ?? {
+                        allenamentoId: seduta.id,
+                        includi: true,
+                        dataAllenamento: nuovaData,
+                        titolo: seduta.titolo
+                          ? seduta.titolo.replace(seduta.data_allenamento, nuovaData)
+                          : "",
+                        tipoAllenamento: seduta.tipo_allenamento ?? "",
+                        oraInizio: seduta.ora_inizio ?? "",
+                        oraFine: seduta.ora_fine ?? "",
+                        lavori: lavoriModificabiliCopia(seduta.id),
+                      };
+                      const aggiornaModifica = (
+                        campi: Partial<ModificaSedutaCopia>
+                      ) =>
+                        setModificheCopiaSettimana((correnti) => ({
+                          ...correnti,
+                          [seduta.id]: { ...modifica, ...campi },
+                        }));
+                      const aperta = seduteCopiaAperte.has(seduta.id);
+                      const aggiornaLavoroCopia = (
+                        lavoroId: string,
+                        campi: Partial<ModificaSedutaCopia["lavori"][number]>
+                      ) =>
+                        aggiornaModifica({
+                          lavori: modifica.lavori.map((lavoro) =>
+                            lavoro.id === lavoroId
+                              ? { ...lavoro, ...campi }
+                              : lavoro
+                          ),
+                        });
+                      const rangeOrarioLavoro = (indice: number) => {
+                        if (!modifica.oraInizio) return null;
+                        const [ore, minuti] = modifica.oraInizio
+                          .split(":")
+                          .map(Number);
+                        const precedenti = modifica.lavori
+                          .slice(0, indice)
+                          .reduce(
+                            (totale, lavoro) =>
+                              totale + (lavoro.tempoTotale ?? 0),
+                            0
+                          );
+                        const inizio = ore * 60 + minuti + precedenti;
+                        const fine =
+                          inizio +
+                          (modifica.lavori[indice]?.tempoTotale ?? 0);
+                        const formatta = (totale: number) =>
+                          `${String(Math.floor(totale / 60) % 24).padStart(
+                            2,
+                            "0"
+                          )}:${String(totale % 60).padStart(2, "0")}`;
+                        return `${formatta(inizio)}–${formatta(fine)}`;
+                      };
+
+                      return (
+                      <div
+                        key={seduta.id}
+                        className={`rounded-xl border p-3 ${
+                          modifica.includi
+                            ? "border-zinc-800 bg-zinc-900/60"
+                            : "border-zinc-800/60 bg-zinc-950/50 opacity-60"
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <label className="flex cursor-pointer items-center gap-2 text-sm font-bold text-white">
+                            <input
+                              type="checkbox"
+                              checked={modifica.includi}
+                              onChange={(event) =>
+                                aggiornaModifica({ includi: event.target.checked })
+                              }
+                              className="h-4 w-4 accent-red-600"
+                            />
+                            Copia seduta
+                          </label>
+                          <span className="text-xs text-zinc-500">
+                            {numeroLavori} lavori · origine{" "}
+                            <span className="capitalize">
+                              {formattaData(seduta.data_allenamento)}
+                            </span>
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSeduteCopiaAperte((correnti) => {
+                              const prossime = new Set(correnti);
+                              if (prossime.has(seduta.id)) {
+                                prossime.delete(seduta.id);
+                              } else {
+                                prossime.add(seduta.id);
+                              }
+                              return prossime;
+                            })
+                          }
+                          className="mt-3 flex w-full items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-left"
+                        >
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm font-black text-white">
+                              {modifica.titolo ||
+                                modifica.tipoAllenamento ||
+                                "Allenamento"}
+                            </span>
+                            <span className="mt-0.5 block text-xs capitalize text-zinc-500">
+                              {formattaData(modifica.dataAllenamento)} ·{" "}
+                              {modifica.oraInizio || "orario da definire"}
+                            </span>
+                          </span>
+                          <ChevronDown
+                            className={`h-5 w-5 shrink-0 text-zinc-500 transition ${
+                              aperta ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+
+                        {aperta && (
+                          <>
+                        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                          <label className="text-xs text-zinc-500 sm:col-span-2 xl:col-span-4">
+                            Titolo
+                            <input
+                              type="text"
+                              value={modifica.titolo}
+                              onChange={(event) =>
+                                aggiornaModifica({ titolo: event.target.value })
+                              }
+                              disabled={!modifica.includi}
+                              className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none"
+                            />
+                          </label>
+                          <label className="text-xs text-zinc-500">
+                            Data di destinazione
+                            <input
+                              type="date"
+                              value={modifica.dataAllenamento}
+                              min={lunediDaValoreSettimana(settimanaDestinazioneCopia)}
+                              max={spostaDataISO(lunediDaValoreSettimana(settimanaDestinazioneCopia), 6)}
+                              onChange={(event) =>
+                                aggiornaModifica({ dataAllenamento: event.target.value })
+                              }
+                              disabled={!modifica.includi}
+                              className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none"
+                            />
+                          </label>
+                          <label className="text-xs text-zinc-500">
+                            Tipo
+                            <select
+                              value={modifica.tipoAllenamento}
+                              onChange={(event) =>
+                                aggiornaModifica({ tipoAllenamento: event.target.value })
+                              }
+                              disabled={!modifica.includi}
+                              className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none"
+                            >
+                              <option value="Seduta Mattutina">Seduta Mattutina</option>
+                              <option value="Seduta Serale">Seduta Serale</option>
+                            </select>
+                          </label>
+                          <label className="text-xs text-zinc-500">
+                            Ora inizio
+                            <input
+                              type="time"
+                              value={modifica.oraInizio}
+                              onChange={(event) =>
+                                aggiornaModifica({ oraInizio: event.target.value })
+                              }
+                              disabled={!modifica.includi}
+                              className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none"
+                            />
+                          </label>
+                          <label className="text-xs text-zinc-500">
+                            Ora fine
+                            <input
+                              type="time"
+                              value={modifica.oraFine}
+                              onChange={(event) =>
+                                aggiornaModifica({ oraFine: event.target.value })
+                              }
+                              disabled={!modifica.includi}
+                              className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none"
+                            />
+                          </label>
+                        </div>
+
+                        <div className="mt-4 border-t border-zinc-800 pt-4">
+                          <div className="mb-3 flex items-center justify-between gap-3">
+                            <h5 className="text-sm font-black text-white">
+                              Esercizi della seduta
+                            </h5>
+                            <span className="text-xs text-zinc-500">
+                              {modifica.lavori.length} lavori
+                            </span>
+                          </div>
+
+                          {modifica.lavori.length === 0 ? (
+                            <p className="text-sm text-zinc-500">
+                              Nessun esercizio inserito.
+                            </p>
+                          ) : (
+                            <div className="grid gap-3 xl:grid-cols-2">
+                              {modifica.lavori.map((lavoro, indice) => (
+                                <div
+                                  key={lavoro.id}
+                                  className="rounded-xl border border-zinc-800 bg-black/30 p-3"
+                                >
+                                  <div className="flex items-center justify-between gap-3">
+                                    <p className="text-xs font-black uppercase tracking-wide text-zinc-400">
+                                      #{indice + 1} · {lavoro.sezione || "Senza sezione"}
+                                    </p>
+                                    <span className="text-xs font-bold text-zinc-500">
+                                      {rangeOrarioLavoro(indice) || "Orario da definire"}
+                                    </span>
+                                  </div>
+
+                                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                                    <label className="text-xs text-zinc-500">
+                                      Sezione
+                                      <input
+                                        type="text"
+                                        value={lavoro.sezione}
+                                        onChange={(event) =>
+                                          aggiornaLavoroCopia(lavoro.id, {
+                                            sezione: event.target.value,
+                                          })
+                                        }
+                                        disabled={!modifica.includi}
+                                        className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none"
+                                      />
+                                    </label>
+                                    <label className="text-xs text-zinc-500">
+                                      Obiettivo
+                                      <input
+                                        type="text"
+                                        value={lavoro.obbiettivo}
+                                        onChange={(event) =>
+                                          aggiornaLavoroCopia(lavoro.id, {
+                                            obbiettivo: event.target.value,
+                                          })
+                                        }
+                                        disabled={!modifica.includi}
+                                        className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none"
+                                      />
+                                    </label>
+                                    <label className="text-xs text-zinc-500 sm:col-span-2">
+                                      Descrizione
+                                      <textarea
+                                        value={lavoro.descrizione}
+                                        onChange={(event) =>
+                                          aggiornaLavoroCopia(lavoro.id, {
+                                            descrizione: event.target.value,
+                                          })
+                                        }
+                                        disabled={!modifica.includi}
+                                        rows={2}
+                                        className="mt-1 w-full resize-y rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none"
+                                      />
+                                    </label>
+                                  </div>
+
+                                  <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                                    <CampoNumeroCopia
+                                      label="Lavoro"
+                                      value={lavoro.tempoLavoro}
+                                      disabled={!modifica.includi}
+                                      onChange={(value) =>
+                                        aggiornaLavoroCopia(lavoro.id, {
+                                          tempoLavoro: value,
+                                        })
+                                      }
+                                    />
+                                    <CampoNumeroCopia
+                                      label="Ripetizioni"
+                                      value={lavoro.ripetizione}
+                                      disabled={!modifica.includi}
+                                      onChange={(value) =>
+                                        aggiornaLavoroCopia(lavoro.id, {
+                                          ripetizione: value,
+                                        })
+                                      }
+                                    />
+                                    <CampoNumeroCopia
+                                      label="Recupero"
+                                      value={lavoro.tempoRecupero}
+                                      disabled={!modifica.includi}
+                                      onChange={(value) =>
+                                        aggiornaLavoroCopia(lavoro.id, {
+                                          tempoRecupero: value,
+                                        })
+                                      }
+                                    />
+                                    <CampoNumeroCopia
+                                      label="Totale"
+                                      value={lavoro.tempoTotale}
+                                      disabled={!modifica.includi}
+                                      onChange={(value) =>
+                                        aggiornaLavoroCopia(lavoro.id, {
+                                          tempoTotale: value,
+                                        })
+                                      }
+                                    />
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        {allenamentiOrdinari.some(
+                          (esistente) =>
+                            esistente.data_allenamento ===
+                              modifica.dataAllenamento &&
+                            String(esistente.tipo_allenamento ?? "")
+                              .trim()
+                              .toLowerCase() ===
+                              modifica.tipoAllenamento.trim().toLowerCase()
+                        ) && modifica.includi && (
+                          <p className="mt-2 text-xs font-bold text-amber-400">
+                            Alla data proposta esiste già una seduta dello stesso
+                            tipo: verrà saltata se non la modifichi.
+                          </p>
+                        )}
+                          </>
+                        )}
+                      </div>
+                      );
+                    }
+                  )}
+                </div>
+              )}
+            </div>
+
+            <p className="mt-3 text-xs leading-5 text-zinc-500">
+              Verranno copiati giorni, orari, dettagli e lavori. Presenze e
+              sedute palestra restano escluse.
+            </p>
+
+            {esitoCopiaSettimana && (
+              <p className="mt-3 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
+                {esitoCopiaSettimana}
+              </p>
+            )}
+
+            <div className="sticky bottom-0 z-10 -mx-5 -mb-5 mt-5 flex flex-col-reverse gap-2 border-t border-zinc-800 bg-[#090909]/95 px-5 py-4 backdrop-blur sm:-mx-6 sm:-mb-6 sm:flex-row sm:justify-end sm:px-6 lg:-mx-7 lg:-mb-7 lg:px-7">
+              <button
+                type="button"
+                onClick={() => setConfermaCopiaSettimana(false)}
+                disabled={copiandoSettimana}
+                className="rounded-xl bg-zinc-900 px-4 py-2 text-sm font-bold text-zinc-300 hover:text-white disabled:opacity-40"
+              >
+                Annulla
+              </button>
+              <button
+                type="button"
+                onClick={() => void eseguiCopiaSettimana()}
+                disabled={
+                  copiandoSettimana ||
+                  anteprimaCopiaSettimana.length === 0 ||
+                  settimanaSorgenteCopia === settimanaDestinazioneCopia ||
+                  anteprimaCopiaSettimana.every(
+                    ({ seduta }) =>
+                      modificheCopiaSettimana[seduta.id]?.includi === false
+                  )
+                }
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-black text-white transition hover:brightness-110 disabled:opacity-60"
+                style={{ backgroundColor: themeColor }}
+              >
+                {copiandoSettimana ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+                {copiandoSettimana ? "Copia in corso…" : "Conferma"}
               </button>
             </div>
           </div>

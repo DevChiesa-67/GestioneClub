@@ -47,6 +47,45 @@ type ActionResult = {
   message: string;
 };
 
+type DuplicaSettimanaResult = ActionResult & {
+  create: number;
+  ignorate: number;
+};
+
+export type ModificaSedutaCopia = {
+  allenamentoId: string;
+  includi: boolean;
+  dataAllenamento: string;
+  titolo: string;
+  tipoAllenamento: string;
+  oraInizio: string;
+  oraFine: string;
+  lavori: ModificaLavoroCopia[];
+};
+
+export type ModificaLavoroCopia = {
+  id: string;
+  sezione: string;
+  descrizione: string;
+  obbiettivo: string;
+  tempoLavoro: number | null;
+  ripetizione: number | null;
+  tempoRecupero: number | null;
+  tempoTotale: number | null;
+  ordine: number;
+};
+
+function dataIsoValida(value: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !Number.isNaN(new Date(`${value}T12:00:00Z`).getTime());
+}
+
+function spostaDataIso(value: string, giorni: number) {
+  const data = new Date(`${value}T12:00:00Z`);
+  data.setUTCDate(data.getUTCDate() + giorni);
+  return data.toISOString().slice(0, 10);
+}
+
 async function getContestoAdmin() {
   const supabase = await createClient();
 
@@ -74,9 +113,263 @@ async function getContestoAdmin() {
 
   return {
     supabase,
+    userId: user.id,
     clubId: profilo.last_club_id as string,
     squadraId: profilo.last_squadra_id as string | null,
   };
+}
+
+/**
+ * Replica le sedute ordinarie tra due settimane scelte dall'utente.
+ * Presenze e cicli palestra restano esclusi; le sedute gia'
+ * presenti con la stessa coppia data/tipo vengono lasciate inalterate.
+ */
+export async function duplicaSettimanaAllenamenti(
+  lunediSorgente: string,
+  lunediDestinazione: string,
+  modifiche: ModificaSedutaCopia[] = []
+): Promise<DuplicaSettimanaResult> {
+  const creati: string[] = [];
+
+  try {
+    if (!dataIsoValida(lunediSorgente) || !dataIsoValida(lunediDestinazione)) {
+      throw new Error("Seleziona due settimane valide.");
+    }
+
+    if (lunediSorgente === lunediDestinazione) {
+      throw new Error("La settimana da copiare e quella di destinazione devono essere diverse.");
+    }
+
+    const { supabase, userId, clubId, squadraId } = await getContestoAdmin();
+
+    if (!squadraId) {
+      throw new Error("Nessuna squadra attiva selezionata.");
+    }
+
+    const fineSorgente = spostaDataIso(lunediSorgente, 6);
+    const fineDestinazione = spostaDataIso(lunediDestinazione, 6);
+    const giorniSpostamento = Math.round(
+      (new Date(`${lunediDestinazione}T12:00:00Z`).getTime() -
+        new Date(`${lunediSorgente}T12:00:00Z`).getTime()) /
+        86_400_000
+    );
+    const modifichePerId = new Map(
+      modifiche.map((modifica) => [modifica.allenamentoId, modifica])
+    );
+
+    const { data: sorgenteRaw, error: sorgenteError } = await supabase
+      .from("allenamenti")
+      .select(
+        "id,titolo,tipo_allenamento,data_allenamento,ora_inizio,ora_fine,luogo,obiettivo,note,durata_minuti,stato"
+      )
+      .eq("club_id", clubId)
+      .eq("squadra_id", squadraId)
+      .gte("data_allenamento", lunediSorgente)
+      .lte("data_allenamento", fineSorgente)
+      .order("data_allenamento", { ascending: true });
+
+    if (sorgenteError) throw sorgenteError;
+
+    const sorgenti = (sorgenteRaw ?? []).filter(
+      (seduta) =>
+        String(seduta.tipo_allenamento ?? "").trim().toLowerCase() !==
+        "palestra"
+    );
+
+    if (sorgenti.length === 0) {
+      return {
+        success: false,
+        create: 0,
+        ignorate: 0,
+        message: "Nessuna seduta trovata nella settimana precedente.",
+      };
+    }
+
+    const { data: destinazione, error: destinazioneError } = await supabase
+      .from("allenamenti")
+      .select("data_allenamento,tipo_allenamento")
+      .eq("club_id", clubId)
+      .eq("squadra_id", squadraId)
+      .gte("data_allenamento", lunediDestinazione)
+      .lte("data_allenamento", fineDestinazione);
+
+    if (destinazioneError) throw destinazioneError;
+
+    const chiaviEsistenti = new Set(
+      (destinazione ?? []).map(
+        (seduta) =>
+          `${seduta.data_allenamento}|${String(
+            seduta.tipo_allenamento ?? ""
+          ).trim().toLowerCase()}`
+      )
+    );
+
+    let ignorate = 0;
+
+    for (const seduta of sorgenti) {
+      const modifica = modifichePerId.get(seduta.id);
+      if (modifica && !modifica.includi) continue;
+
+      const nuovaData =
+        modifica?.dataAllenamento ||
+        spostaDataIso(seduta.data_allenamento, giorniSpostamento);
+      if (
+        !dataIsoValida(nuovaData) ||
+        nuovaData < lunediDestinazione ||
+        nuovaData > fineDestinazione
+      ) {
+        throw new Error(
+          "Le date modificate devono restare nella settimana di destinazione."
+        );
+      }
+
+      const nuovoTipo =
+        modifica?.tipoAllenamento.trim() || seduta.tipo_allenamento;
+      const chiave = `${nuovaData}|${String(
+        nuovoTipo ?? ""
+      ).trim().toLowerCase()}`;
+
+      if (chiaviEsistenti.has(chiave)) {
+        ignorate += 1;
+        continue;
+      }
+
+      const titolo = modifica
+        ? modifica.titolo.trim() || null
+        : seduta.titolo
+          ? seduta.titolo.replace(seduta.data_allenamento, nuovaData)
+          : null;
+
+      const { data: nuovaSeduta, error: insertSedutaError } = await supabase
+        .from("allenamenti")
+        .insert({
+          club_id: clubId,
+          squadra_id: squadraId,
+          titolo,
+          tipo_allenamento: nuovoTipo,
+          data_allenamento: nuovaData,
+          ora_inizio: modifica ? modifica.oraInizio || null : seduta.ora_inizio,
+          ora_fine: modifica ? modifica.oraFine || null : seduta.ora_fine,
+          luogo: seduta.luogo,
+          obiettivo: seduta.obiettivo,
+          note: seduta.note,
+          durata_minuti: seduta.durata_minuti,
+          stato: seduta.stato || "bozza",
+          created_by: userId,
+        })
+        .select("id")
+        .single();
+
+      if (insertSedutaError || !nuovaSeduta?.id) {
+        throw insertSedutaError ?? new Error("Creazione seduta non riuscita.");
+      }
+
+      creati.push(nuovaSeduta.id);
+      chiaviEsistenti.add(chiave);
+
+      const { data: lavoriSorgente, error: lavoriError } = await supabase
+        .from("lavori_allenamento")
+        .select("*")
+        .eq("allenamento_id", seduta.id)
+        .order("ordine", { ascending: true });
+
+      if (lavoriError) throw lavoriError;
+
+      if (lavoriSorgente?.length) {
+        const gruppi = new Map<string, string>();
+        const modificheLavori = new Map(
+          (modifica?.lavori ?? []).map((lavoro) => [lavoro.id, lavoro])
+        );
+        const copie = lavoriSorgente.map((lavoro) => {
+          const {
+            id: _id,
+            allenamento_id: _allenamentoId,
+            created_at: _createdAt,
+            updated_at: _updatedAt,
+            ...campi
+          } = lavoro;
+          void _id;
+          void _allenamentoId;
+          void _createdAt;
+          void _updatedAt;
+
+          let gruppo = lavoro.gruppo_contemporaneo as string | null;
+          if (gruppo) {
+            if (!gruppi.has(gruppo)) gruppi.set(gruppo, crypto.randomUUID());
+            gruppo = gruppi.get(gruppo) ?? null;
+          }
+
+          const modificaLavoro = modificheLavori.get(lavoro.id);
+
+          return {
+            ...campi,
+            allenamento_id: nuovaSeduta.id,
+            gruppo_contemporaneo: gruppo,
+            ...(modificaLavoro
+              ? {
+                  sezione: modificaLavoro.sezione,
+                  descrizione: modificaLavoro.descrizione || null,
+                  obbiettivo: modificaLavoro.obbiettivo || null,
+                  tempo_lavoro: modificaLavoro.tempoLavoro,
+                  ripetizione: modificaLavoro.ripetizione,
+                  tempo_recupero: modificaLavoro.tempoRecupero,
+                  tempo_totale: modificaLavoro.tempoTotale,
+                  ordine: modificaLavoro.ordine,
+                }
+              : {}),
+          };
+        });
+
+        const { error: insertLavoriError } = await supabase
+          .from("lavori_allenamento")
+          .insert(copie);
+
+        if (insertLavoriError) throw insertLavoriError;
+
+        const gruppiContati = new Set<string>();
+        const durataAggiornata = copie.reduce((totale, lavoro) => {
+          const gruppo = lavoro.gruppo_contemporaneo as string | null;
+          if (gruppo) {
+            if (gruppiContati.has(gruppo)) return totale;
+            gruppiContati.add(gruppo);
+          }
+          return totale + Number(lavoro.tempo_totale ?? 0);
+        }, 0);
+
+        const { error: durataError } = await supabase
+          .from("allenamenti")
+          .update({ durata_minuti: durataAggiornata })
+          .eq("id", nuovaSeduta.id)
+          .eq("club_id", clubId);
+
+        if (durataError) throw durataError;
+      }
+    }
+
+    revalidatePath("/allenamenti");
+
+    return {
+      success: true,
+      create: creati.length,
+      ignorate,
+      message: `${creati.length} sedute copiate.${
+        ignorate > 0 ? ` ${ignorate} gia' presenti e non duplicate.` : ""
+      }`,
+    };
+  } catch (error) {
+    if (creati.length > 0) {
+      const { supabase } = await getContestoAdmin();
+      await supabase.from("lavori_allenamento").delete().in("allenamento_id", creati);
+      await supabase.from("allenamenti").delete().in("id", creati);
+    }
+
+    return {
+      success: false,
+      create: 0,
+      ignorate: 0,
+      message: error instanceof Error ? error.message : "Errore durante la copia.",
+    };
+  }
 }
 
 export async function aggiornaAllenamento(
