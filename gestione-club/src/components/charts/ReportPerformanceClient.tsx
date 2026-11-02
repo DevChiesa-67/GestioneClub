@@ -24,16 +24,13 @@ export type StatoPresenzaDb =
 
 type TipoSeduta = "tutte" | "allenamento" | "partita";
 
-/*
- * Una riga per (giocatore, giornata). Le assenze non registrate vengono
- * dedotte dalla rosa attiva e arrivano qui con registrata = false: sono
- * quelle che tengono onesto il denominatore della percentuale.
- */
+/* Una riga per (giocatore, giornata), con indicazione se è salvata nel DB. */
 export type GiocatoreAnagrafica = {
   id: string;
   nome: string | null;
   cognome: string | null;
   foto_url: string | null;
+  accademia: boolean;
 };
 
 export type PresenzaRow = {
@@ -659,20 +656,22 @@ export type StatistichePresenze = {
 export function calcolaStatistichePresenze(
   presenze: PresenzaRow[]
 ): StatistichePresenze {
+  // Le righe dedotte sono giornate senza registrazione: non sono rilevazioni.
+  const presenzeRegistrate = presenze.filter((presenza) => presenza.registrata);
   const totalePerStato = {} as Record<StatoPresenzaDb, number>;
 
   for (const stato of STATI) {
     totalePerStato[stato.key] = 0;
   }
 
-  for (const row of presenze) {
+  for (const row of presenzeRegistrate) {
     totalePerStato[row.stato] = (totalePerStato[row.stato] ?? 0) + 1;
   }
 
   // Raggruppato per data E per stato, in modo che l'istogramma possa
   // mostrare ogni colonna segmentata per colore (o isolare un solo stato
   // quando l'utente filtra da una card).
-  const grouped = presenze.reduce<
+  const grouped = presenzeRegistrate.reduce<
     Record<string, { totale: number; perStato: Record<StatoPresenzaDb, number> }>
   >((acc, presenza) => {
     const data = presenza.data;
@@ -705,20 +704,17 @@ export function calcolaStatistichePresenze(
     .sort((a, b) => b.totale - a.totale);
 
   const mesi = new Set<string>();
-  presenze.forEach((presenza) => {
+  presenzeRegistrate.forEach((presenza) => {
     if (presenza.data) mesi.add(presenza.data.slice(0, 7));
   });
   const mesiDisponibili = Array.from(mesi).sort();
 
-  const totalePresenze = presenze.filter((p) => isPresente(p.stato)).length;
+  const totalePresenze = presenzeRegistrate.filter((p) =>
+    isPresente(p.stato)
+  ).length;
 
-  /*
-   * Il denominatore e' rosa attiva x giornate di allenamento: le righe
-   * dedotte (assenze mai registrate) sono gia' incluse in "presenze",
-   * quindi la percentuale resta veritiera anche senza pre-inserire le
-   * assenze nel database.
-   */
-  const totaleRilevazioni = presenze.length;
+  // Il denominatore comprende solo gli stati salvati esplicitamente.
+  const totaleRilevazioni = presenzeRegistrate.length;
 
   const percentualePresenza =
     totaleRilevazioni > 0

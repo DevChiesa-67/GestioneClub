@@ -128,7 +128,7 @@ export default async function Page() {
 
   let giocatoriQuery = supabase
     .from("giocatori")
-    .select("id, id_atleta, nome, cognome, foto_url")
+    .select("id, id_atleta, nome, cognome, foto_url, accademia")
     .eq("club_id", profilo.last_club_id)
     .order("cognome", { ascending: true })
     .order("nome", { ascending: true });

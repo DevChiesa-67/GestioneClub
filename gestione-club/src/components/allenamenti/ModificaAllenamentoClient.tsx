@@ -803,7 +803,7 @@ export default function ModificaAllenamentoClient({
       </div>
 
       <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-5 sm:p-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4">
           <div className="min-w-0">
             <h2 className="text-lg font-black text-white">
               Lavori ({lavori.length}) · {minutiTotali} min totali
@@ -816,15 +816,6 @@ export default function ModificaAllenamentoClient({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={aggiungiLavoro}
-            className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:opacity-90"
-            style={{ backgroundColor: themeColor }}
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Aggiungi lavoro
-          </button>
         </div>
 
         <div className="space-y-4">
@@ -1501,6 +1492,16 @@ export default function ModificaAllenamentoClient({
               </div>
             );
           })}
+
+          <button
+            type="button"
+            onClick={aggiungiLavoro}
+            className="inline-flex w-fit items-center gap-2 self-start rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
+            style={{ backgroundColor: themeColor }}
+          >
+            <Plus className="h-4 w-4" />
+            Aggiungi lavoro
+          </button>
         </div>
       </div>
 

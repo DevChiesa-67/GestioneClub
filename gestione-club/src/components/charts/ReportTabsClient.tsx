@@ -91,6 +91,7 @@ type Giocatore = {
   nome: string | null;
   cognome: string | null;
   foto_url: string | null;
+  accademia: boolean;
 };
 
 /*
@@ -582,29 +583,56 @@ export default function ReportTabsClient({
      * vedere tutti gli stati uno accanto all'altro.
      */
     const dateMatrice = Array.from(
-      new Set(presenzeRows.map((riga) => riga.data))
+      new Set(
+        presenzeRows
+          .filter((riga) => riga.registrata)
+          .map((riga) => riga.data)
+      )
     ).sort();
 
-    const statoPerChiave = new Map(
+    const rigaPerChiave = new Map(
       presenzeRows.map((riga) => [
         `${riga.giocatore_id}|${riga.data}`,
-        riga.stato,
+        riga,
       ])
     );
-
-    const idGiocatoriConPresenze = Array.from(
-      new Set(presenzeRows.map((riga) => riga.giocatore_id))
-    ).sort((a, b) =>
-      (nomiGiocatori.get(a) ?? "").localeCompare(nomiGiocatori.get(b) ?? "")
+    const giocatoriPerId = new Map(
+      giocatori.map((giocatore) => [giocatore.id, giocatore])
     );
+    const giocatoriNelFiltro = giocatori.filter(
+      (giocatore) =>
+        giocatoreIds.length === 0 || giocatoreIds.includes(giocatore.id)
+    );
+    const idGiocatoriConPresenze = Array.from(
+      new Set([
+        ...giocatoriNelFiltro.map((giocatore) => giocatore.id),
+        ...presenzeRows.map((riga) => riga.giocatore_id),
+      ])
+    ).sort((a, b) => {
+      const accademiaA = giocatoriPerId.get(a)?.accademia ?? false;
+      const accademiaB = giocatoriPerId.get(b)?.accademia ?? false;
+      if (accademiaA !== accademiaB) return accademiaA ? -1 : 1;
+
+      return (nomiGiocatori.get(a) ?? "").localeCompare(
+        nomiGiocatori.get(b) ?? "",
+        "it",
+        { sensitivity: "base" }
+      );
+    });
 
     const matricePresenze = {
       date: dateMatrice.map((data) => formatDataIT(data).slice(0, 5)),
       righe: idGiocatoriConPresenze.map((giocatoreId) => {
         const celle = dateMatrice.map((data) => {
-          const stato = statoPerChiave.get(`${giocatoreId}|${data}`);
+          const riga = rigaPerChiave.get(`${giocatoreId}|${data}`);
+          const stato = riga?.registrata ? riga.stato : null;
 
-          if (!stato) return null;
+          if (!stato) {
+            return {
+              sigla: "-",
+              colore: [229, 231, 235] as [number, number, number],
+            };
+          }
 
           const info = STATI.find((voce) => voce.key === stato);
 
@@ -613,17 +641,19 @@ export default function ReportTabsClient({
           return { sigla: info.label, colore: hexToRgb(info.color) };
         });
 
-        const presenze = dateMatrice.filter((data) => {
-          const stato = statoPerChiave.get(`${giocatoreId}|${data}`);
-
-          return stato ? isPresente(stato) : false;
-        }).length;
+        const giornateRegistrate = presenzeRows.filter(
+          (riga) => riga.giocatore_id === giocatoreId && riga.registrata
+        );
+        const presenze = giornateRegistrate.filter((riga) =>
+          isPresente(riga.stato)
+        ).length;
 
         return {
           giocatore: nomiGiocatori.get(giocatoreId) ?? "Giocatore non in rosa",
+          accademia: giocatoriPerId.get(giocatoreId)?.accademia ?? false,
           celle,
           presenze,
-          giornate: dateMatrice.length,
+          giornate: giornateRegistrate.length,
         };
       }),
     };

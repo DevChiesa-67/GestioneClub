@@ -609,6 +609,7 @@ export type CellaMatricePresenzePdf = {
 
 export type RigaMatricePresenzePdf = {
   giocatore: string;
+  accademia: boolean;
   /** Stessa lunghezza (e stesso ordine) di `MatricePresenzePdf.date`. */
   celle: CellaMatricePresenzePdf[];
   presenze: number;
@@ -820,17 +821,45 @@ export async function generaPdfPresenze(
       );
       startY += 3;
 
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7);
+      doc.setTextColor(90, 90, 90);
+      doc.text(
+        "- = presenza non registrata; esclusa dai conteggi. I totali mostrano presenti / stati registrati.",
+        margine,
+        startY + 1
+      );
+      startY += 5;
+
       const intestazione = [
         "Giocatore",
         ...indiciColonna.map((indice) => griglia.date[indice]),
-        ...(ultimoBlocco ? ["Presenze"] : []),
+        ...(ultimoBlocco ? ["P/Reg."] : []),
       ];
 
-      const corpo = griglia.righe.map((riga) => [
-        riga.giocatore,
-        ...indiciColonna.map((indice) => riga.celle[indice]?.sigla ?? ""),
-        ...(ultimoBlocco ? [`${riga.presenze}/${riga.giornate}`] : []),
-      ]);
+      const corpo: string[][] = [];
+      const righeMatricePerTabella = new Map<number, number>();
+      const righeIntestazioneGruppo = new Set<number>();
+      let accademiaCorrente: boolean | null = null;
+
+      griglia.righe.forEach((riga, indiceRiga) => {
+        if (riga.accademia !== accademiaCorrente) {
+          accademiaCorrente = riga.accademia;
+          righeIntestazioneGruppo.add(corpo.length);
+          corpo.push([
+            riga.accademia ? "ACCADEMIA" : "NON ACCADEMIA",
+            ...indiciColonna.map(() => ""),
+            ...(ultimoBlocco ? [""] : []),
+          ]);
+        }
+
+        righeMatricePerTabella.set(corpo.length, indiceRiga);
+        corpo.push([
+          riga.giocatore,
+          ...indiciColonna.map((indice) => riga.celle[indice]?.sigla ?? "-"),
+          ...(ultimoBlocco ? [`${riga.presenze}/${riga.giornate}`] : []),
+        ]);
+      });
 
       /*
        * Larghezza fissa per le colonne-data, uguale in tutti i blocchi:
@@ -908,13 +937,25 @@ export async function generaPdfPresenze(
         didParseCell: (dati) => {
           if (dati.section !== "body") return;
 
+          if (righeIntestazioneGruppo.has(dati.row.index)) {
+            dati.cell.styles.fillColor = [225, 229, 235];
+            dati.cell.styles.textColor = [35, 40, 48];
+            dati.cell.styles.fontStyle = "bold";
+            return;
+          }
+
           // La colonna 0 e' il nome, le ultime possono essere i totali.
           const posizione = dati.column.index - 1;
 
           if (posizione < 0 || posizione >= indiciColonna.length) return;
 
+          const indiceRigaMatrice = righeMatricePerTabella.get(dati.row.index);
           const cella =
-            griglia.righe[dati.row.index]?.celle[indiciColonna[posizione]];
+            indiceRigaMatrice === undefined
+              ? null
+              : griglia.righe[indiceRigaMatrice]?.celle[
+                  indiciColonna[posizione]
+                ];
 
           if (!cella) return;
 
