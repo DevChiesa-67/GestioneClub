@@ -847,7 +847,7 @@ export async function generaPdfPresenze(
           accademiaCorrente = riga.accademia;
           righeIntestazioneGruppo.add(corpo.length);
           corpo.push([
-            riga.accademia ? "ACCADEMIA" : "NON ACCADEMIA",
+            riga.accademia ? "ACCADEMIA" : "CLUB",
             ...indiciColonna.map(() => ""),
             ...(ultimoBlocco ? [""] : []),
           ]);
