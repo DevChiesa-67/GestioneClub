@@ -272,7 +272,7 @@ function AcwrChart({
                   x={paddingLeft - 14}
                   y={y + 5}
                   textAnchor="end"
-                  fill="#a1a1aa"
+                  fill="var(--muted)"
                   fontSize="13"
                 >
                   {tick.toFixed(2).replace(".", ",")}
@@ -343,7 +343,7 @@ function AcwrChart({
                   height - paddingBottom + 20
                 }) rotate(-45)`}
               >
-                <text textAnchor="end" fill="#a1a1aa" fontSize="11">
+                <text textAnchor="end" fill="var(--muted)" fontSize="13">
                   {formatDate(row.data)}
                 </text>
               </g>
@@ -395,7 +395,7 @@ function AcwrChart({
           <div className="flex items-center gap-2">
             <span
               className="h-[3px] w-8 rounded-full"
-              style={{ backgroundColor: coloreFlag }}
+              style={{ backgroundColor: "var(--club)" }}
             />
 
             <span className="text-sm font-bold text-zinc-300">

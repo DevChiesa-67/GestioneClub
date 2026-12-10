@@ -272,14 +272,14 @@ export default function NuovoGiocatorePage() {
         <button
           onClick={handleSave}
           disabled={loading}
-          className="hidden rounded-xl bg-[#d71920] px-6 py-3 font-bold text-white shadow-lg shadow-[#d71920]/20 transition hover:bg-[#b9151b] hover:shadow-[#d71920]/30 disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex"
+          className="hidden rounded-xl bg-club px-6 py-3 font-bold text-on-club shadow-lg shadow-club/20 transition hover:brightness-95 hover:shadow-club/30 disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex"
         >
           {loading ? "Salvataggio..." : "Salva giocatore"}
         </button>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[320px_1fr]">
-        <section className="rounded-2xl border border-white/10 bg-[#171717] p-5 shadow-2xl shadow-black/20">
+        <section className="rounded-2xl border border-white/10 bg-card p-5 shadow-2xl shadow-black/20">
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/30">
             <div className="flex aspect-[4/5] items-center justify-center">
               {fotoPreview ? (
@@ -290,9 +290,9 @@ export default function NuovoGiocatorePage() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex flex-col items-center text-[#d71920]">
+                <div className="flex flex-col items-center text-club-ink">
                   {iniziali ? (
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#d71920]/15 text-3xl font-black">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-club/15 text-3xl font-black">
                       {iniziali}
                     </div>
                   ) : (
@@ -334,7 +334,7 @@ export default function NuovoGiocatorePage() {
           </p>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#171717] shadow-2xl shadow-black/20">
+        <section className="overflow-hidden rounded-2xl border border-white/10 bg-card shadow-2xl shadow-black/20">
           <div className="border-b border-white/10 bg-white/[0.02] p-4 md:p-6">
             <div className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:gap-3 md:overflow-visible md:pb-0">
               {tabs.map((tab) => (
@@ -343,7 +343,7 @@ export default function NuovoGiocatorePage() {
                   onClick={() => setActiveTab(tab)}
                   className={`shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition ${
                     activeTab === tab
-                      ? "bg-[#d71920] text-white shadow-lg shadow-[#d71920]/20"
+                      ? "bg-club text-white shadow-lg shadow-club/20"
                       : "bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white"
                   }`}
                 >
@@ -501,7 +501,7 @@ export default function NuovoGiocatorePage() {
                     value={form.note}
                     onChange={(e) => updateField("note", e.target.value)}
                     rows={8}
-                    className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-[#d71920] focus:ring-4 focus:ring-[#d71920]/10"
+                    className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-club focus:ring-4 focus:ring-club/10"
                   />
                 </label>
               </Section>
@@ -510,17 +510,17 @@ export default function NuovoGiocatorePage() {
         </section><button
           onClick={handleSave}
           disabled={loading}
-          className=" rounded-xl bg-[#d71920] px-6 py-3 font-bold text-white shadow-lg shadow-[#d71920]/20 transition hover:bg-[#b9151b] hover:shadow-[#d71920]/30 disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex"
+          className=" rounded-xl bg-club px-6 py-3 font-bold text-on-club shadow-lg shadow-club/20 transition hover:brightness-95 hover:shadow-club/30 disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex"
         >
           {loading ? "Salvataggio..." : "Salva giocatore"}
         </button>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#171717]/95 p-4 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-card/95 p-4 backdrop-blur md:hidden">
         <button
           onClick={handleSave}
           disabled={loading}
-          className="w-full rounded-xl bg-[#d71920] px-6 py-3 font-bold text-white shadow-lg shadow-[#d71920]/20 transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-xl bg-club px-6 py-3 font-bold text-on-club shadow-lg shadow-club/20 transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "Salvataggio..." : "Salva giocatore"}
         </button>
@@ -572,7 +572,7 @@ function Input({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-[#d71920] focus:ring-4 focus:ring-[#d71920]/10 disabled:cursor-not-allowed disabled:opacity-40"
+        className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-club focus:ring-4 focus:ring-club/10 disabled:cursor-not-allowed disabled:opacity-40"
       />
     </label>
   );
@@ -598,7 +598,7 @@ function Select({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-[#d71920] focus:ring-4 focus:ring-[#d71920]/10"
+        className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-club focus:ring-4 focus:ring-club/10"
       >
         <option value="">Seleziona</option>
 

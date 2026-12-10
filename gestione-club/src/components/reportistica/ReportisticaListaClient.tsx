@@ -161,7 +161,7 @@ export default function ReportisticaListaClient({
                     </span>
 
                     {report.campo_catapult && (
-                      <span className="block truncate text-[11px] text-zinc-500">
+                      <span className="block truncate text-xs text-zinc-500">
                         {report.campo_catapult}
                       </span>
                     )}

@@ -147,8 +147,8 @@ export default function BarChart<T extends ChartRow>({
                     x={left - 12}
                     y={yy + 4}
                     textAnchor="end"
-                    fontSize="12"
-                    fill="#a1a1aa"
+                    fontSize="13"
+                    fill="var(--muted)"
                   >
                     {value.toFixed(0)}
                   </text>
@@ -212,9 +212,9 @@ export default function BarChart<T extends ChartRow>({
                         barY - 7
                       )}
                       textAnchor="middle"
-                      fontSize="10"
+                      fontSize="13"
                       fontWeight="700"
-                      fill="#d4d4d8"
+                      fill="var(--ink)"
                     >
                       {value.toFixed(0)}
                     </text>
@@ -226,8 +226,8 @@ export default function BarChart<T extends ChartRow>({
                       x={barX + barW / 2}
                       y={height - 35}
                       textAnchor="end"
-                      fontSize="11"
-                      fill="#a1a1aa"
+                      fontSize="13"
+                      fill="var(--muted)"
                       transform={`rotate(
                         -45
                         ${barX + barW / 2}
@@ -246,8 +246,8 @@ export default function BarChart<T extends ChartRow>({
               x={20}
               y={height / 2}
               textAnchor="middle"
-              fontSize="12"
-              fill="#d4d4d8"
+              fontSize="13"
+              fill="var(--ink)"
               transform={`rotate(
                 -90
                 20

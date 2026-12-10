@@ -42,7 +42,7 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <ToastProvider>
-    <div className="min-h-screen min-w-0 overflow-hidden bg-[#090909] text-white">
+    <div className="min-h-screen min-w-0 overflow-hidden bg-app text-white">
       <PushSubscriptionManager />
 
       <div className="hidden lg:block">
@@ -59,7 +59,7 @@ export function AppShell({ children }: AppShellProps) {
       >
         <Topbar />
 
-        <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden bg-[#090909] p-4 pb-28 sm:p-5 sm:pb-28 lg:pb-5">
+        <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden bg-app p-4 pb-28 sm:p-5 sm:pb-28 lg:pb-5">
           <div className="mx-auto w-full min-w-0 max-w-[1700px] overflow-hidden">
             {children}
           </div>

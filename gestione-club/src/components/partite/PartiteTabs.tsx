@@ -110,13 +110,13 @@ function EmptyState({
         <div
           className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border sm:h-16 sm:w-16"
           style={{
-            borderColor: `${coloreClub}44`,
-            backgroundColor: `${coloreClub}14`,
+            borderColor: "color-mix(in srgb, var(--club) 27%, transparent)",
+            backgroundColor: "color-mix(in srgb, var(--club) 8%, transparent)",
           }}
         >
           <Trophy
             className="h-7 w-7 sm:h-8 sm:w-8"
-            style={{ color: coloreClub }}
+            style={{ color: "var(--club-ink)" }}
           />
         </div>
 
@@ -198,7 +198,7 @@ function PartitaCard({
     <div
       className="min-w-0 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-xl transition duration-300 sm:rounded-3xl sm:hover:-translate-y-0.5 sm:hover:bg-zinc-900/80"
       style={{
-        boxShadow: `0 0 28px ${coloreClub}12`,
+        boxShadow: `0 0 28px color-mix(in srgb, var(--club) 7%, transparent)`,
       }}
     >
       {/* =====================================================
@@ -207,20 +207,20 @@ function PartitaCard({
       <div className="border-b border-zinc-800 bg-zinc-900 px-4 py-3 sm:hidden">
         <div className="flex min-w-0 items-center justify-between gap-2">
           <span
-            className="shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-wider"
+            className="shrink-0 rounded-full border px-2.5 py-1 text-xs font-black uppercase tracking-wider"
             style={{
-              borderColor: `${coloreClub}55`,
-              backgroundColor: `${coloreClub}18`,
-              color: coloreClub,
+              borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+              backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+              color: "var(--club-ink)",
             }}
           >
             {getTipoLabel(partita.tipo_partita)}
           </span>
 
-          <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-zinc-300">
+          <div className="flex min-w-0 items-center gap-1.5 text-xs font-semibold text-zinc-300">
             <CalendarDays
               className="h-3.5 w-3.5 shrink-0"
-              style={{ color: coloreClub }}
+              style={{ color: "var(--club-ink)" }}
             />
 
             <span className="truncate">
@@ -230,7 +230,7 @@ function PartitaCard({
         </div>
 
         <div className="mt-2 min-w-0">
-          <p className="truncate text-[11px] font-semibold text-zinc-500">
+          <p className="truncate text-xs font-semibold text-zinc-500">
             {nomeCasa} vs {nomeFuori}
           </p>
         </div>
@@ -244,9 +244,9 @@ function PartitaCard({
           <span
             className="rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider"
             style={{
-              borderColor: `${coloreClub}55`,
-              backgroundColor: `${coloreClub}18`,
-              color: coloreClub,
+              borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+              backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+              color: "var(--club-ink)",
             }}
           >
             {getTipoLabel(partita.tipo_partita)}
@@ -260,7 +260,7 @@ function PartitaCard({
         <div className="flex items-center gap-2 text-sm font-medium text-zinc-300">
           <CalendarDays
             className="h-4 w-4"
-            style={{ color: coloreClub }}
+            style={{ color: "var(--club-ink)" }}
           />
 
           <span>{formatData(partita.data_partita)}</span>
@@ -283,11 +283,11 @@ function PartitaCard({
               mobile
             />
 
-            <p className="mt-2 text-[9px] font-black uppercase tracking-[0.2em] text-zinc-500">
+            <p className="mt-2 text-xs font-black uppercase tracking-[0.2em] text-zinc-500">
               Casa
             </p>
 
-            <h2 className="mt-1 line-clamp-2 min-h-[34px] max-w-full break-words text-[13px] font-black leading-[17px] text-white">
+            <h2 className="mt-1 line-clamp-2 min-h-[34px] max-w-full break-words text-xs font-black leading-[17px] text-white">
               {nomeCasa}
             </h2>
           </div>
@@ -298,8 +298,8 @@ function PartitaCard({
               <div
                 className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border px-2 text-base font-black text-white"
                 style={{
-                  borderColor: `${coloreClub}66`,
-                  backgroundColor: `${coloreClub}18`,
+                  borderColor: "color-mix(in srgb, var(--club) 40%, transparent)",
+                  backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
                 }}
               >
                 {partita.risultato}
@@ -309,8 +309,8 @@ function PartitaCard({
                 <div
                   className="flex h-12 w-12 items-center justify-center rounded-xl border"
                   style={{
-                    borderColor: `${coloreClub}55`,
-                    backgroundColor: `${coloreClub}12`,
+                    borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+                    backgroundColor: "color-mix(in srgb, var(--club) 7%, transparent)",
                   }}
                 >
                   <span className="text-lg font-black italic tracking-tight text-white">
@@ -321,10 +321,10 @@ function PartitaCard({
                 <div className="mt-2 flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-900 px-2 py-1">
                   <Clock
                     className="h-3 w-3 shrink-0"
-                    style={{ color: coloreClub }}
+                    style={{ color: "var(--club-ink)" }}
                   />
 
-                  <span className="whitespace-nowrap text-[10px] font-bold text-zinc-300">
+                  <span className="whitespace-nowrap text-xs font-bold text-zinc-300">
                     {formatOra(partita.ora_partita)}
                   </span>
                 </div>
@@ -342,11 +342,11 @@ function PartitaCard({
               mobile
             />
 
-            <p className="mt-2 text-[9px] font-black uppercase tracking-[0.2em] text-zinc-500">
+            <p className="mt-2 text-xs font-black uppercase tracking-[0.2em] text-zinc-500">
               Trasferta
             </p>
 
-            <h2 className="mt-1 line-clamp-2 min-h-[34px] max-w-full break-words text-[13px] font-black leading-[17px] text-white">
+            <h2 className="mt-1 line-clamp-2 min-h-[34px] max-w-full break-words text-xs font-black leading-[17px] text-white">
               {nomeFuori}
             </h2>
           </div>
@@ -379,8 +379,8 @@ function PartitaCard({
             <div
               className="rounded-2xl border px-6 py-3 text-3xl font-black text-white"
               style={{
-                borderColor: `${coloreClub}66`,
-                backgroundColor: `${coloreClub}18`,
+                borderColor: "color-mix(in srgb, var(--club) 40%, transparent)",
+                backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
               }}
             >
               {partita.risultato}
@@ -390,8 +390,8 @@ function PartitaCard({
               <div
                 className="rounded-2xl border px-6 py-3 text-4xl font-black tracking-tight text-white"
                 style={{
-                  borderColor: `${coloreClub}44`,
-                  backgroundColor: `${coloreClub}12`,
+                  borderColor: "color-mix(in srgb, var(--club) 27%, transparent)",
+                  backgroundColor: "color-mix(in srgb, var(--club) 7%, transparent)",
                 }}
               >
                 VS
@@ -400,7 +400,7 @@ function PartitaCard({
               <div className="mt-3 flex items-center gap-2 rounded-full bg-zinc-900 px-3 py-1 text-sm font-semibold text-zinc-300">
                 <Clock
                   className="h-4 w-4"
-                  style={{ color: coloreClub }}
+                  style={{ color: "var(--club-ink)" }}
                 />
 
                 {formatOra(partita.ora_partita)}
@@ -434,7 +434,7 @@ function PartitaCard({
         <div className="flex min-w-0 items-center gap-2">
           <MapPin
             className="h-4 w-4 shrink-0"
-            style={{ color: coloreClub }}
+            style={{ color: "var(--club-ink)" }}
           />
 
           <span className="truncate text-xs font-medium text-zinc-300">
@@ -450,7 +450,7 @@ function PartitaCard({
         <div className="flex items-center gap-2">
           <MapPin
             className="h-4 w-4 shrink-0"
-            style={{ color: coloreClub }}
+            style={{ color: "var(--club-ink)" }}
           />
 
           <span>{partita.luogo || "Luogo da definire"}</span>
@@ -459,7 +459,7 @@ function PartitaCard({
         <div className="flex items-center gap-2">
           <Users
             className="h-4 w-4 shrink-0"
-            style={{ color: coloreClub }}
+            style={{ color: "var(--club-ink)" }}
           />
 
           <span>
@@ -470,7 +470,7 @@ function PartitaCard({
         <div className="flex items-center gap-2">
           <Trophy
             className="h-4 w-4 shrink-0"
-            style={{ color: coloreClub }}
+            style={{ color: "var(--club-ink)" }}
           />
 
           <span>{getTipoLabel(partita.tipo_partita)}</span>
@@ -494,7 +494,7 @@ function PartitaCard({
           href={`/partite/${partita.id}`}
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-zinc-950 transition hover:opacity-90 sm:w-auto sm:py-2"
           style={{
-            backgroundColor: coloreClub,
+            backgroundColor: "var(--club)",
           }}
         >
           <Settings className="h-4 w-4" />
@@ -768,8 +768,8 @@ function MinutaggioCard({
             type="button"
             onClick={confermaAssociazione}
             disabled={!partitaScelta || associando}
-            className="flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-            style={{ backgroundColor: coloreClub }}
+            className="flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-on-club transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            style={{ backgroundColor: "var(--club)" }}
           >
             {associando ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -923,7 +923,7 @@ export function PartiteTabs({
                     : {
                         borderColor: "transparent",
                         backgroundColor: "transparent",
-                        color: "#a1a1aa",
+                        color: "var(--muted)",
                       }
                 }
               >
@@ -939,7 +939,7 @@ export function PartiteTabs({
 
                 {typeof tab.count === "number" && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 text-[10px] sm:px-2 sm:text-xs"
+                    className="rounded-full px-1.5 py-0.5 text-xs sm:px-2 sm:text-xs"
                     style={
                       active
                         ? {
@@ -947,8 +947,8 @@ export function PartiteTabs({
                             color: "#ffffff",
                           }
                         : {
-                            backgroundColor: "#27272a",
-                            color: "#a1a1aa",
+                            backgroundColor: "var(--raised)",
+                            color: "var(--muted)",
                           }
                     }
                   >
@@ -1049,7 +1049,7 @@ export function PartiteTabs({
         <div
           className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 sm:rounded-3xl"
           style={{
-            boxShadow: `0 0 32px ${coloreClub}12`,
+            boxShadow: `0 0 32px color-mix(in srgb, var(--club) 7%, transparent)`,
           }}
         >
           <div className="border-b border-zinc-800 p-4 sm:p-5">
@@ -1057,13 +1057,13 @@ export function PartiteTabs({
               <div
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border sm:h-11 sm:w-11"
                 style={{
-                  borderColor: `${coloreClub}44`,
-                  backgroundColor: `${coloreClub}16`,
+                  borderColor: "color-mix(in srgb, var(--club) 27%, transparent)",
+                  backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
                 }}
               >
                 <Trophy
                   className="h-5 w-5"
-                  style={{ color: coloreClub }}
+                  style={{ color: "var(--club-ink)" }}
                 />
               </div>
 
@@ -1082,7 +1082,7 @@ export function PartiteTabs({
           <div className="flex flex-col items-center justify-center px-4 py-12 text-center sm:px-6 sm:py-16">
             <Trophy
               className="h-10 w-10 sm:h-12 sm:w-12"
-              style={{ color: coloreClub }}
+              style={{ color: "var(--club-ink)" }}
             />
 
             <h3 className="mt-5 text-lg font-bold text-white sm:text-xl">
@@ -1109,7 +1109,7 @@ export function PartiteTabs({
                 setModalMinutaggioAperto(true);
               }}
               className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold text-white transition hover:brightness-110"
-              style={{ backgroundColor: coloreClub }}
+              style={{ backgroundColor: "var(--club)" }}
             >
               <Plus className="h-4 w-4" />
               Aggiungi Minutaggio

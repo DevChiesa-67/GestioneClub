@@ -73,10 +73,10 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050505] px-4 py-10 text-white">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-app px-4 py-10 text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_left,#4289ff_0%,transparent_32%),radial-gradient(circle_at_right,#1f1f1f_0%,transparent_35%)]" />
 
-      <div className="relative w-full max-w-lg overflow-hidden rounded-[28px] border border-[#b8d3d9]/80 bg-[#171717]/85 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-[28px] border border-[#b8d3d9]/80 bg-card/85 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center">
             <Image
@@ -161,7 +161,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#b8d3d9] px-5 py-3 text-base font-bold text-[#101010] transition hover:bg-[#b9151b] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 sm:py-4 sm:text-lg"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#b8d3d9] px-5 py-3 text-base font-bold text-black transition hover:brightness-95 hover:text-white disabled:cursor-not-allowed disabled:opacity-60 sm:py-4 sm:text-lg"
             >
               <Send size={20} />
               {isLoading ? "Invio in corso..." : "Invia il link"}

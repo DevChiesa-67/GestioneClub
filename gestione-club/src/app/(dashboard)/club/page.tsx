@@ -448,7 +448,7 @@ export default async function ClubPage() {
                 name="nome"
                 required
                 placeholder="Es. Monferrato Rugby"
-                className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500 outline-none transition focus:border-[#d71920]"
+                className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500 outline-none transition focus:border-club"
               />
             </div>
 
@@ -459,7 +459,7 @@ export default async function ClubPage() {
               <input
                 name="stagione_corrente"
                 defaultValue="2026/2027"
-                className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none transition focus:border-[#d71920]"
+                className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none transition focus:border-club"
               />
             </div>
 
@@ -471,7 +471,7 @@ export default async function ClubPage() {
                 name="logo"
                 type="file"
                 accept="image/*"
-                className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-[#d71920] file:px-3 file:py-1 file:text-white hover:file:bg-[#b9151b]"
+                className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-club file:px-3 file:py-1 file:text-on-club hover:file:bg-club"
               />
             </div>
 
@@ -622,7 +622,7 @@ export default async function ClubPage() {
   <input type="hidden" name="club_id" value={club.id} />
 
   <div className="flex items-start gap-4">
-    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#d71920] text-2xl">
+    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-club text-2xl">
       ✎
     </div>
 
@@ -636,7 +636,7 @@ export default async function ClubPage() {
 
   <div className="rounded-3xl border border-zinc-800 bg-zinc-950/40 p-5">
     <h4 className="mb-5 flex items-center gap-3 text-lg font-bold text-white">
-      <span className="text-[#d71920]">◎</span>
+      <span className="text-club-ink">◎</span>
       Informazioni generali
     </h4>
 
@@ -649,7 +649,7 @@ export default async function ClubPage() {
           name="nome"
           required
           defaultValue={club.nome}
-          className="mt-2 w-full rounded-2xl border border-zinc-700 bg-[#111217] px-5 py-4 text-lg text-white outline-none transition focus:border-[#d71920]"
+          className="mt-2 w-full rounded-2xl border border-zinc-700 bg-card px-5 py-4 text-lg text-white outline-none transition focus:border-club"
         />
       </div>
 
@@ -660,7 +660,7 @@ export default async function ClubPage() {
         <input
           name="stagione_corrente"
           defaultValue={club.stagione_corrente || ""}
-          className="mt-2 w-full rounded-2xl border border-zinc-700 bg-[#111217] px-5 py-4 text-lg text-white outline-none transition focus:border-[#d71920]"
+          className="mt-2 w-full rounded-2xl border border-zinc-700 bg-card px-5 py-4 text-lg text-white outline-none transition focus:border-club"
         />
       </div>
     </div>
@@ -668,7 +668,7 @@ export default async function ClubPage() {
 
   <div className="rounded-3xl border border-zinc-800 bg-zinc-950/40 p-5">
     <h4 className="mb-5 flex items-center gap-3 text-lg font-bold text-white">
-      <span className="text-[#d71920]">◌</span>
+      <span className="text-club-ink">◌</span>
       Colori del club
     </h4>
 
@@ -678,7 +678,7 @@ export default async function ClubPage() {
           Colore 1 <span className="font-normal text-zinc-500">(Primario)</span>
         </label>
 
-        <div className="mt-2 flex items-center gap-4 rounded-2xl border border-zinc-700 bg-[#111217] px-4 py-3">
+        <div className="mt-2 flex items-center gap-4 rounded-2xl border border-zinc-700 bg-card px-4 py-3">
           <input
             name="colore_primario"
             type="color"
@@ -697,7 +697,7 @@ export default async function ClubPage() {
           <span className="font-normal text-zinc-500">(Secondario)</span>
         </label>
 
-        <div className="mt-2 flex items-center gap-4 rounded-2xl border border-zinc-700 bg-[#111217] px-4 py-3">
+        <div className="mt-2 flex items-center gap-4 rounded-2xl border border-zinc-700 bg-card px-4 py-3">
           <input
             name="colore_secondario"
             type="color"
@@ -711,7 +711,7 @@ export default async function ClubPage() {
       </div>
     </div>
 
-    <div className="mt-5 rounded-3xl border border-[#d71920]/70 bg-[#d71920]/5 p-5">
+    <div className="mt-5 rounded-3xl border border-club/70 bg-club/5 p-5">
       <label className="text-base font-bold text-white">
         Colore da usare nel gestionale
       </label>
@@ -725,8 +725,8 @@ export default async function ClubPage() {
         <label
           className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition ${
             coloreFlagScelta === "primario"
-              ? "border-[#d71920] bg-[#d71920]/10"
-              : "border-zinc-700 bg-[#111217] hover:border-zinc-500"
+              ? "border-club bg-club/10"
+              : "border-zinc-700 bg-card hover:border-zinc-500"
           }`}
         >
           <input
@@ -757,8 +757,8 @@ export default async function ClubPage() {
         <label
           className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition ${
             coloreFlagScelta === "secondario"
-              ? "border-[#d71920] bg-[#d71920]/10"
-              : "border-zinc-700 bg-[#111217] hover:border-zinc-500"
+              ? "border-club bg-club/10"
+              : "border-zinc-700 bg-card hover:border-zinc-500"
           }`}
         >
           <input
@@ -796,7 +796,7 @@ export default async function ClubPage() {
 
   <div className="rounded-3xl border border-zinc-800 bg-zinc-950/40 p-5">
     <h4 className="mb-4 flex items-center gap-3 text-lg font-bold text-white">
-      <span className="text-[#d71920]">▱</span>
+      <span className="text-club-ink">▱</span>
       Logo del club
     </h4>
 
@@ -804,7 +804,7 @@ export default async function ClubPage() {
       Carica un nuovo logo (facoltativo)
     </label>
 
-    <div className="mt-3 rounded-2xl border border-dashed border-zinc-700 bg-[#111217] p-5">
+    <div className="mt-3 rounded-2xl border border-dashed border-zinc-700 bg-card p-5">
       <input
         name="logo"
         type="file"
@@ -820,7 +820,7 @@ export default async function ClubPage() {
   <div className="grid gap-4 md:grid-cols-2">
     <button
       type="submit"
-      className="rounded-2xl bg-[#d71920] px-6 py-4 text-base font-black text-white transition hover:bg-[#b9151b]"
+      className="rounded-2xl bg-club px-6 py-4 text-base font-black text-on-club transition hover:brightness-95"
     >
       💾 Salva modifiche
     </button>
@@ -869,7 +869,7 @@ export default async function ClubPage() {
                               name="nome"
                               required
                               placeholder="Es. Monferrato U18"
-                              className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500 outline-none transition focus:border-[#d71920]"
+                              className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500 outline-none transition focus:border-club"
                             />
                           </div>
 
@@ -880,7 +880,7 @@ export default async function ClubPage() {
                             <select
                               name="categoria"
                               defaultValue=""
-                              className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none transition focus:border-[#d71920]"
+                              className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none transition focus:border-club"
                             >
                               <option value="" disabled>
                                 Seleziona categoria
@@ -903,7 +903,7 @@ export default async function ClubPage() {
                               defaultValue={
                                 club.stagione_corrente || "2026/2027"
                               }
-                              className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none transition focus:border-[#d71920]"
+                              className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none transition focus:border-club"
                             />
                           </div>
 
@@ -915,7 +915,7 @@ export default async function ClubPage() {
                               name="logo"
                               type="file"
                               accept="image/*"
-                              className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-[#d71920] file:px-3 file:py-1 file:text-white hover:file:bg-[#b9151b]"
+                              className="mt-1 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-club file:px-3 file:py-1 file:text-on-club hover:file:bg-club"
                             />
                           </div>
                         </div>

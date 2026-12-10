@@ -56,10 +56,10 @@ export default function PdfPreviewModal({
         <button
           type="button"
           onClick={onDownload}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-black text-white transition hover:brightness-110"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-black text-on-club transition hover:brightness-110"
           style={{
-            backgroundColor: themeColor,
-            boxShadow: `0 16px 36px ${themeColor}38`,
+            backgroundColor: "var(--club)",
+            boxShadow: `0 16px 36px color-mix(in srgb, var(--club) 22%, transparent)`,
           }}
         >
           <Download className="h-4 w-4" />

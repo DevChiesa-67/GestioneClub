@@ -60,7 +60,7 @@ export default async function GiocatoriPage() {
 
   if (!clubId) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-[#171717] p-8 text-zinc-400">
+      <div className="rounded-2xl border border-white/10 bg-card p-8 text-zinc-400">
         Nessun club selezionato.
       </div>
     );
@@ -122,10 +122,10 @@ export default async function GiocatoriPage() {
 
         <Link
           href="/giocatori/nuovo"
-          className="flex items-center gap-2 rounded-xl px-5 py-3 font-bold text-white transition"
+          className="flex items-center gap-2 rounded-xl px-5 py-3 font-bold text-on-club transition"
           style={{
-            backgroundColor: themeColor,
-            boxShadow: `0 12px 30px ${themeColor}33`,
+            backgroundColor: "var(--club)",
+            boxShadow: `0 12px 30px color-mix(in srgb, var(--club) 20%, transparent)`,
           }}
         >
           <Plus size={18} />
@@ -134,7 +134,7 @@ export default async function GiocatoriPage() {
       </div>
 
       {(!giocatori || giocatori.length === 0) && (
-        <div className="rounded-2xl border border-white/10 bg-[#171717] p-8 text-zinc-400">
+        <div className="rounded-2xl border border-white/10 bg-card p-8 text-zinc-400">
           Nessun giocatore trovato.
         </div>
       )}
@@ -147,9 +147,9 @@ export default async function GiocatoriPage() {
           return (
             <div
               key={g.id}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition hover:bg-[#1f1f1f]"
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card transition hover:bg-raised"
               style={{
-                ["--hover-border" as string]: `${themeColor}99`,
+                ["--hover-border" as string]: "color-mix(in srgb, var(--club) 60%, transparent)",
               }}
             >
               <Link href={`/giocatori/${g.id}`} className="block">
@@ -164,8 +164,8 @@ export default async function GiocatoriPage() {
                   <div
                     className="flex h-full w-full items-center justify-center"
                     style={{
-                      backgroundColor: `${themeColor}1A`,
-                      color: themeColor,
+                      backgroundColor: "color-mix(in srgb, var(--club) 10%, transparent)",
+                      color: "var(--club-ink)",
                     }}
                   >
                     <User size={72} />
@@ -207,7 +207,7 @@ export default async function GiocatoriPage() {
 
                 <div
                   className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-sm font-bold"
-                  style={{ color: themeColor }}
+                  style={{ color: "var(--club-ink)" }}
                 >
                   Apri scheda
                   <ChevronRight

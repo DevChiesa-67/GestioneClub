@@ -222,7 +222,7 @@ function Grafico({
           style={
             visualizzazione === "giornaliera"
               ? { backgroundColor: colore, color: "#09090b" }
-              : { backgroundColor: "rgba(255,255,255,0.06)", color: "#a1a1aa" }
+              : { backgroundColor: "rgba(255,255,255,0.06)", color: "var(--muted)" }
           }
         >
           Media Giornaliera
@@ -234,7 +234,7 @@ function Grafico({
           style={
             visualizzazione === "sette_giorni"
               ? { backgroundColor: colore, color: "#09090b" }
-              : { backgroundColor: "rgba(255,255,255,0.06)", color: "#a1a1aa" }
+              : { backgroundColor: "rgba(255,255,255,0.06)", color: "var(--muted)" }
           }
         >
           Media 7 GG
@@ -246,9 +246,9 @@ function Grafico({
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={punti} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
-              <CartesianGrid stroke="#27272a" strokeDasharray="4 4" />
-              <XAxis dataKey="label" tick={{ fill: "#a1a1aa", fontSize: 11 }} tickLine={false} axisLine={false} />
-              <YAxis domain={dominio} tick={{ fill: "#a1a1aa", fontSize: 11 }} tickLine={false} axisLine={false} width={44} />
+              <CartesianGrid stroke="var(--line)" strokeDasharray="4 4" />
+              <XAxis dataKey="label" tick={{ fill: "var(--muted)", fontSize: 13 }} tickLine={false} axisLine={false} />
+              <YAxis domain={dominio} tick={{ fill: "var(--muted)", fontSize: 13 }} tickLine={false} axisLine={false} width={44} />
               {/*
                 `cursor` e' la riga verticale che segue il mouse: recharts
                 la disegna grigia e spessa di default, qui e' bianca e
@@ -262,8 +262,8 @@ function Grafico({
                   strokeDasharray: "5 4",
                   opacity: 0.85,
                 }}
-                contentStyle={{ background: "#18181b", border: "1px solid #3f3f46", borderRadius: 12 }}
-                labelStyle={{ color: "#a1a1aa", fontWeight: 700 }}
+                contentStyle={{ background: "var(--card)", border: "1px solid #3f3f46", borderRadius: 12 }}
+                labelStyle={{ color: "var(--muted)", fontWeight: 700 }}
               />
               <Line type="monotone" dataKey={dataKey} name={title} stroke={colore} strokeWidth={3} dot={{ r: 4, fill: colore, strokeWidth: 0 }} connectNulls={false} />
             </LineChart>

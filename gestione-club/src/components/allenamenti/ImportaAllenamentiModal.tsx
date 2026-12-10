@@ -523,7 +523,7 @@ export default function ImportaAllenamentiModal({
                 className="rounded-2xl border p-4 text-left transition"
                 style={{
                   borderColor: attivo ? themeColor : "#27272a",
-                  backgroundColor: attivo ? `${themeColor}18` : "transparent",
+                  backgroundColor: attivo ? "color-mix(in srgb, var(--club) 9%, transparent)" : "transparent",
                 }}
               >
                 <Icona
@@ -720,10 +720,10 @@ export default function ImportaAllenamentiModal({
             type="button"
             onClick={importaSedute}
             disabled={salvando || seduteSelezionate.length === 0}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-black text-white transition hover:brightness-110 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-black text-on-club transition hover:brightness-110 disabled:opacity-50"
             style={{
-              backgroundColor: themeColor,
-              boxShadow: `0 16px 36px ${themeColor}38`,
+              backgroundColor: "var(--club)",
+              boxShadow: `0 16px 36px color-mix(in srgb, var(--club) 22%, transparent)`,
             }}
           >
             {salvando ? (
@@ -775,7 +775,7 @@ function SedutaPreviewCard({
 
           <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-4">
             <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-zinc-500">
+              <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-zinc-500">
                 Titolo
               </label>
               <input
@@ -787,7 +787,7 @@ function SedutaPreviewCard({
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-zinc-500">
+              <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-zinc-500">
                 Data
               </label>
               <input
@@ -799,7 +799,7 @@ function SedutaPreviewCard({
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-zinc-500">
+              <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-zinc-500">
                 Tipo
               </label>
               <select
@@ -814,7 +814,7 @@ function SedutaPreviewCard({
 
             <div className="flex gap-2">
               <div className="flex-1">
-                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-zinc-500">
+                <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-zinc-500">
                   Inizio
                 </label>
                 <input
@@ -826,7 +826,7 @@ function SedutaPreviewCard({
               </div>
 
               <div className="flex-1">
-                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-zinc-500">
+                <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-zinc-500">
                   Fine
                 </label>
                 <input
@@ -860,7 +860,7 @@ function SedutaPreviewCard({
       {espansa && (
         <div className="overflow-x-auto border-t border-zinc-800 p-4">
           <table className="w-full min-w-[900px] border-collapse text-sm">
-            <thead style={{ backgroundColor: themeColor }}>
+            <thead style={{ backgroundColor: "var(--club)" }}>
               <tr className="text-left text-white">
                 <th className="border border-black/10 px-3 py-2 font-semibold">
                   Orario
@@ -909,7 +909,7 @@ function SedutaPreviewCard({
                     <td className="border border-zinc-800 bg-zinc-800/60 px-3 py-2 font-bold text-white">
                       {lavoro.sezione}
                       {lavoro.contemporaneo && (
-                        <span className="ml-1 text-[10px] font-normal text-zinc-400">
+                        <span className="ml-1 text-xs font-normal text-zinc-400">
                           (parallelo)
                         </span>
                       )}
@@ -956,14 +956,14 @@ function SedutaPreviewCard({
                         const { fonte } = risolviDurataLavoro(lavoro);
                         if (fonte === "drill_bank") {
                           return (
-                            <span className="ml-1 text-[10px] font-normal text-emerald-400">
+                            <span className="ml-1 text-xs font-normal text-emerald-400">
                               (drill bank)
                             </span>
                           );
                         }
                         if (fonte === "orario") {
                           return (
-                            <span className="ml-1 text-[10px] font-normal text-amber-400">
+                            <span className="ml-1 text-xs font-normal text-amber-400">
                               (da orario)
                             </span>
                           );
@@ -1002,7 +1002,7 @@ function DrillBankPreview({
   return (
     <div className="overflow-x-auto rounded-2xl border border-zinc-800">
       <table className="w-full min-w-[900px] border-collapse text-sm">
-        <thead style={{ backgroundColor: themeColor }}>
+        <thead style={{ backgroundColor: "var(--club)" }}>
           <tr className="text-left text-white">
             <th className="border border-black/10 px-3 py-2 font-semibold">
               Codice

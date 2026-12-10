@@ -17,7 +17,7 @@ export default async function DashboardAttendance() {
 
   if (!clubId) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-[#171717] p-4 sm:p-6">
+      <div className="rounded-2xl border border-white/10 bg-card p-4 sm:p-6">
         <p className="text-sm text-zinc-500">Nessun club attivo selezionato.</p>
       </div>
     );

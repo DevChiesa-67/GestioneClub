@@ -860,8 +860,8 @@ export default function ReportTabsClient({
 
           <Link
             href="/performance/importa-dati"
-            className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto sm:py-2"
-            style={{ backgroundColor: coloreFlag }}
+            className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold text-on-club transition hover:opacity-90 sm:w-auto sm:py-2"
+            style={{ backgroundColor: "var(--club)" }}
           >
             <Upload className="h-4 w-4" />
             Importa dati
@@ -880,8 +880,8 @@ export default function ReportTabsClient({
           >
             {numeroFiltriAttivi > 0 && (
               <span
-                className="flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-black text-white"
-                style={{ backgroundColor: coloreFlag }}
+                className="flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-black text-on-club"
+                style={{ backgroundColor: "var(--club)" }}
               >
                 {numeroFiltriAttivi}
               </span>
@@ -1051,7 +1051,7 @@ export default function ReportTabsClient({
                 style={
                   tipiSeduta.includes("allenamento")
                     ? { backgroundColor: coloreFlag, color: "#fff" }
-                    : { backgroundColor: "transparent", color: "#a1a1aa" }
+                    : { backgroundColor: "transparent", color: "var(--muted)" }
                 }
               >
                 Allenamento
@@ -1064,7 +1064,7 @@ export default function ReportTabsClient({
                 style={
                   tipiSeduta.includes("partita")
                     ? { backgroundColor: coloreFlag, color: "#fff" }
-                    : { backgroundColor: "transparent", color: "#a1a1aa" }
+                    : { backgroundColor: "transparent", color: "var(--muted)" }
                 }
               >
                 Partita
@@ -1365,7 +1365,7 @@ export default function ReportTabsClient({
                       }
                     : {
                         backgroundColor: "transparent",
-                        color: "#a1a1aa",
+                        color: "var(--muted)",
                       }
                 }
               >
@@ -1521,12 +1521,12 @@ export default function ReportTabsClient({
       )}
 
       {pdfInAnteprima && (
-        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
+        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-scrim px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
           <div
-            className="mx-auto max-w-4xl min-w-0 overflow-x-hidden rounded-3xl border bg-[#090909] p-4 shadow-2xl sm:p-6"
+            className="mx-auto max-w-4xl min-w-0 overflow-x-hidden rounded-3xl border bg-app p-4 shadow-2xl sm:p-6"
             style={{
-              borderColor: `${coloreFlag}55`,
-              boxShadow: `0 30px 80px ${coloreFlag}22`,
+              borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+              boxShadow: `0 30px 80px color-mix(in srgb, var(--club) 13%, transparent)`,
             }}
           >
             <PdfPreviewModal

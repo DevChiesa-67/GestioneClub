@@ -205,7 +205,7 @@ export default function RegistraPresenzeModal({
   return (
     <div
       className="relative max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-2xl border bg-zinc-950 shadow-2xl"
-      style={{ borderColor: `${themeColor}55` }}
+      style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
     >
       <div className="flex items-center justify-between border-b border-zinc-800 p-5">
         <div>
@@ -262,8 +262,8 @@ export default function RegistraPresenzeModal({
                       key={allenamento.id}
                       className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold text-white"
                       style={{
-                        borderColor: `${themeColor}55`,
-                        backgroundColor: `${themeColor}1a`,
+                        borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+                        backgroundColor: "color-mix(in srgb, var(--club) 10%, transparent)",
                       }}
                     >
                       <Dumbbell className="h-3.5 w-3.5 shrink-0" />
@@ -378,7 +378,7 @@ export default function RegistraPresenzeModal({
                     ) : (
                       <div
                         className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white"
-                        style={{ backgroundColor: `${themeColor}66` }}
+                        style={{ backgroundColor: "color-mix(in srgb, var(--club) 40%, transparent)" }}
                       >
                         {giocatore.nome.charAt(0)}
                         {giocatore.cognome.charAt(0)}
@@ -488,7 +488,7 @@ export default function RegistraPresenzeModal({
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70 p-4">
           <div
             className="w-full max-w-md rounded-2xl border bg-zinc-950 shadow-2xl"
-            style={{ borderColor: `${themeColor}55` }}
+            style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
           >
             <div className="flex items-center justify-between border-b border-zinc-800 p-5">
               <h3 className="text-lg font-bold text-white">
@@ -517,7 +517,7 @@ export default function RegistraPresenzeModal({
                 ) : (
                   <div
                     className="flex h-14 w-14 items-center justify-center rounded-full text-base font-bold text-white"
-                    style={{ backgroundColor: `${themeColor}66` }}
+                    style={{ backgroundColor: "color-mix(in srgb, var(--club) 40%, transparent)" }}
                   >
                     {giustificazioneAperta.giocatore.nome.charAt(0)}
                     {giustificazioneAperta.giocatore.cognome.charAt(0)}
@@ -578,8 +578,8 @@ export default function RegistraPresenzeModal({
                   type="button"
                   onClick={confermaGiustificazione}
                   disabled={salvandoGiustificazione}
-                  className="rounded-xl px-4 py-2.5 text-sm font-black text-white transition disabled:cursor-not-allowed disabled:opacity-60"
-                  style={{ backgroundColor: themeColor }}
+                  className="rounded-xl px-4 py-2.5 text-sm font-black text-on-club transition disabled:cursor-not-allowed disabled:opacity-60"
+                  style={{ backgroundColor: "var(--club)" }}
                 >
                   {salvandoGiustificazione ? "Salvataggio..." : "Salva"}
                 </button>

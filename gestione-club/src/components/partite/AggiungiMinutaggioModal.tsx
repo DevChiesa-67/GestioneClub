@@ -793,7 +793,7 @@ export default function AggiungiMinutaggioModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-[9999] flex items-end justify-center bg-scrim p-0 backdrop-blur-sm sm:items-center sm:p-4">
       <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-zinc-800 bg-zinc-950 sm:max-w-3xl sm:rounded-3xl">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-800 bg-zinc-950/95 p-4 backdrop-blur sm:p-5">
           <div>
@@ -954,8 +954,8 @@ export default function AggiungiMinutaggioModal({
                             className="flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-900/40 p-2"
                           >
                             <span
-                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-black text-white"
-                              style={{ backgroundColor: themeColor }}
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-black text-on-club"
+                              style={{ backgroundColor: "var(--club)" }}
                             >
                               {numero}
                             </span>
@@ -970,7 +970,7 @@ export default function AggiungiMinutaggioModal({
                               </p>
 
                               {intervalli.length > 1 && (
-                                <p className="truncate text-[11px] text-zinc-500">
+                                <p className="truncate text-xs text-zinc-500">
                                   {formattaIntervalli(
                                     intervalli,
                                     durataManuale,
@@ -1024,7 +1024,7 @@ export default function AggiungiMinutaggioModal({
                                 </p>
 
                                 {intervalli.length > 0 && (
-                                  <p className="truncate text-[11px] text-zinc-500">
+                                  <p className="truncate text-xs text-zinc-500">
                                     {formattaIntervalli(
                                       intervalli,
                                       durataManuale,
@@ -1228,7 +1228,7 @@ export default function AggiungiMinutaggioModal({
               {caricamentoFile ? (
                 <Loader2
                   className="h-8 w-8 animate-spin"
-                  style={{ color: themeColor }}
+                  style={{ color: "var(--club-ink)" }}
                 />
               ) : (
                 <Upload className="h-8 w-8 text-zinc-500" />
@@ -1441,8 +1441,8 @@ export default function AggiungiMinutaggioModal({
               type="button"
               onClick={handleConfermaManuale}
               disabled={salvandoManuale || Boolean(erroreManuale)}
-              className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ backgroundColor: themeColor }}
+              className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-on-club transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ backgroundColor: "var(--club)" }}
             >
               {salvandoManuale && <Loader2 className="h-4 w-4 animate-spin" />}
               {salvandoManuale
@@ -1468,8 +1468,8 @@ export default function AggiungiMinutaggioModal({
               type="button"
               onClick={handleConferma}
               disabled={salvando}
-              className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ backgroundColor: themeColor }}
+              className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-on-club transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ backgroundColor: "var(--club)" }}
             >
               {salvando && <Loader2 className="h-4 w-4 animate-spin" />}
               {salvando ? "Salvataggio..." : "Conferma import"}

@@ -150,7 +150,7 @@ export default function ClaudeChatbot({ coloreFlag }: Props) {
 
       {open && (
         <div
-          className="fixed bottom-6 right-6 z-50 flex h-[680px] w-[440px] overflow-hidden rounded-3xl border bg-[#0b0b0d]/95 text-white shadow-2xl backdrop-blur-xl"
+          className="fixed bottom-6 right-6 z-50 flex h-[680px] w-[440px] overflow-hidden rounded-3xl border bg-app/95 text-white shadow-2xl backdrop-blur-xl"
           style={{
             borderColor: `${brandColor}44`,
             boxShadow: `0 0 40px ${brandColor}22`,
@@ -190,7 +190,7 @@ export default function ClaudeChatbot({ coloreFlag }: Props) {
               </div>
             </header>
 
-            <main className="flex-1 space-y-3 overflow-y-auto bg-[#090909] p-4">
+            <main className="flex-1 space-y-3 overflow-y-auto bg-app p-4">
               {messaggi.length === 0 && (
                 <div
                   className="rounded-3xl border bg-white/[0.04] p-4 text-sm leading-relaxed text-zinc-300"
@@ -224,7 +224,7 @@ export default function ClaudeChatbot({ coloreFlag }: Props) {
 
                     {m.ruolo === "assistant" &&
                       (m.input_tokens || m.output_tokens) && (
-                        <p className="mt-2 text-[10px] text-zinc-500">
+                        <p className="mt-2 text-xs text-zinc-500">
                           Input: {m.input_tokens ?? 0} · Output:{" "}
                           {m.output_tokens ?? 0} token
                         </p>
@@ -244,7 +244,7 @@ export default function ClaudeChatbot({ coloreFlag }: Props) {
               <div ref={messagesEndRef} />
             </main>
 
-            <footer className="border-t border-white/10 bg-[#0b0b0d] p-3">
+            <footer className="border-t border-white/10 bg-app p-3">
               <div className="flex items-end gap-2">
                 <textarea
                   value={message}

@@ -74,7 +74,7 @@ export function PlayerCard({
           </div>
         )}
         {number !== undefined && (
-          <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white ring-2 ring-zinc-900">
+          <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white ring-2 ring-zinc-900">
             {number}
           </span>
         )}

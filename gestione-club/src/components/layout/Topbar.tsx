@@ -471,9 +471,9 @@ export function Topbar() {
             />
 
             {/* DRAWER */}
-            <aside className="absolute right-0 top-0 z-10 h-dvh w-[86%] max-w-[370px] overflow-y-auto overscroll-contain border-l border-white/10 bg-[#111] shadow-2xl">
+            <aside className="absolute right-0 top-0 z-10 h-dvh w-[86%] max-w-[370px] overflow-y-auto overscroll-contain border-l border-white/10 bg-card shadow-2xl">
               {/* HEADER */}
-              <div className="sticky top-0 z-20 flex min-h-[72px] items-center justify-between gap-3 border-b border-white/10 bg-[#111]/95 px-4 backdrop-blur-xl">
+              <div className="sticky top-0 z-20 flex min-h-[72px] items-center justify-between gap-3 border-b border-white/10 bg-card/95 px-4 backdrop-blur-xl">
                 <div className="flex min-w-0 items-center gap-3">
                   {clubLogoUrl ? (
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center">
@@ -488,9 +488,9 @@ export function Topbar() {
                     </div>
                   ) : (
                     <div
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-black text-white"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-black text-on-club"
                       style={{
-                        backgroundColor: themeColor,
+                        backgroundColor: "var(--club)",
                       }}
                     >
                       {getClubInitials(clubName)}
@@ -498,7 +498,7 @@ export function Topbar() {
                   )}
 
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                    <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">
                       Club attivo
                     </p>
 
@@ -527,9 +527,9 @@ export function Topbar() {
 
                   <div className="mt-2 flex items-center gap-3">
                     <div
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-black text-white"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-black text-on-club"
                       style={{
-                        backgroundColor: themeColor,
+                        backgroundColor: "var(--club)",
                       }}
                     >
                       {initials}
@@ -671,9 +671,9 @@ export function Topbar() {
 
           {nonLette > 0 && (
             <span
-              className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[9px] font-bold text-white sm:h-5 sm:min-w-5 sm:text-[10px]"
+              className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-xs font-bold text-on-club sm:h-5 sm:min-w-5 sm:text-xs"
               style={{
-                backgroundColor: themeColor,
+                backgroundColor: "var(--club)",
               }}
             >
               {nonLette > 9 ? "9+" : nonLette}
@@ -682,7 +682,7 @@ export function Topbar() {
         </button>
 
         {openNotifiche && (
-          <div className="fixed left-4 right-4 top-[76px] z-50 max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#171717] shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-96">
+          <div className="fixed left-4 right-4 top-[76px] z-50 max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-card shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-96">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <p className="text-sm font-bold text-white">
                 Notifiche
@@ -739,7 +739,7 @@ export function Topbar() {
                           {comunicazione.descrizione}
                         </span>
 
-                        <span className="mt-1 block text-[11px] text-zinc-600">
+                        <span className="mt-1 block text-xs text-zinc-600">
                           {formatOraNotifica(comunicazione.created_at)}
                         </span>
                       </span>
@@ -756,7 +756,7 @@ export function Topbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090909]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-app/95 backdrop-blur-xl">
         {/* MOBILE TOPBAR */}
         <div className="flex min-h-[64px] items-center justify-between px-4 lg:hidden">
           <Link
@@ -777,10 +777,10 @@ export function Topbar() {
               </div>
             ) : (
               <div
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-black text-white"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-black text-on-club"
                 style={{
-                  backgroundColor: themeColor,
-                  boxShadow: `0 10px 25px ${themeColor}33`,
+                  backgroundColor: "var(--club)",
+                  boxShadow: `0 10px 25px color-mix(in srgb, var(--club) 20%, transparent)`,
                 }}
               >
                 {getClubInitials(clubName)}
@@ -870,7 +870,7 @@ export function Topbar() {
               </button>
 
               {openSquadre && (
-                <div className="fixed left-4 right-4 top-[76px] z-50 max-h-[60vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#171717] p-2 shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-80">
+                <div className="fixed left-4 right-4 top-[76px] z-50 max-h-[60vh] overflow-y-auto rounded-2xl border border-white/10 bg-card p-2 shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-80">
                   {squadre.length === 0 ? (
                     <p className="px-4 py-3 text-sm text-zinc-500">
                       Nessuna squadra disponibile.
@@ -923,10 +923,10 @@ export function Topbar() {
                 className="flex h-10 items-center gap-1 rounded-xl transition hover:bg-white/5 sm:h-[46px] sm:gap-2 sm:px-1 lg:h-[50px] lg:gap-3 lg:px-3"
               >
                 <div
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-black text-white sm:h-10 sm:w-10 sm:text-sm"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-black text-on-club sm:h-10 sm:w-10 sm:text-sm"
                   style={{
-                    backgroundColor: themeColor,
-                    boxShadow: `0 10px 25px ${themeColor}33`,
+                    backgroundColor: "var(--club)",
+                    boxShadow: `0 10px 25px color-mix(in srgb, var(--club) 20%, transparent)`,
                   }}
                 >
                   {initials}
@@ -941,7 +941,7 @@ export function Topbar() {
               </button>
 
               {openUserMenu && (
-                <div className="fixed left-4 right-4 top-[76px] z-50 rounded-2xl border border-white/10 bg-[#171717] p-2 shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-64">
+                <div className="fixed left-4 right-4 top-[76px] z-50 rounded-2xl border border-white/10 bg-card p-2 shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-64">
                   <div className="border-b border-white/10 px-3 py-3">
                     <p className="text-sm font-bold text-white">
                       {profilo?.nome || profilo?.cognome

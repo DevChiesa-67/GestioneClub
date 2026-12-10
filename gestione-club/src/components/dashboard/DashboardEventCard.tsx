@@ -24,7 +24,7 @@ export default function DashboardEventCard({
   messaggioVuoto: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#171717] p-3 sm:p-6">
+    <div className="rounded-2xl border border-white/10 bg-card p-3 sm:p-6">
       <h2 className="mb-5 text-lg font-bold text-white sm:mb-6 sm:text-xl">
         {titolo}
       </h2>
@@ -73,20 +73,20 @@ export default function DashboardEventCard({
         ? themeColor
         : "rgba(39,39,42,0.98)",
       boxShadow: `0 6px 18px ${
-        isPartita ? `${themeColor}30` : "rgba(0,0,0,0.35)"
+        isPartita ? "color-mix(in srgb, var(--club) 19%, transparent)" : "rgba(0,0,0,0.35)"
       }`,
     }}
   >
     <div className="flex items-baseline gap-1.5 whitespace-nowrap text-white">
-      <span className="text-[9px] font-bold uppercase tracking-wide text-white/75">
+      <span className="text-xs font-bold uppercase tracking-wide text-white/75">
         {day}
       </span>
 
-      <span className="text-[13px] font-black leading-none">
+      <span className="text-xs font-black leading-none">
         {num}
       </span>
 
-      <span className="text-[9px] font-bold uppercase tracking-wide text-white/90">
+      <span className="text-xs font-bold uppercase tracking-wide text-white/90">
         {month}
       </span>
     </div>
@@ -123,8 +123,8 @@ export default function DashboardEventCard({
         rounded-full  sm:h-24 sm:w-24
       "
       style={{
-        borderColor: themeColor,
-        color: themeColor,
+        borderColor: "var(--club)",
+        color: "var(--club-ink)",
       }}
     >
       {(isPartita || event.type === "Evento") && event.logoCasa ? (

@@ -644,7 +644,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                 Dati
               </h2>
 
-              <p className="mt-0.5 text-[11px] text-zinc-500">
+              <p className="mt-0.5 text-xs text-zinc-500">
                 Campi disponibili
               </p>
             </div>
@@ -696,7 +696,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                     {sorgente.nome}
                   </span>
 
-                  <span className="text-[10px] text-zinc-600">
+                  <span className="text-xs text-zinc-600">
                     {sorgente.campi.length}
                   </span>
                 </button>
@@ -716,7 +716,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
 
                         {getFieldIcon(campo.tipo)}
 
-                        <span className="min-w-0 flex-1 truncate text-[11px] text-zinc-400 group-hover:text-zinc-200">
+                        <span className="min-w-0 flex-1 truncate text-xs text-zinc-400 group-hover:text-zinc-200">
                           {campo.label}
                         </span>
 
@@ -761,7 +761,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
               className="w-full max-w-[420px] bg-transparent text-sm font-semibold text-white outline-none"
             />
 
-            <p className="mt-0.5 text-[10px] text-zinc-500">
+            <p className="mt-0.5 text-xs text-zinc-500">
               Report Builder
             </p>
           </div>
@@ -808,7 +808,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                   {config.titolo || "Nuovo report"}
                 </h3>
 
-                <p className="mt-1 text-[11px] text-zinc-500">
+                <p className="mt-1 text-xs text-zinc-500">
                   Trascina i campi nel pannello di configurazione
                 </p>
               </div>
@@ -837,7 +837,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
             </div>
 
             {config.filtri.length === 0 ? (
-              <span className="text-[11px] text-zinc-600">
+              <span className="text-xs text-zinc-600">
                 Nessun filtro applicato
               </span>
             ) : (
@@ -846,7 +846,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                   key={filtro.id}
                   className="flex shrink-0 items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-1.5"
                 >
-                  <span className="text-[10px] text-zinc-300">
+                  <span className="text-xs text-zinc-300">
                     {filtro.campo.label}
                   </span>
 
@@ -868,7 +868,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                       }));
                     }}
                     placeholder="Valore..."
-                    className="w-20 bg-transparent text-[10px] text-white outline-none placeholder:text-zinc-600"
+                    className="w-20 bg-transparent text-xs text-white outline-none placeholder:text-zinc-600"
                   />
 
                   <button
@@ -896,7 +896,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
             Visualizzazione
           </h2>
 
-          <p className="mt-0.5 text-[11px] text-zinc-500">
+          <p className="mt-0.5 text-xs text-zinc-500">
             Configura il grafico
           </p>
         </div>
@@ -905,7 +905,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
           {/* CHART TYPES */}
 
           <section className="border-b border-zinc-800 p-4">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">
               Tipo visualizzazione
             </p>
 
@@ -986,7 +986,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
           {/* DESTINATION */}
 
           <section className="border-b border-zinc-800 p-4">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">
               Mostra nella sezione
             </p>
 
@@ -1042,16 +1042,16 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
 
           {config.sezionePerformance === "performance" && (
             <section className="border-b border-zinc-800 p-4">
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Riepilogo Performance
               </p>
 
               <label className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
                 <span>
-                  <span className="block text-[11px] font-medium text-zinc-200">
+                  <span className="block text-xs font-medium text-zinc-200">
                     Pubblicato
                   </span>
-                  <span className="block text-[9px] text-zinc-600">
+                  <span className="block text-xs text-zinc-600">
                     Se attivo, il primo campo in &quot;Valori&quot;
                     compare come card nel riepilogo Performance
                   </span>
@@ -1070,13 +1070,13 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                 />
               </label>
 
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Gruppi che possono vederla
               </p>
 
               <div className="space-y-1.5">
                 {tipiProfilo.length === 0 && (
-                  <p className="text-[10px] text-zinc-600">
+                  <p className="text-xs text-zinc-600">
                     Nessun tipo profilo configurato per il club.
                   </p>
                 )}
@@ -1084,7 +1084,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                 {tipiProfilo.map((tipo) => (
                   <label
                     key={tipo.codice}
-                    className="flex cursor-pointer items-center gap-2 rounded-md px-1 py-1 text-[11px] text-zinc-300 hover:bg-zinc-900"
+                    className="flex cursor-pointer items-center gap-2 rounded-md px-1 py-1 text-xs text-zinc-300 hover:bg-zinc-900"
                   >
                     <input
                       type="checkbox"
@@ -1102,7 +1102,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
               </div>
 
               {config.valori[0] ? (
-                <p className="mt-3 text-[9px] leading-4 text-zinc-600">
+                <p className="mt-3 text-xs leading-4 text-zinc-600">
                   Parametro:{" "}
                   <span className="text-zinc-400">
                     {config.valori[0].label}
@@ -1113,7 +1113,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                   </span>
                 </p>
               ) : (
-                <p className="mt-3 text-[9px] leading-4 text-zinc-600">
+                <p className="mt-3 text-xs leading-4 text-zinc-600">
                   Trascina un parametro nei &quot;Valori&quot; per
                   poterlo pubblicare.
                 </p>
@@ -1126,7 +1126,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
           {campoSelezionato && (
             <section className="p-4">
               <div className="mb-3 flex items-center justify-between">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                   Proprietà campo
                 </p>
 
@@ -1149,7 +1149,7 @@ export default function NuovoReportClient({ tipiProfilo }: Props) {
                   </span>
                 </div>
 
-                <div className="mt-3 space-y-2 text-[10px]">
+                <div className="mt-3 space-y-2 text-xs">
                   <div className="flex justify-between">
                     <span className="text-zinc-500">
                       Tabella
@@ -1217,11 +1217,11 @@ function DropZone({
   return (
     <div>
       <div className="mb-2">
-        <p className="text-[11px] font-medium text-zinc-300">
+        <p className="text-xs font-medium text-zinc-300">
           {titolo}
         </p>
 
-        <p className="text-[9px] text-zinc-600">
+        <p className="text-xs text-zinc-600">
           {descrizione}
         </p>
       </div>
@@ -1240,7 +1240,7 @@ function DropZone({
         ].join(" ")}
       >
         {campi.length === 0 ? (
-          <div className="flex h-9 items-center justify-center gap-2 text-[10px] text-zinc-600">
+          <div className="flex h-9 items-center justify-center gap-2 text-xs text-zinc-600">
             <MousePointer2 className="h-3 w-3" />
             Trascina qui un campo
           </div>
@@ -1256,7 +1256,7 @@ function DropZone({
 
                 {getFieldIcon(campo.tipo)}
 
-                <span className="min-w-0 flex-1 truncate text-[10px] text-zinc-300">
+                <span className="min-w-0 flex-1 truncate text-xs text-zinc-300">
                   {campo.label}
                 </span>
 
@@ -1273,7 +1273,7 @@ function DropZone({
                         event.target.value as Aggregazione,
                       )
                     }
-                    className="max-w-[85px] bg-transparent text-[9px] text-zinc-500 outline-none"
+                    className="max-w-[85px] bg-transparent text-xs text-zinc-500 outline-none"
                   >
                     <option value="somma">Somma</option>
                     <option value="media">Media</option>
@@ -1354,14 +1354,14 @@ function DestinationButton({
       <div className="min-w-0 flex-1">
         <p
           className={[
-            "text-[11px] font-medium",
+            "text-xs font-medium",
             active ? "text-white" : "text-zinc-300",
           ].join(" ")}
         >
           {label}
         </p>
 
-        <p className="mt-0.5 truncate text-[9px] text-zinc-600">
+        <p className="mt-0.5 truncate text-xs text-zinc-600">
           {description}
         </p>
       </div>
@@ -1420,7 +1420,7 @@ function ReportPreview({
                 (campo) => (
                   <th
                     key={campo.id}
-                    className="border-b border-zinc-800 px-4 py-3 text-[10px] font-medium uppercase tracking-wider text-zinc-500"
+                    className="border-b border-zinc-800 px-4 py-3 text-xs font-medium uppercase tracking-wider text-zinc-500"
                   >
                     {campo.label}
                   </th>
@@ -1472,7 +1472,7 @@ function ReportPreview({
             1.284
           </p>
 
-          <p className="mt-2 text-[10px] text-emerald-400">
+          <p className="mt-2 text-xs text-emerald-400">
             Anteprima dimostrativa
           </p>
         </div>
@@ -1496,7 +1496,7 @@ function ReportPreview({
               "Metrica non selezionata"}
           </p>
 
-          <p className="text-[10px] text-zinc-600">
+          <p className="text-xs text-zinc-600">
             per{" "}
             {config.asseX[0]?.label ??
               "dimensione non selezionata"}
@@ -1550,7 +1550,7 @@ function FakeChart({
             y1="250"
             x2="700"
             y2="250"
-            stroke="#27272a"
+            stroke="var(--line)"
           />
 
           <line
@@ -1558,7 +1558,7 @@ function FakeChart({
             y1="180"
             x2="700"
             y2="180"
-            stroke="#27272a"
+            stroke="var(--line)"
           />
 
           <line
@@ -1566,7 +1566,7 @@ function FakeChart({
             y1="110"
             x2="700"
             y2="110"
-            stroke="#27272a"
+            stroke="var(--line)"
           />
 
           <polyline

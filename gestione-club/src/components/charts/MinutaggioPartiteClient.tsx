@@ -423,7 +423,7 @@ export default function MinutaggioPartiteClient({
         ) : (
           <div className="scrollbar-gestionale overflow-x-auto rounded-xl border border-zinc-800">
             <table className="w-full min-w-[460px] border-collapse text-sm">
-              <thead style={{ backgroundColor: coloreFlag }}>
+              <thead style={{ backgroundColor: "var(--club)" }}>
                 <tr className="text-left text-white">
                   <th className="px-3 py-2.5 font-semibold">Giocatore</th>
                   <th className="px-3 py-2.5 text-right font-semibold">

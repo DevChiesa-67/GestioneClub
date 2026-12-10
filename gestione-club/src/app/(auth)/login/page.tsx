@@ -57,13 +57,13 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#050505] text-white">
+    <main className="relative min-h-screen overflow-hidden bg-app text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_left,#4289ff_0%,transparent_32%),radial-gradient(circle_at_right,#1f1f1f_0%,transparent_35%)]" />
 
       <div className="relative grid min-h-screen grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
         {/* ── Pannello sinistro: solo desktop ── */}
         <section className="relative hidden overflow-hidden lg:block">
-          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/10 to-[#050505]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/10 to-app" />
 
           <div className="relative z-10 p-16">
             <div className="flex items-center gap-5">
@@ -148,7 +148,7 @@ export default function LoginPage() {
           </div>
 
           {/* Card form */}
-          <div className="relative w-full max-w-lg overflow-hidden rounded-[28px] border border-[#b8d3d9]/80 bg-[#171717]/85 p-6 shadow-2xl backdrop-blur-xl sm:p-10 md:p-12 lg:w-[50%] lg:max-w-2xl">
+          <div className="relative w-full max-w-lg overflow-hidden rounded-[28px] border border-[#b8d3d9]/80 bg-card/85 p-6 shadow-2xl backdrop-blur-xl sm:p-10 md:p-12 lg:w-[50%] lg:max-w-2xl">
             <div className="relative z-10">
               <div className="mb-8 text-center">
                 <div className="mx-auto mb-5 hidden h-24 w-24 items-center justify-center overflow-hidden lg:flex">
@@ -256,7 +256,7 @@ export default function LoginPage() {
 
                   <Link
                     href="/forgot-password"
-                    className="text-[#ff2630] hover:underline"
+                    className="text-club-ink hover:underline"
                   >
                     Password dimenticata?
                   </Link>
@@ -274,7 +274,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full rounded-xl bg-[#b8d3d9] px-5 py-3 text-base font-bold text-[#101010] transition hover:bg-[#b9151b] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 sm:py-4 sm:text-lg"
+                  className="w-full rounded-xl bg-[#b8d3d9] px-5 py-3 text-base font-bold text-black transition hover:brightness-95 hover:text-white disabled:cursor-not-allowed disabled:opacity-60 sm:py-4 sm:text-lg"
                 >
                   {isLoading ? "Accesso in corso..." : "Accedi"}
                 </button>
@@ -285,7 +285,7 @@ export default function LoginPage() {
                   </div>
 
                   <div className="relative flex justify-center">
-                    <span className="bg-[#171717] px-4 text-xs uppercase tracking-wider text-zinc-500">
+                    <span className="bg-card px-4 text-xs uppercase tracking-wider text-zinc-500">
                       oppure
                     </span>
                   </div>
@@ -298,7 +298,7 @@ export default function LoginPage() {
 
                   <Link
                     href="/register"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#b8d3d9]/70 bg-[#b8d3d9]/10 px-5 py-3 text-base font-bold text-[#b8d3d9] transition hover:bg-[#b8d3d9] hover:text-[#101010] sm:py-4 sm:text-lg"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#b8d3d9]/70 bg-[#b8d3d9]/10 px-5 py-3 text-base font-bold text-[#b8d3d9] transition hover:bg-[#b8d3d9] hover:text-black sm:py-4 sm:text-lg"
                   >
                     <UserPlus size={20} />
                     Registrati

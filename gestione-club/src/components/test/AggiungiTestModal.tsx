@@ -134,7 +134,7 @@ function CampiMisurazioneComposta({
               onChange={(e) => onChange(componente, e.target.value)}
               className="w-full rounded-2xl border border-white/10 bg-black px-2 py-3 pr-9 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-white/30 md:py-2"
             />
-            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-zinc-500">
+            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-zinc-500">
               {abbreviazioni[componente]}
             </span>
           </label>
@@ -422,8 +422,8 @@ export default function AggiungiTestModal({
   const testConUnitaComposta = configurazioneUnita?.categoria !== "altro";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4">
-      <div className="max-h-[94vh] w-full max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-[#111] shadow-2xl sm:max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-scrim px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4">
+      <div className="max-h-[94vh] w-full max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-card shadow-2xl sm:max-h-[90vh]">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-4 py-4 sm:items-center sm:px-5">
           <div className="min-w-0">
             <h2 className="text-lg font-black text-white">
@@ -503,8 +503,8 @@ export default function AggiungiTestModal({
               <button
                 onClick={cercaGiocatori}
                 disabled={isLoadingGiocatori || !dataTest || !testId}
-                style={{ backgroundColor: coloreFlag }}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-5 text-sm font-black text-white shadow-lg transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 md:w-auto sm:text-base"
+                style={{ backgroundColor: "var(--club)" }}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-5 text-sm font-black text-on-club shadow-lg transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 md:w-auto sm:text-base"
               >
                 {isLoadingGiocatori ? (
                   <Loader2 className="animate-spin" size={18} />
@@ -590,7 +590,7 @@ export default function AggiungiTestModal({
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-zinc-500 md:hidden">
+                      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-zinc-500 md:hidden">
                         {labelValore}
                       </label>
                       {testConUnitaComposta && configurazioneUnita ? (
@@ -625,7 +625,7 @@ export default function AggiungiTestModal({
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-zinc-500 md:hidden">
+                      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-zinc-500 md:hidden">
                         {labelObiettivo}
                       </label>
                       {testConUnitaComposta && configurazioneUnita ? (
@@ -660,7 +660,7 @@ export default function AggiungiTestModal({
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-zinc-500 md:hidden">
+                      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-zinc-500 md:hidden">
                         Note
                       </label>
                       <input
@@ -678,12 +678,12 @@ export default function AggiungiTestModal({
             )}
           </div>
 
-          <div className="sticky bottom-0 -mx-4 mt-5 border-t border-white/10 bg-[#111]/95 px-4 pb-1 pt-4 backdrop-blur sm:static sm:mx-0 sm:border-t-0 sm:bg-transparent sm:p-0 sm:pt-5">
+          <div className="sticky bottom-0 -mx-4 mt-5 border-t border-white/10 bg-card/95 px-4 pb-1 pt-4 backdrop-blur sm:static sm:mx-0 sm:border-t-0 sm:bg-transparent sm:p-0 sm:pt-5">
             <button
               onClick={salva}
               disabled={isSaving || giocatori.length === 0}
-              style={{ backgroundColor: coloreFlag }}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-black text-white shadow-lg transition active:scale-[0.98] disabled:opacity-60 sm:text-base"
+              style={{ backgroundColor: "var(--club)" }}
+              className="flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-black text-on-club shadow-lg transition active:scale-[0.98] disabled:opacity-60 sm:text-base"
             >
               {isSaving ? (
                 <Loader2 className="animate-spin" size={18} />

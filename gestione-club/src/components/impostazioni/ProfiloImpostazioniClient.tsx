@@ -116,8 +116,8 @@ export default function ProfiloImpostazioniClient({ profilo, club }: Props) {
       <AppCard>
         <div className="mb-6 flex items-center gap-3">
           <div
-            className="flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg"
-            style={{ backgroundColor: club.colore }}
+            className="flex h-11 w-11 items-center justify-center rounded-2xl text-on-club shadow-lg"
+            style={{ backgroundColor: "var(--club)" }}
           >
             <User size={22} />
           </div>
@@ -198,8 +198,8 @@ export default function ProfiloImpostazioniClient({ profilo, club }: Props) {
               type="button"
               onClick={salvaProfilo}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-lg transition disabled:cursor-not-allowed disabled:opacity-60"
-              style={{ backgroundColor: club.colore }}
+              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-on-club shadow-lg transition disabled:cursor-not-allowed disabled:opacity-60"
+              style={{ backgroundColor: "var(--club)" }}
             >
               {loading ? (
                 <Loader2 size={18} className="animate-spin" />
@@ -215,8 +215,8 @@ export default function ProfiloImpostazioniClient({ profilo, club }: Props) {
       <AppCard>
         <div className="flex flex-col items-center text-center">
           <div
-            className="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl text-2xl font-bold text-white shadow-xl"
-            style={{ backgroundColor: club.colore }}
+            className="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl text-2xl font-bold text-on-club shadow-xl"
+            style={{ backgroundColor: "var(--club)" }}
           >
             {club.logo_url ? (
               <Image
@@ -262,8 +262,8 @@ export default function ProfiloImpostazioniClient({ profilo, club }: Props) {
         <AppCard>
           <div className="mb-5 flex items-center gap-3">
             <div
-              className="flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg"
-              style={{ backgroundColor: club.colore }}
+              className="flex h-11 w-11 items-center justify-center rounded-2xl text-on-club shadow-lg"
+              style={{ backgroundColor: "var(--club)" }}
             >
               <LayoutGrid size={22} />
             </div>

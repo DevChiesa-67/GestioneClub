@@ -30,7 +30,7 @@ function EmptyAnimation({ coloreClub }: { coloreClub: string }) {
       <div>
         <div
           className="mx-auto mb-3 h-3 w-3 rounded-full"
-          style={{ backgroundColor: coloreClub }}
+          style={{ backgroundColor: "var(--club)" }}
         />
 
         <p className="text-sm font-medium text-zinc-300">

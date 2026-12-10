@@ -64,10 +64,10 @@ export default async function DashboardStats() {
         return (
           <div
             key={card.key}
-            className="rounded-2xl border border-white/10 bg-[#171717] p-4 shadow-xl transition hover:-translate-y-0.5 hover:border-white/20 sm:p-5 xl:p-6"
+            className="rounded-2xl border border-white/10 bg-card p-4 shadow-xl transition hover:-translate-y-0.5 hover:border-white/20 sm:p-5 xl:p-6"
             style={{
               boxShadow: card.highlight
-                ? `0 14px 34px ${themeColor}22`
+                ? `0 14px 34px color-mix(in srgb, var(--club) 13%, transparent)`
                 : undefined,
             }}
           >
@@ -87,7 +87,7 @@ export default async function DashboardStats() {
               </div>
 
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400 sm:text-[11px] xl:text-xs">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400 sm:text-xs xl:text-xs">
                   {card.title}
                 </p>
 
@@ -97,7 +97,7 @@ export default async function DashboardStats() {
                   </h2>
                 )}
 
-                <p className="mt-1 text-[11px] leading-tight text-zinc-500 sm:text-xs xl:text-sm">
+                <p className="mt-1 text-xs leading-tight text-zinc-500 sm:text-xs xl:text-sm">
                   {card.subtitle}
                 </p>
               </div>

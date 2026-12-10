@@ -585,7 +585,7 @@ export default function ImportaPalestraSezione({
         <div className="flex items-center gap-2">
           <CalendarRange
             className="h-5 w-5 shrink-0"
-            style={{ color: themeColor }}
+            style={{ color: "var(--club-ink)" }}
           />
           <p className="font-bold text-white">Durata del ciclo</p>
         </div>
@@ -692,7 +692,7 @@ export default function ImportaPalestraSezione({
                     <span className="flex items-center gap-2">
                       <Dumbbell
                         className="h-4 w-4 shrink-0"
-                        style={{ color: themeColor }}
+                        style={{ color: "var(--club-ink)" }}
                       />
                       <span className="truncate font-black text-white">
                         {blocco.etichetta}
@@ -749,7 +749,7 @@ export default function ImportaPalestraSezione({
                 <div className="flex items-center gap-2 p-4">
                   <Dumbbell
                     className="h-4 w-4 shrink-0"
-                    style={{ color: themeColor }}
+                    style={{ color: "var(--club-ink)" }}
                   />
                   <p className="font-black text-white">{gruppo}</p>
                   <span className="text-xs text-zinc-500">
@@ -811,8 +811,8 @@ export default function ImportaPalestraSezione({
           type="button"
           onClick={importaSedute}
           disabled={salvando || !isAdmin || blocchiSelezionati.length === 0}
-          className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-          style={{ backgroundColor: themeColor }}
+          className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black text-on-club transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+          style={{ backgroundColor: "var(--club)" }}
         >
           {salvando ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -837,7 +837,7 @@ function TabellaEsercizi({
 }) {
   return (
     <div>
-      <div className={`hidden gap-2 bg-white/5 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wide text-zinc-500 md:grid ${
+      <div className={`hidden gap-2 bg-white/5 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-zinc-500 md:grid ${
         mostraGruppo
           ? "grid-cols-[1fr_1.4fr_0.5fr_0.6fr_0.5fr_0.7fr_0.7fr]"
           : "grid-cols-[1.4fr_0.5fr_0.6fr_0.5fr_0.7fr_0.7fr]"

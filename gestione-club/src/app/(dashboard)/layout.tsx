@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { AppShell } from "@/components/layout/AppShell";
 import { AppContextProvider } from "@/lib/app-context/client";
 import { getAppContext } from "@/lib/app-context/server";
+import { stileVariabiliClub } from "@/lib/colore-club";
+import { DEFAULT_CLUB_COLOR } from "@/lib/app-context/types";
 
 // Favicon dinamica: mostra il logo del club attivo al posto dell'icona di
 // default. Usa lo stesso contesto (memoizzato) del layout: nessuna query
@@ -37,8 +39,18 @@ export default async function DashboardLayout({
     redirect("/login");
   }
 
+  /*
+   * Variabili del colore club su :root, così le ereditano anche modali e
+   * portali montati fuori dall'AppShell.
+   */
+  const variabili = stileVariabiliClub(ctx.club?.colore ?? DEFAULT_CLUB_COLOR);
+  const cssClub = `:root{${Object.entries(variabili)
+    .map(([nome, valore]) => `${nome}:${valore}`)
+    .join(";")}}`;
+
   return (
     <AppContextProvider value={ctx}>
+      <style>{cssClub}</style>
       <AppShell>{children}</AppShell>
     </AppContextProvider>
   );

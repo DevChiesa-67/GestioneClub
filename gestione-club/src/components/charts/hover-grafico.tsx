@@ -240,7 +240,7 @@ export function TooltipGrafico({
       className="pointer-events-none absolute top-2 z-10 -translate-x-1/2 rounded-xl border border-zinc-700 bg-zinc-950/95 px-3 py-2 shadow-2xl backdrop-blur-sm"
       style={{ left: `${xClamp}px` }}
     >
-      <p className="whitespace-nowrap text-[11px] font-black uppercase tracking-wider text-zinc-400">
+      <p className="whitespace-nowrap text-xs font-black uppercase tracking-wider text-zinc-400">
         {titolo}
       </p>
 

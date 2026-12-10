@@ -1500,8 +1500,8 @@ export default function Page() {
     return (
       <div key={allenamento.id} className="overflow-hidden rounded-2xl border border-zinc-800">
         <div
-          className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm font-bold text-white"
-          style={{ backgroundColor: themeColor }}
+          className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm font-bold text-on-club"
+          style={{ backgroundColor: "var(--club)" }}
         >
           <span>
             {formattaData(allenamento.data_allenamento)}
@@ -1820,7 +1820,7 @@ export default function Page() {
         type="button"
         onClick={() => setOpenRegistraPresenze(true)}
         className="inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98]"
-        style={{ borderColor: `${themeColor}55` }}
+        style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
       >
         <ClipboardCheck className="h-4 w-4" />
         Registra presenze
@@ -1830,7 +1830,7 @@ export default function Page() {
         type="button"
         onClick={() => setOpenImportaExcel(true)}
         className="inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98]"
-        style={{ borderColor: `${themeColor}55` }}
+        style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
       >
         <FileUp className="h-4 w-4" />
         Importa Excel
@@ -1840,7 +1840,7 @@ export default function Page() {
         type="button"
         onClick={() => setOpenScaricaTemplate(true)}
         className="inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98]"
-        style={{ borderColor: `${themeColor}55` }}
+        style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
       >
         <FileDown className="h-4 w-4" />
         Scarica template
@@ -1855,7 +1855,7 @@ export default function Page() {
           setConfermaCopiaSettimana(true);
         }}
         className="inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98]"
-        style={{ borderColor: `${themeColor}55` }}
+        style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
       >
         <Copy className="h-4 w-4" />
         Copia settimana
@@ -1866,8 +1866,8 @@ export default function Page() {
         onClick={() => setOpenNuovoAllenamento(true)}
         className="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-black text-white transition hover:brightness-110 active:scale-[0.98]"
         style={{
-          backgroundColor: themeColor,
-          boxShadow: `0 16px 36px ${themeColor}38`,
+          backgroundColor: "var(--club)",
+          boxShadow: `0 16px 36px color-mix(in srgb, var(--club) 22%, transparent)`,
         }}
       >
         <Plus className="h-4 w-4" />
@@ -1980,7 +1980,7 @@ export default function Page() {
         type="button"
         onClick={() => setOpenRegistraPresenze(true)}
         className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98] lg:hidden"
-        style={{ borderColor: `${themeColor}55` }}
+        style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
       >
         <ClipboardCheck className="h-4 w-4" />
         Registra presenze
@@ -1992,7 +1992,7 @@ export default function Page() {
         type="button"
         onClick={() => setOpenImportaExcel(true)}
         className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98] lg:hidden"
-        style={{ borderColor: `${themeColor}55` }}
+        style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
       >
         <FileUp className="h-4 w-4" />
         Importa Excel
@@ -2004,7 +2004,7 @@ export default function Page() {
         type="button"
         onClick={() => setOpenScaricaTemplate(true)}
         className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98] lg:hidden"
-        style={{ borderColor: `${themeColor}55` }}
+        style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
       >
         <FileDown className="h-4 w-4" />
         Scarica template
@@ -2017,8 +2017,8 @@ export default function Page() {
         onClick={() => setOpenNuovoAllenamento(true)}
         className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-black text-white transition hover:brightness-110 active:scale-[0.98] lg:hidden"
         style={{
-          backgroundColor: themeColor,
-          boxShadow: `0 10px 24px ${themeColor}33`,
+          backgroundColor: "var(--club)",
+          boxShadow: `0 10px 24px color-mix(in srgb, var(--club) 20%, transparent)`,
         }}
       >
         <Plus className="h-4 w-4" />
@@ -2036,7 +2036,7 @@ export default function Page() {
           setConfermaCopiaSettimana(true);
         }}
         className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-black text-white transition hover:bg-white/5 active:scale-[0.98] lg:hidden"
-        style={{ borderColor: `${themeColor}55` }}
+        style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
       >
         <Copy className="h-4 w-4" />
         Copia settimana
@@ -2060,8 +2060,8 @@ export default function Page() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p
-                  className="inline-flex rounded-full px-3 py-1 text-xs font-bold text-white"
-                  style={{ backgroundColor: themeColor }}
+                  className="inline-flex rounded-full px-3 py-1 text-xs font-bold text-on-club"
+                  style={{ backgroundColor: "var(--club)" }}
                 >
                   {allenamentoOdiernoOProssimo.data.toDateString() ===
                   new Date().toDateString()
@@ -2101,13 +2101,13 @@ export default function Page() {
               <div
                 className="rounded-2xl border p-4"
                 style={{
-                  borderColor: `${themeColor}55`,
-                  backgroundColor: `${themeColor}12`,
+                  borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+                  backgroundColor: "color-mix(in srgb, var(--club) 7%, transparent)",
                 }}
               >
                 <p
                   className="text-xs font-bold uppercase tracking-wide"
-                  style={{ color: themeColor }}
+                  style={{ color: "var(--club-ink)" }}
                 >
                   Obiettivo allenamento
                 </p>
@@ -2119,7 +2119,7 @@ export default function Page() {
 
             <div className="overflow-x-auto rounded-2xl border border-zinc-800">
               <table className="min-w-[960px] w-full border-collapse text-sm">
-                <thead style={{ backgroundColor: themeColor }}>
+                <thead style={{ backgroundColor: "var(--club)" }}>
                   <tr className="text-left text-white">
                     <th className="px-3 py-3">Orario</th>
                     <th className="px-3 py-3">Sezione</th>
@@ -2282,7 +2282,7 @@ export default function Page() {
                       <div>
                         <p
                           className="text-xs font-bold uppercase tracking-[0.18em]"
-                          style={{ color: themeColor }}
+                          style={{ color: "var(--club-ink)" }}
                         >
                           Ciclo palestra
                         </p>
@@ -2372,7 +2372,7 @@ export default function Page() {
                                       <div className="flex items-center justify-between gap-2 border-b border-zinc-800 bg-white/[0.04] px-4 py-3">
                                         <p
                                           className="text-sm font-black"
-                                          style={{ color: themeColor }}
+                                          style={{ color: "var(--club-ink)" }}
                                         >
                                           {gruppo}
                                         </p>
@@ -2425,7 +2425,7 @@ export default function Page() {
                                   <div className="flex items-center justify-between gap-2 border-b border-zinc-800 bg-white/[0.04] px-4 py-3">
                                     <p
                                       className="text-sm font-black"
-                                      style={{ color: themeColor }}
+                                      style={{ color: "var(--club-ink)" }}
                                     >
                                       {day}
                                     </p>
@@ -2638,7 +2638,7 @@ export default function Page() {
               return (
                 <div className="overflow-x-auto rounded-xl border border-zinc-800">
                   <table className="w-full min-w-[1100px] border-collapse text-sm">
-                    <thead style={{ backgroundColor: themeColor }}>
+                    <thead style={{ backgroundColor: "var(--club)" }}>
                       <tr className="text-left text-white">
                         <th className="border border-black/10 px-3 py-2 font-semibold">
                           Codice
@@ -2688,7 +2688,7 @@ export default function Page() {
                           </td>
                           <td
                             className="border border-zinc-800 px-3 py-2 font-semibold"
-                            style={{ color: themeColor }}
+                            style={{ color: "var(--club-ink)" }}
                           >
                             {drill.sezione || "—"}
                           </td>
@@ -2884,7 +2884,7 @@ export default function Page() {
                         <Link
                           href={`/allenamenti/${allenamento.id}/modifica`}
                           className="rounded-xl border bg-zinc-950 p-2 text-zinc-300 hover:text-white"
-                          style={{ borderColor: `${themeColor}33` }}
+                          style={{ borderColor: "color-mix(in srgb, var(--club) 20%, transparent)" }}
                           title="Modifica allenamento"
                         >
                           <Pencil className="h-4 w-4" />
@@ -2895,7 +2895,7 @@ export default function Page() {
                         onClick={() => apriAnteprimaPdf(allenamento)}
                         disabled={generandoPdfId === allenamento.id}
                         className="rounded-xl border bg-zinc-950 p-2 text-zinc-300 hover:text-white disabled:opacity-50"
-                        style={{ borderColor: `${themeColor}33` }}
+                        style={{ borderColor: "color-mix(in srgb, var(--club) 20%, transparent)" }}
                         title="Anteprima PDF"
                       >
                         {generandoPdfId === allenamento.id ? (
@@ -2973,7 +2973,7 @@ export default function Page() {
                             return (
                             <div className="overflow-x-auto rounded-xl border border-zinc-700">
                               <table className="w-full min-w-[920px] border-collapse text-sm">
-                                <thead style={{ backgroundColor: themeColor }}>
+                                <thead style={{ backgroundColor: "var(--club)" }}>
                                   <tr className="text-left text-white">
                                     <th className="border border-black/10 px-3 py-2 font-semibold">
                                       Orario
@@ -3046,7 +3046,7 @@ export default function Page() {
                                         >
                                           {lavoro.sezione}
                                           {lavoro.contemporaneo && (
-                                            <span className="ml-1 text-[10px] font-normal text-zinc-400">
+                                            <span className="ml-1 text-xs font-normal text-zinc-400">
                                               (parallelo)
                                             </span>
                                           )}
@@ -3152,7 +3152,7 @@ export default function Page() {
                               <div className="flex flex-wrap items-center gap-2 pr-8">
                                 <p
                                   className="text-sm font-semibold"
-                                  style={{ color: themeColor }}
+                                  style={{ color: "var(--club-ink)" }}
                                 >
                                   {lavoro.sezione}
                                 </p>
@@ -3221,11 +3221,11 @@ export default function Page() {
                                 <div
                                   key={lavoro.gruppo_contemporaneo}
                                   className="rounded-xl border-2 border-dashed p-3"
-                                  style={{ borderColor: `${themeColor}55` }}
+                                  style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
                                 >
                                   <div
                                     className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide"
-                                    style={{ color: themeColor }}
+                                    style={{ color: "var(--club-ink)" }}
                                   >
                                     <Users className="h-3.5 w-3.5" />
                                     In contemporanea
@@ -3282,8 +3282,8 @@ export default function Page() {
       </div>
 
       {cicloPalestraDaEliminare && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6">
-          <div className="w-full max-w-lg rounded-3xl border border-red-500/40 bg-[#090909] p-5 shadow-2xl sm:p-6">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-scrim px-3 py-4 backdrop-blur-sm sm:px-6">
+          <div className="w-full max-w-lg rounded-3xl border border-red-500/40 bg-app p-5 shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-lg font-black text-white">
@@ -3353,9 +3353,9 @@ export default function Page() {
         * sparire, invece di doversi fidare di un contatore.
         */}
       {confermaEliminazione && selezionatiVisibili.length > 0 && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-scrim px-3 py-4 backdrop-blur-sm sm:px-6">
           <div
-            className="w-full max-w-3xl rounded-3xl border bg-[#090909] p-5 shadow-2xl sm:p-6"
+            className="w-full max-w-3xl rounded-3xl border bg-app p-5 shadow-2xl sm:p-6"
             style={{ borderColor: "#ef444455" }}
           >
             <div className="flex items-start justify-between gap-3">
@@ -3439,10 +3439,10 @@ export default function Page() {
       )}
 
       {confermaCopiaSettimana && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-scrim px-3 py-4 backdrop-blur-sm sm:px-6">
           <div
-            className="max-h-[94vh] w-full max-w-[1500px] overflow-y-auto rounded-3xl border bg-[#090909] p-5 shadow-2xl sm:p-6 lg:p-7"
-            style={{ borderColor: `${themeColor}55` }}
+            className="max-h-[94vh] w-full max-w-[1500px] overflow-y-auto rounded-3xl border bg-app p-5 shadow-2xl sm:p-6 lg:p-7"
+            style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -3896,7 +3896,7 @@ export default function Page() {
               </p>
             )}
 
-            <div className="sticky bottom-0 z-10 -mx-5 -mb-5 mt-5 flex flex-col-reverse gap-2 border-t border-zinc-800 bg-[#090909]/95 px-5 py-4 backdrop-blur sm:-mx-6 sm:-mb-6 sm:flex-row sm:justify-end sm:px-6 lg:-mx-7 lg:-mb-7 lg:px-7">
+            <div className="sticky bottom-0 z-10 -mx-5 -mb-5 mt-5 flex flex-col-reverse gap-2 border-t border-zinc-800 bg-app/95 px-5 py-4 backdrop-blur sm:-mx-6 sm:-mb-6 sm:flex-row sm:justify-end sm:px-6 lg:-mx-7 lg:-mb-7 lg:px-7">
               <button
                 type="button"
                 onClick={() => setConfermaCopiaSettimana(false)}
@@ -3918,7 +3918,7 @@ export default function Page() {
                   )
                 }
                 className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-black text-white transition hover:brightness-110 disabled:opacity-60"
-                style={{ backgroundColor: themeColor }}
+                style={{ backgroundColor: "var(--club)" }}
               >
                 {copiandoSettimana ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -3933,12 +3933,12 @@ export default function Page() {
       )}
 
       {openNuovoAllenamento && (
-        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
+        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-scrim px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
           <div
-            className="mx-auto max-w-7xl min-w-0 overflow-x-hidden rounded-3xl border bg-[#090909] p-4 shadow-2xl sm:p-6"
+            className="mx-auto max-w-7xl min-w-0 overflow-x-hidden rounded-3xl border bg-app p-4 shadow-2xl sm:p-6"
             style={{
-              borderColor: `${themeColor}55`,
-              boxShadow: `0 30px 80px ${themeColor}22`,
+              borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+              boxShadow: `0 30px 80px color-mix(in srgb, var(--club) 13%, transparent)`,
             }}
           >
             <NuovoAllenamentoModal
@@ -3956,12 +3956,12 @@ export default function Page() {
       )}
 
       {openImportaExcel && (
-        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
+        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-scrim px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
           <div
-            className="mx-auto max-w-7xl min-w-0 overflow-x-hidden rounded-3xl border bg-[#090909] p-4 shadow-2xl sm:p-6"
+            className="mx-auto max-w-7xl min-w-0 overflow-x-hidden rounded-3xl border bg-app p-4 shadow-2xl sm:p-6"
             style={{
-              borderColor: `${themeColor}55`,
-              boxShadow: `0 30px 80px ${themeColor}22`,
+              borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+              boxShadow: `0 30px 80px color-mix(in srgb, var(--club) 13%, transparent)`,
             }}
           >
             <ImportaAllenamentiModal
@@ -3985,7 +3985,7 @@ export default function Page() {
       )}
 
       {openRegistraPresenze && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4">
           <RegistraPresenzeModal
             allenamenti={allenamentiOrdinari}
             giocatori={giocatori}
@@ -4006,12 +4006,12 @@ export default function Page() {
       )}
 
       {pdfInAnteprima && (
-        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
+        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-scrim px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
           <div
-            className="mx-auto max-w-4xl min-w-0 overflow-x-hidden rounded-3xl border bg-[#090909] p-4 shadow-2xl sm:p-6"
+            className="mx-auto max-w-4xl min-w-0 overflow-x-hidden rounded-3xl border bg-app p-4 shadow-2xl sm:p-6"
             style={{
-              borderColor: `${themeColor}55`,
-              boxShadow: `0 30px 80px ${themeColor}22`,
+              borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+              boxShadow: `0 30px 80px color-mix(in srgb, var(--club) 13%, transparent)`,
             }}
           >
             <PdfPreviewModal

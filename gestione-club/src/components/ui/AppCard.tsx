@@ -16,23 +16,20 @@ export function AppCard({
   noPadding = false,
 }: AppCardProps) {
   return (
-    <div
-      className={cn(
-        "rounded-xl border border-zinc-800 bg-zinc-900",
-        className
-      )}
+    <section
+      className={cn("min-w-0 rounded-2xl border border-line bg-card", className)}
     >
       {(title || headerAction) && (
-        <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-zinc-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
           {title && (
-            <h2 className="text-base font-semibold text-white">{title}</h2>
+            <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
           )}
           {headerAction && (
             <div className="flex items-center gap-2">{headerAction}</div>
           )}
         </div>
       )}
-      <div className={cn(!noPadding && "p-5")}>{children}</div>
-    </div>
+      <div className={cn(!noPadding && "p-4 sm:p-5")}>{children}</div>
+    </section>
   );
 }

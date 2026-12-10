@@ -60,8 +60,8 @@ export default async function DashboardRpe() {
   if (!clubId || !profiloId) {
     return (
       <div
-        className="rounded-2xl border bg-[#171717] p-4 sm:p-6"
-        style={{ borderColor: `${themeColor}33` }}
+        className="rounded-2xl border bg-card p-4 sm:p-6"
+        style={{ borderColor: "color-mix(in srgb, var(--club) 20%, transparent)" }}
       >
         <h2 className="text-lg font-bold text-white sm:text-xl">
           RPE e benessere
@@ -91,8 +91,8 @@ export default async function DashboardRpe() {
   if (!giocatore) {
     return (
       <div
-        className="rounded-2xl border bg-[#171717] p-4 sm:p-6"
-        style={{ borderColor: `${themeColor}33` }}
+        className="rounded-2xl border bg-card p-4 sm:p-6"
+        style={{ borderColor: "color-mix(in srgb, var(--club) 20%, transparent)" }}
       >
         <h2 className="text-lg font-bold text-white sm:text-xl">
           RPE e benessere
@@ -139,8 +139,8 @@ export default async function DashboardRpe() {
 
   return (
     <div
-      className="rounded-2xl border bg-[#171717] p-4 sm:p-6"
-      style={{ borderColor: `${themeColor}33` }}
+      className="rounded-2xl border bg-card p-4 sm:p-6"
+      style={{ borderColor: "color-mix(in srgb, var(--club) 20%, transparent)" }}
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         <h2 className="min-w-0 truncate text-lg font-bold text-white sm:text-xl">
@@ -156,8 +156,8 @@ export default async function DashboardRpe() {
           href="/misurazioni?rpe=1"
           title="Inserisci RPE"
           aria-label="Inserisci RPE"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white transition hover:brightness-110"
-          style={{ backgroundColor: themeColor }}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-on-club transition hover:brightness-110"
+          style={{ backgroundColor: "var(--club)" }}
         >
           <Plus size={18} />
         </Link>

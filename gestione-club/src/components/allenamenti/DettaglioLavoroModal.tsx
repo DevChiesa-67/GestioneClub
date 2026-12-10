@@ -51,7 +51,7 @@ export default function DettaglioLavoroModal({
 }) {
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-scrim p-4"
       onClick={onClose}
     >
       <div
@@ -62,7 +62,7 @@ export default function DettaglioLavoroModal({
           <div>
             <p
               className="text-xs font-bold uppercase tracking-wide"
-              style={{ color: themeColor }}
+              style={{ color: "var(--club-ink)" }}
             >
               {lavoro.sezione}
               {lavoro.codice && (

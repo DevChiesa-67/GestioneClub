@@ -446,8 +446,8 @@ export default function EventoEditorClient({
                         convocato
                           ? { backgroundColor: coloreTipo, color: "#fff" }
                           : {
-                              backgroundColor: "#18181b",
-                              color: "#a1a1aa",
+                              backgroundColor: "var(--card)",
+                              color: "var(--muted)",
                               border: "1px solid #27272a",
                             }
                       }
@@ -465,7 +465,7 @@ export default function EventoEditorClient({
                       style={
                         convocato
                           ? { backgroundColor: `${coloreTipo}18`, color: coloreTipo }
-                          : { backgroundColor: "#18181b", color: "#71717a" }
+                          : { backgroundColor: "var(--card)", color: "var(--muted)" }
                       }
                     >
                       {convocato ? "Convocato" : "Non convocato"}
@@ -479,10 +479,10 @@ export default function EventoEditorClient({
       </div>
 
       {modalModificaAperto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm">
           <div
             className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border bg-zinc-950 p-4 shadow-2xl sm:p-6"
-            style={{ borderColor: `${coloreClub}80` }}
+            style={{ borderColor: "color-mix(in srgb, var(--club) 50%, transparent)" }}
           >
             <div className="mb-6 flex items-start justify-between gap-4">
               <h2 className="text-xl font-black text-white">
@@ -504,7 +504,7 @@ export default function EventoEditorClient({
                 onChange={(e) => setTitoloModifica(e.target.value)}
                 placeholder="Titolo evento"
                 className="rounded-xl border bg-zinc-900 px-3 py-2 text-sm text-white outline-none"
-                style={{ borderColor: `${coloreClub}45` }}
+                style={{ borderColor: "color-mix(in srgb, var(--club) 27%, transparent)" }}
               />
 
               <div>
@@ -569,7 +569,7 @@ export default function EventoEditorClient({
                     value={oraModifica}
                     onChange={(e) => setOraModifica(e.target.value)}
                     className="w-full rounded-xl border bg-zinc-900 px-3 py-2 text-sm text-white outline-none transition"
-                    style={{ borderColor: `${coloreClub}45` }}
+                    style={{ borderColor: "color-mix(in srgb, var(--club) 27%, transparent)" }}
                   />
                 </div>
 
@@ -583,7 +583,7 @@ export default function EventoEditorClient({
                     value={oraFineModifica}
                     onChange={(e) => setOraFineModifica(e.target.value)}
                     className="w-full rounded-xl border bg-zinc-900 px-3 py-2 text-sm text-white outline-none transition"
-                    style={{ borderColor: `${coloreClub}45` }}
+                    style={{ borderColor: "color-mix(in srgb, var(--club) 27%, transparent)" }}
                   />
                 </div>
               </div>
@@ -615,7 +615,7 @@ export default function EventoEditorClient({
                       handleLogoModificaChange(e.target.files?.[0] ?? null)
                     }
                     className="flex-1 rounded-xl border bg-zinc-900 px-3 py-2 text-sm text-zinc-300 outline-none"
-                    style={{ borderColor: `${coloreClub}45` }}
+                    style={{ borderColor: "color-mix(in srgb, var(--club) 27%, transparent)" }}
                   />
 
                   {evento.logo_url && !logoModifica && (
@@ -625,7 +625,7 @@ export default function EventoEditorClient({
                         setRimuoviLogoModifica((v) => !v);
                       }}
                       className="shrink-0 rounded-xl border px-3 py-2 text-xs font-bold text-zinc-400 transition hover:text-white"
-                      style={{ borderColor: `${coloreClub}45` }}
+                      style={{ borderColor: "color-mix(in srgb, var(--club) 27%, transparent)" }}
                     >
                       {rimuoviLogoModifica ? "Annulla" : "Rimuovi"}
                     </button>
@@ -638,7 +638,7 @@ export default function EventoEditorClient({
                 onChange={(e) => setLuogoModifica(e.target.value)}
                 placeholder="Luogo"
                 className="rounded-xl border bg-zinc-900 px-3 py-2 text-sm text-white outline-none"
-                style={{ borderColor: `${coloreClub}45` }}
+                style={{ borderColor: "color-mix(in srgb, var(--club) 27%, transparent)" }}
               />
 
               <textarea
@@ -647,7 +647,7 @@ export default function EventoEditorClient({
                 placeholder="Note (facoltative)"
                 rows={3}
                 className="resize-none rounded-xl border bg-zinc-900 px-3 py-2 text-sm text-white outline-none"
-                style={{ borderColor: `${coloreClub}45` }}
+                style={{ borderColor: "color-mix(in srgb, var(--club) 27%, transparent)" }}
               />
 
               {erroreModifica && (
@@ -661,7 +661,7 @@ export default function EventoEditorClient({
                   type="button"
                   onClick={() => setModalModificaAperto(false)}
                   className="rounded-xl border px-4 py-2 text-sm font-medium text-zinc-300 transition hover:text-white"
-                  style={{ borderColor: `${coloreClub}45` }}
+                  style={{ borderColor: "color-mix(in srgb, var(--club) 27%, transparent)" }}
                 >
                   Annulla
                 </button>
@@ -671,8 +671,8 @@ export default function EventoEditorClient({
                   disabled={salvandoModifica}
                   className="rounded-xl px-4 py-2 text-sm font-semibold text-white transition hover:scale-[1.02] hover:opacity-90 disabled:opacity-60"
                   style={{
-                    background: `linear-gradient(135deg, ${coloreClub}, ${coloreClub}cc)`,
-                    boxShadow: `0 0 20px ${coloreClub}45`,
+                    background: `linear-gradient(135deg, var(--club), color-mix(in srgb, var(--club) 80%, transparent))`,
+                    boxShadow: `0 0 20px color-mix(in srgb, var(--club) 27%, transparent)`,
                   }}
                 >
                   {salvandoModifica ? "Salvataggio..." : "Salva modifiche"}

@@ -683,7 +683,7 @@ export default function ModificaAllenamentoClient({
 
       <div
         className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-4 sm:rounded-3xl sm:p-6"
-        style={{ boxShadow: `0 0 40px ${themeColor}18` }}
+        style={{ boxShadow: `0 0 40px color-mix(in srgb, var(--club) 9%, transparent)` }}
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
@@ -1496,8 +1496,8 @@ export default function ModificaAllenamentoClient({
           <button
             type="button"
             onClick={aggiungiLavoro}
-            className="inline-flex w-fit items-center gap-2 self-start rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
-            style={{ backgroundColor: themeColor }}
+            className="inline-flex w-fit items-center gap-2 self-start rounded-xl px-4 py-2.5 text-sm font-bold text-on-club transition hover:opacity-90"
+            style={{ backgroundColor: "var(--club)" }}
           >
             <Plus className="h-4 w-4" />
             Aggiungi lavoro
@@ -1525,8 +1525,8 @@ export default function ModificaAllenamentoClient({
           type="button"
           onClick={handleSalva}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
-          style={{ backgroundColor: themeColor }}
+          className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold text-on-club disabled:opacity-60"
+          style={{ backgroundColor: "var(--club)" }}
         >
           {loading ? (
             <Loader2 size={17} className="animate-spin" />
@@ -1715,7 +1715,7 @@ function OrarioBlocco({
 
   return (
     <span
-      className="rounded-md px-2 py-0.5 text-[11px] font-black tracking-normal"
+      className="rounded-md px-2 py-0.5 text-xs font-black tracking-normal"
       style={{ backgroundColor: `${colore}22`, color: colore }}
     >
       {orario.inizio} – {orario.fine}

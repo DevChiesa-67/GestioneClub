@@ -455,7 +455,7 @@ function GraficoLineare({
                 x={paddingLeft - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="#71717a"
+                fill="var(--muted)"
                 fontSize="13"
               >
                 {tick.toFixed(decimali)}
@@ -490,7 +490,7 @@ function GraficoLineare({
               x={p.x}
               y={p.y - 14}
               textAnchor="middle"
-              className="fill-white text-[11px] font-bold"
+              className="fill-white text-xs font-bold"
             >
               {p.value.toFixed(decimali)}
               {unita}
@@ -509,7 +509,7 @@ function GraficoLineare({
               x={p.x}
               y={height - paddingBottom + 22}
               textAnchor="middle"
-              className="fill-zinc-500 text-[10px]"
+              className="fill-zinc-500 text-xs"
             >
               {p.label}
             </text>
@@ -547,7 +547,7 @@ function GraficoLineare({
         dello spazio disponibile, cioe' quando c'e' qualcosa da scorrere.
       */}
       {width <= larghezzaMinima && (
-        <p className="mt-1 text-center text-[10px] text-zinc-600">
+        <p className="mt-1 text-center text-xs text-zinc-600">
           Il grafico parte dalle rilevazioni piu&apos; recenti: scorri
           verso sinistra per vedere quelle precedenti.
         </p>
@@ -618,7 +618,7 @@ export default function DashboardAttendanceClient({
   }, [punti]);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#171717] p-4 sm:p-6">
+    <div className="rounded-2xl border border-white/10 bg-card p-4 sm:p-6">
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-3">
           <select
@@ -634,7 +634,7 @@ export default function DashboardAttendanceClient({
 
           <span
             className="hidden text-sm font-semibold sm:inline"
-            style={{ color: coloreFlag }}
+            style={{ color: "var(--club-ink)" }}
           >
             {metrica === "presenze"
               ? giocatoreId
@@ -667,7 +667,7 @@ export default function DashboardAttendanceClient({
                 style={
                   attiva
                     ? { backgroundColor: coloreFlag, color: "#ffffff" }
-                    : { backgroundColor: "rgba(255,255,255,0.06)", color: "#a1a1aa" }
+                    : { backgroundColor: "rgba(255,255,255,0.06)", color: "var(--muted)" }
                 }
               >
                 {v.label}
@@ -745,7 +745,7 @@ export default function DashboardAttendanceClient({
                           {p.value} presenti
                         </p>
                         {p.sottotitolo && (
-                          <p className="text-[10px] text-zinc-500">
+                          <p className="text-xs text-zinc-500">
                             su {p.sottotitolo.split("/")[1]} convocati
                           </p>
                         )}

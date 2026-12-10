@@ -1,25 +1,21 @@
-import { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes } from "react";
+
+import { buttonClass } from "./Button";
 
 type AppButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary";
 };
 
+/** Compatibilità: usa Button del design system. */
 export function AppButton({
   children,
   className = "",
   variant = "primary",
+  type = "button",
   ...props
 }: AppButtonProps) {
-  const variants = {
-    primary: "bg-[#d71920] text-white hover:bg-[#b9151b]",
-    secondary: "bg-white/10 text-white hover:bg-white/15",
-  };
-
   return (
-    <button
-      className={`rounded-xl px-4 py-2 font-medium transition ${variants[variant]} ${className}`}
-      {...props}
-    >
+    <button type={type} className={buttonClass(variant, "md", className)} {...props}>
       {children}
     </button>
   );

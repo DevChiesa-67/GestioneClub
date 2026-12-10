@@ -219,7 +219,7 @@ export default function ProgrammazioneClient({
     <div
       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl "
       style={{
-        backgroundColor: `${coloreClub}`,
+        backgroundColor: `var(--club)`,
         color: "white",
       }}
     >
@@ -355,7 +355,7 @@ export default function ProgrammazioneClient({
         type="button"
         onClick={() => setOpenNuovaFase(true)}
         className="inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto sm:py-2.5"
-        style={{ backgroundColor: coloreClub }}
+        style={{ backgroundColor: "var(--club)" }}
       >
         <Plus size={17} />
         Aggiungi mesociclo
@@ -420,13 +420,13 @@ function StatCard({
   return (
     <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-3 shadow-sm sm:rounded-3xl sm:p-5">
       <div
-        className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl text-white sm:mb-4 sm:h-10 sm:w-10 sm:rounded-2xl"
-        style={{ backgroundColor: coloreClub }}
+        className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl text-on-club sm:mb-4 sm:h-10 sm:w-10 sm:rounded-2xl"
+        style={{ backgroundColor: "var(--club)" }}
       >
         {icon}
       </div>
 
-      <p className="text-[11px] leading-tight text-zinc-400 sm:text-sm">
+      <p className="text-xs leading-tight text-zinc-400 sm:text-sm">
         {label}
       </p>
 
@@ -699,7 +699,7 @@ function SettimanaCard({
           onClick={handleSalva}
           disabled={salvataggio}
           className="mt-4 inline-flex items-center justify-center gap-2 rounded-2xl border border-zinc-700 px-4 py-2 text-sm font-semibold transition hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-60"
-          style={{ color: coloreClub }}
+          style={{ color: "var(--club-ink)" }}
         >
           <Save size={16} />
           {salvataggio ? "Salvataggio..." : "Salva settimana"}
@@ -738,8 +738,8 @@ function EmptyFasi({
   return (
     <div className="flex min-h-52 flex-col items-center justify-center rounded-3xl border border-dashed border-zinc-800 bg-zinc-900 p-8 text-center">
       <div
-        className="flex h-12 w-12 items-center justify-center rounded-2xl text-white"
-        style={{ backgroundColor: coloreClub }}
+        className="flex h-12 w-12 items-center justify-center rounded-2xl text-on-club"
+        style={{ backgroundColor: "var(--club)" }}
       >
         <CalendarDays size={22} />
       </div>
@@ -759,8 +759,8 @@ function EmptyFasi({
       <button
         type="button"
         onClick={hasProgrammazione ? onCreateFase : onCreateProgrammazione}
-        className="mt-5 inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold text-white"
-        style={{ backgroundColor: coloreClub }}
+        className="mt-5 inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold text-on-club"
+        style={{ backgroundColor: "var(--club)" }}
       >
         <Plus size={17} />
         {hasProgrammazione ? "Crea mesociclo" : "Crea programmazione"}

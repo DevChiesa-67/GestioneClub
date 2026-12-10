@@ -187,9 +187,9 @@ const numeroDestinatari = isTutti
         <div
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium"
           style={{
-            backgroundColor: `${coloreClub}18`,
-            color: coloreClub,
-            border: `1px solid ${coloreClub}35`,
+            backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+            color: "var(--club-ink)",
+            border: `1px solid color-mix(in srgb, var(--club) 21%, transparent)`,
           }}
         >
           <Send size={16} />
@@ -234,8 +234,8 @@ const numeroDestinatari = isTutti
           <div
             className="flex h-10 w-10 items-center justify-center rounded-xl"
             style={{
-              backgroundColor: `${coloreClub}18`,
-              color: coloreClub,
+              backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+              color: "var(--club-ink)",
             }}
           >
             <Megaphone size={20} />
@@ -272,8 +272,8 @@ const numeroDestinatari = isTutti
             <div
               className="flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold"
               style={{
-                backgroundColor: `${coloreClub}18`,
-                color: coloreClub,
+                backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+                color: "var(--club-ink)",
               }}
             >
               {allegati.length}
@@ -323,8 +323,8 @@ const numeroDestinatari = isTutti
     <div
       className="flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold"
       style={{
-        backgroundColor: `${coloreClub}18`,
-        color: coloreClub,
+        backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+        color: "var(--club-ink)",
       }}
     >
       {numeroDestinatari}
@@ -379,8 +379,8 @@ function StatCard({
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
           style={{
-            backgroundColor: `${coloreClub}18`,
-            color: coloreClub,
+            backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+            color: "var(--club-ink)",
           }}
         >
           {icon}

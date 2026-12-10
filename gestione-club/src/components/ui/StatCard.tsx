@@ -1,29 +1,27 @@
-import { ReactNode } from "react";
-import { AppCard } from "./AppCard";
+import type { ReactNode } from "react";
+
+import { cn } from "@/lib/utils";
 
 type StatCardProps = {
   title: string;
   value: string | number;
-  description?: string;
+  description?: ReactNode;
   icon?: ReactNode;
+  className?: string;
 };
 
-export function StatCard({ title, value, description, icon }: StatCardProps) {
+/** Indicatore KPI: etichetta, numero grande (Barlow Condensed), nota. */
+export function StatCard({ title, value, description, icon, className }: StatCardProps) {
   return (
-    <AppCard>
-      <div className="flex items-center gap-4">
-        {icon && (
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#d71920]">
-            {icon}
-          </div>
-        )}
-
-        <div>
-          <p className="text-sm uppercase tracking-wide text-zinc-400">{title}</p>
-          <p className="mt-1 text-3xl font-bold text-white">{value}</p>
-          {description && <p className="mt-1 text-sm text-zinc-400">{description}</p>}
-        </div>
+    <div className={cn("min-w-0 rounded-2xl border border-line bg-card p-4 sm:p-5", className)}>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm font-medium text-muted">{title}</p>
+        {icon && <span className="text-muted" aria-hidden="true">{icon}</span>}
       </div>
-    </AppCard>
+      <p className="tabular mt-1 font-display text-4xl font-semibold leading-none text-ink">
+        {value}
+      </p>
+      {description && <p className="mt-2 text-sm text-muted">{description}</p>}
+    </div>
   );
 }

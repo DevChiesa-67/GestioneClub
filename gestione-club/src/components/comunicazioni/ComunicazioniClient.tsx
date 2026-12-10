@@ -986,7 +986,7 @@ export default function ComunicazioniClient() {
                           <span
                             className={`
                               inline-flex shrink-0 rounded-full
-                              px-2.5 py-1 text-[11px] font-medium
+                              px-2.5 py-1 text-xs font-medium
                               sm:px-3 sm:text-xs
                               ${
                                 letta
@@ -1111,7 +1111,7 @@ export default function ComunicazioniClient() {
                             className="
                               inline-flex shrink-0 rounded-full
                               bg-zinc-800 px-2.5 py-1
-                              text-[11px] text-zinc-300
+                              text-xs text-zinc-300
                               sm:px-3 sm:text-xs
                             "
                           >
@@ -1156,7 +1156,7 @@ export default function ComunicazioniClient() {
           className="
             fixed inset-0 z-50
             flex items-end justify-center
-            bg-black/70
+            bg-scrim
             sm:items-center sm:p-4
           "
         >

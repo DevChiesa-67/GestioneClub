@@ -447,7 +447,7 @@ export default function ReportTestClient({
         <AppCard>
           <div className="flex items-center gap-2 text-zinc-500">
             <Dumbbell size={16} />
-            <span className="truncate text-[11px] font-black uppercase sm:text-xs">
+            <span className="truncate text-xs font-black uppercase sm:text-xs">
               Misurazioni
             </span>
           </div>
@@ -460,7 +460,7 @@ export default function ReportTestClient({
         <AppCard>
           <div className="flex items-center gap-2 text-zinc-500">
             <Target size={16} />
-            <span className="truncate text-[11px] font-black uppercase sm:text-xs">
+            <span className="truncate text-xs font-black uppercase sm:text-xs">
               Media
             </span>
           </div>
@@ -473,7 +473,7 @@ export default function ReportTestClient({
         <AppCard>
           <div className="flex items-center gap-2 text-zinc-500">
             <TrendingUp size={16} />
-            <span className="truncate text-[11px] font-black uppercase sm:text-xs">
+            <span className="truncate text-xs font-black uppercase sm:text-xs">
               Migliore
             </span>
           </div>
@@ -486,7 +486,7 @@ export default function ReportTestClient({
         <AppCard>
           <div className="flex items-center gap-2 text-zinc-500">
             <Target size={16} />
-            <span className="truncate text-[11px] font-black uppercase sm:text-xs">
+            <span className="truncate text-xs font-black uppercase sm:text-xs">
               Obiettivi
             </span>
           </div>
@@ -544,21 +544,21 @@ export default function ReportTestClient({
                 data={trend.punti}
                 margin={{ top: 12, right: 16, left: 4, bottom: 8 }}
               >
-                <CartesianGrid stroke="#27272a" strokeDasharray="4 4" />
+                <CartesianGrid stroke="var(--line)" strokeDasharray="4 4" />
                 <XAxis
                   dataKey="etichetta"
-                  tick={{ fill: "#a1a1aa", fontSize: 11 }}
+                  tick={{ fill: "var(--muted)", fontSize: 13 }}
                   tickLine={false}
                   axisLine={false}
                 />
                 <YAxis
                   tickFormatter={(value) => `${formatNumber(Number(value), 0)}%`}
-                  tick={{ fill: "#a1a1aa", fontSize: 11 }}
+                  tick={{ fill: "var(--muted)", fontSize: 13 }}
                   tickLine={false}
                   axisLine={false}
                   width={52}
                 />
-                <ReferenceLine y={0} stroke="#71717a" strokeDasharray="4 4" />
+                <ReferenceLine y={0} stroke="var(--muted)" strokeDasharray="4 4" />
                 <Tooltip
                   labelFormatter={(_, payload) =>
                     payload?.[0]?.payload?.data
@@ -570,15 +570,15 @@ export default function ReportTestClient({
                   }
                   cursor={{ stroke: "#ffffff", strokeDasharray: "5 4" }}
                   contentStyle={{
-                    background: "#18181b",
+                    background: "var(--card)",
                     border: "1px solid #3f3f46",
                     borderRadius: 12,
                   }}
-                  labelStyle={{ color: "#a1a1aa", fontWeight: 700 }}
+                  labelStyle={{ color: "var(--muted)", fontWeight: 700 }}
                 />
                 {trend.serie.length > 1 && (
                   <Legend
-                    wrapperStyle={{ color: "#a1a1aa", fontSize: 11 }}
+                    wrapperStyle={{ color: "var(--muted)", fontSize: 13 }}
                   />
                 )}
                 {trend.serie.map((serie, indice) => (
@@ -629,11 +629,11 @@ export default function ReportTestClient({
                       <div className="text-xs font-black text-white">
                         {formatDate(colonna.data)}
                       </div>
-                      <div className="mt-1 text-[11px] font-bold text-zinc-400">
+                      <div className="mt-1 text-xs font-bold text-zinc-400">
                         {colonna.test}
                       </div>
                       {colonna.unita && (
-                        <div className="mt-0.5 text-[10px] text-zinc-600">
+                        <div className="mt-0.5 text-xs text-zinc-600">
                           {colonna.unita}
                         </div>
                       )}
@@ -644,7 +644,7 @@ export default function ReportTestClient({
               <tbody>
                 {matrice.giocatori.map(({ id, giocatore }) => (
                   <tr key={id} className="border-b border-white/5">
-                    <th className="sticky left-0 z-10 bg-[#111113] px-4 py-3 text-left text-sm font-bold text-white">
+                    <th className="sticky left-0 z-10 bg-card px-4 py-3 text-left text-sm font-bold text-white">
                       {giocatore.nome} {giocatore.cognome}
                     </th>
                     {matrice.colonne.map((colonna) => {
@@ -798,7 +798,7 @@ export default function ReportTestClient({
 
                   <div className="mt-4 grid grid-cols-3 gap-2">
                     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
-                      <div className="text-[10px] font-black uppercase text-zinc-600">
+                      <div className="text-xs font-black uppercase text-zinc-600">
                         Valore
                       </div>
 
@@ -808,7 +808,7 @@ export default function ReportTestClient({
                     </div>
 
                     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
-                      <div className="text-[10px] font-black uppercase text-zinc-600">
+                      <div className="text-xs font-black uppercase text-zinc-600">
                         Obiettivo
                       </div>
 
@@ -818,7 +818,7 @@ export default function ReportTestClient({
                     </div>
 
                     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
-                      <div className="text-[10px] font-black uppercase text-zinc-600">
+                      <div className="text-xs font-black uppercase text-zinc-600">
                         Delta
                       </div>
 

@@ -128,9 +128,9 @@ export default async function DashboardMedical() {
 
   return (
     <div
-      className="rounded-2xl border bg-[#171717] p-4 sm:p-6"
+      className="rounded-2xl border bg-card p-4 sm:p-6"
       style={{
-        borderColor: `${themeColor}33`,
+        borderColor: "color-mix(in srgb, var(--club) 20%, transparent)",
       }}
     >
       <div className="mb-5 flex items-center justify-between gap-3">
@@ -140,7 +140,7 @@ export default async function DashboardMedical() {
 
         <span
           className="h-2.5 w-2.5 rounded-full"
-          style={{ backgroundColor: themeColor }}
+          style={{ backgroundColor: "var(--club)" }}
         />
       </div>
 
@@ -163,7 +163,7 @@ export default async function DashboardMedical() {
                 <div
                   className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border bg-zinc-800"
                   style={{
-                    borderColor: `${themeColor}66`,
+                    borderColor: "color-mix(in srgb, var(--club) 40%, transparent)",
                   }}
                 >
                   {player?.foto_url ? (
@@ -177,7 +177,7 @@ export default async function DashboardMedical() {
                     <div
                       className="flex h-full w-full items-center justify-center text-sm font-bold text-white"
                       style={{
-                        backgroundColor: `${themeColor}55`,
+                        backgroundColor: "color-mix(in srgb, var(--club) 33%, transparent)",
                       }}
                     >
                       {player?.nome?.[0] ?? "?"}
@@ -199,8 +199,8 @@ export default async function DashboardMedical() {
               <span
                 className="shrink-0 rounded-full border px-3 py-1 text-xs font-bold text-white"
                 style={{
-                  backgroundColor: urgent ? themeColor : `${themeColor}22`,
-                  borderColor: `${themeColor}55`,
+                  backgroundColor: urgent ? themeColor : "color-mix(in srgb, var(--club) 13%, transparent)",
+                  borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
                   color: urgent ? "#ffffff" : themeColor,
                 }}
               >

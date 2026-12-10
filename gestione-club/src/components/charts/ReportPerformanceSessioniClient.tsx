@@ -1547,7 +1547,7 @@ function PerformanceTable({
                 </button>
               </div>
 
-              <p className="mt-1 text-[10px] text-zinc-600">
+              <p className="mt-1 text-xs text-zinc-600">
                 Appesa al valore: 12,5%. Con % il totale è la media.
               </p>
             </div>
@@ -1699,7 +1699,7 @@ function PerformanceTable({
 
                   <span
                     className={[
-                      "ml-3 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-[10px]",
+                      "ml-3 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs",
                       active
                         ? "border-white bg-white text-zinc-950"
                         : "border-white/10 text-transparent",
@@ -1730,7 +1730,7 @@ function PerformanceTable({
                 <span>{column.label}</span>
 
                 {column.suffisso && (
-                  <span className="rounded bg-white/10 px-1.5 text-[10px] text-zinc-300">
+                  <span className="rounded bg-white/10 px-1.5 text-xs text-zinc-300">
                     {column.suffisso}
                   </span>
                 )}

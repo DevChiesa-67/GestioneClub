@@ -57,7 +57,7 @@ const ICONS: Record<ToastType, typeof CheckCircle2> = {
  * bordo bianco trasparente, es. Topbar): il tipo di toast cambia solo
  * il colore dell'icona/barra laterale, non più tutto lo sfondo.
  */
-const CARD_STYLE = "border-white/10 bg-[#171717] text-zinc-200";
+const CARD_STYLE = "border-white/10 bg-card text-zinc-200";
 
 const ICON_STYLES: Record<ToastType, string> = {
   success: "text-emerald-400",

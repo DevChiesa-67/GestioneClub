@@ -187,13 +187,13 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#050505] text-white">
+    <main className="relative min-h-screen overflow-hidden bg-app text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_left,#4289ff_0%,transparent_32%),radial-gradient(circle_at_right,#1f1f1f_0%,transparent_35%)]" />
 
       <div className="relative grid min-h-screen grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
         {/* Pannello sinistro desktop */}
         <section className="relative hidden overflow-hidden lg:block">
-          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/10 to-[#050505]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/10 to-app" />
 
           <div className="relative z-10 p-16">
             <div className="flex items-center gap-5">
@@ -294,7 +294,7 @@ export default function RegisterPage() {
           </div>
 
           {/* Card registrazione */}
-          <div className="relative w-full max-w-[620px] overflow-hidden rounded-[28px] border border-[#b8d3d9]/80 bg-[#171717]/85 p-5 shadow-2xl backdrop-blur-xl sm:p-7 lg:w-[58%] lg:max-w-[620px]">
+          <div className="relative w-full max-w-[620px] overflow-hidden rounded-[28px] border border-[#b8d3d9]/80 bg-card/85 p-5 shadow-2xl backdrop-blur-xl sm:p-7 lg:w-[58%] lg:max-w-[620px]">
             <div className="relative z-10">
               <div className="mb-8 text-center">
                 <div className="mx-auto mb-5 hidden h-24 w-24 items-center justify-center overflow-hidden lg:flex">
@@ -464,7 +464,7 @@ export default function RegisterPage() {
                   className={[
                     "flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-bold transition sm:py-4 sm:text-lg",
                     canSubmit
-                      ? "bg-[#b8d3d9] text-[#101010] hover:bg-[#b9151b] hover:text-white"
+                      ? "bg-[#b8d3d9] text-black hover:brightness-95 hover:text-white"
                       : "cursor-not-allowed bg-[#b8d3d9]/20 text-zinc-500",
                   ].join(" ")}
                 >
@@ -497,7 +497,7 @@ export default function RegisterPage() {
                   </div>
 
                   <div className="relative flex justify-center">
-                    <span className="bg-[#171717] px-4 text-xs uppercase tracking-wider text-zinc-500">
+                    <span className="bg-card px-4 text-xs uppercase tracking-wider text-zinc-500">
                       oppure
                     </span>
                   </div>
@@ -510,7 +510,7 @@ export default function RegisterPage() {
 
                   <Link
                     href="/login"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#b8d3d9]/70 bg-[#b8d3d9]/10 px-5 py-3 text-base font-bold text-[#b8d3d9] transition hover:bg-[#b8d3d9] hover:text-[#101010] sm:py-4 sm:text-lg"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#b8d3d9]/70 bg-[#b8d3d9]/10 px-5 py-3 text-base font-bold text-[#b8d3d9] transition hover:bg-[#b8d3d9] hover:text-black sm:py-4 sm:text-lg"
                   >
                     <UserCheck size={20} />
                     Accedi

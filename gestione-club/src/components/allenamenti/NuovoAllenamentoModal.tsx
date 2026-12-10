@@ -1166,7 +1166,7 @@ if (settimanaProgrammata?.fase_id) {
                   }
                   className="w-full rounded-xl border bg-zinc-950 px-4 py-3 text-white outline-none"
                   style={{
-                    borderColor: `${themeColor}55`,
+                    borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
                   }}
                 >
                   <option value="Seduta Mattutina">
@@ -1189,7 +1189,7 @@ if (settimanaProgrammata?.fase_id) {
                   value={oraInizio}
                   onChange={(e) => setOraInizio(e.target.value)}
                   className="w-full rounded-xl border bg-zinc-950 px-4 py-3 text-white outline-none"
-                  style={{ borderColor: `${themeColor}55` }}
+                  style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
                 />
               </div>
 
@@ -1200,7 +1200,7 @@ if (settimanaProgrammata?.fase_id) {
 
                 <div
                   className="flex w-full items-center rounded-xl border bg-zinc-900/60 px-4 py-3 text-zinc-300"
-                  style={{ borderColor: `${themeColor}30` }}
+                  style={{ borderColor: "color-mix(in srgb, var(--club) 19%, transparent)" }}
                 >
                   {oraFine || "—"}
                 </div>
@@ -1369,7 +1369,7 @@ if (settimanaProgrammata?.fase_id) {
                       ) : (
                         <div className="overflow-x-auto rounded-xl border border-zinc-700">
                           <table className="w-full min-w-[720px] border-collapse text-sm">
-                            <thead style={{ backgroundColor: themeColor }}>
+                            <thead style={{ backgroundColor: "var(--club)" }}>
                               <tr className="text-left text-white">
                                 <th className="border border-black/10 px-3 py-2 font-semibold">
                                   Sezione
@@ -1498,7 +1498,7 @@ if (settimanaProgrammata?.fase_id) {
                   type="button"
                   onClick={aggiungiLavoro}
                   className="mt-4 inline-flex items-center gap-2 text-sm font-bold"
-                  style={{ color: themeColor }}
+                  style={{ color: "var(--club-ink)" }}
                 >
                   <Plus size={16} />
                   Inserisci il primo lavoro
@@ -1514,7 +1514,7 @@ if (settimanaProgrammata?.fase_id) {
 
                 <div className="overflow-x-auto rounded-2xl border border-zinc-800">
                   <table className="min-w-[1500px] w-full border-collapse text-sm">
-                    <thead style={{ backgroundColor: themeColor }}>
+                    <thead style={{ backgroundColor: "var(--club)" }}>
                       <tr className="text-left text-white">
                         <th className="px-3 py-2.5 font-semibold">Orario</th>
                         <th className="px-3 py-2.5 font-semibold">Tipo</th>
@@ -1779,10 +1779,10 @@ if (settimanaProgrammata?.fase_id) {
                 <button
                   type="button"
                   onClick={aggiungiLavoro}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition sm:w-auto"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-on-club transition sm:w-auto"
                   style={{
-                    backgroundColor: themeColor,
-                    boxShadow: `0 10px 25px ${themeColor}25`,
+                    backgroundColor: "var(--club)",
+                    boxShadow: `0 10px 25px color-mix(in srgb, var(--club) 15%, transparent)`,
                   }}
                 >
                   <Plus size={16} />
@@ -2526,10 +2526,10 @@ if (settimanaProgrammata?.fase_id) {
                 <button
                   type="button"
                   onClick={aggiungiLavoro}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition sm:w-auto"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-on-club transition sm:w-auto"
                   style={{
-                    backgroundColor: themeColor,
-                    boxShadow: `0 10px 25px ${themeColor}25`,
+                    backgroundColor: "var(--club)",
+                    boxShadow: `0 10px 25px color-mix(in srgb, var(--club) 15%, transparent)`,
                   }}
                 >
                   <Plus size={16} />
@@ -2545,10 +2545,10 @@ if (settimanaProgrammata?.fase_id) {
               type="button"
               onClick={salvaAllenamento}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 font-bold text-white transition disabled:opacity-50 sm:w-auto"
+              className="flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 font-bold text-on-club transition disabled:opacity-50 sm:w-auto"
               style={{
-                backgroundColor: themeColor,
-                boxShadow: `0 12px 30px ${themeColor}33`,
+                backgroundColor: "var(--club)",
+                boxShadow: `0 12px 30px color-mix(in srgb, var(--club) 20%, transparent)`,
               }}
             >
               <Save size={18} />
@@ -2733,7 +2733,7 @@ function SelectField({
           className="w-full rounded-xl border bg-zinc-900 px-3 py-2 text-white outline-none"
           style={{
             borderColor: themeColor
-              ? `${themeColor}55`
+              ? "color-mix(in srgb, var(--club) 33%, transparent)"
               : undefined,
           }}
         />
@@ -2759,7 +2759,7 @@ function SelectField({
         className="w-full rounded-xl border bg-zinc-900 px-3 py-2 text-white outline-none"
         style={{
           borderColor: themeColor
-            ? `${themeColor}55`
+            ? "color-mix(in srgb, var(--club) 33%, transparent)"
             : undefined,
         }}
       >

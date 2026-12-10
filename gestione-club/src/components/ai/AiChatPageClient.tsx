@@ -149,7 +149,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
         flex-col
         border-l
         border-white/[0.07]
-        bg-[#0A0A0B]/95
+        bg-app/95
         p-4
         backdrop-blur-2xl
       "
@@ -278,7 +278,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
 
           <p
             className="
-              text-[10px]
+              text-xs
               font-semibold
               uppercase
               tracking-[0.18em]
@@ -301,7 +301,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
             bg-white/[0.035]
             px-2
             py-0.5
-            text-[10px]
+            text-xs
             font-medium
             text-zinc-500
           "
@@ -380,7 +380,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
                 />
               )}
 
-              <span className="line-clamp-2 text-[13px] font-medium leading-5">
+              <span className="line-clamp-2 text-xs font-medium leading-5">
                 {conv.titolo}
               </span>
 
@@ -388,7 +388,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
                 className="
                   mt-1.5
                   block
-                  text-[10px]
+                  text-xs
                   text-zinc-600
                   transition-colors
                   group-hover:text-zinc-500
@@ -417,7 +417,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
         overflow-hidden
         rounded-[28px]
         border
-        bg-[#070708]
+        bg-app
         text-white
         lg:grid-cols-[minmax(0,1fr)_340px]
       "
@@ -465,7 +465,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
             justify-between
             border-b
             border-white/[0.07]
-            bg-[#0A0A0B]/75
+            bg-app/75
             px-4
             py-4
             backdrop-blur-2xl
@@ -501,7 +501,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
                   w-3
                   rounded-full
                   border-[3px]
-                  border-[#0A0A0B]
+                  border-line
                 "
                 style={{ backgroundColor: brandColor }}
               />
@@ -509,7 +509,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-[15px] font-semibold tracking-[-0.02em]">
+                <h1 className="truncate text-base font-semibold tracking-[-0.02em]">
                   Claude AI
                 </h1>
 
@@ -519,7 +519,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
                     border
                     px-2
                     py-0.5
-                    text-[9px]
+                    text-xs
                     font-semibold
                     uppercase
                     tracking-wider
@@ -552,7 +552,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
                 bg-white/[0.03]
                 px-3
                 py-1.5
-                text-[11px]
+                text-xs
                 text-zinc-500
                 md:flex
               "
@@ -597,7 +597,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
     flex-1
     space-y-6
     overflow-y-auto
-            bg-[#080809]
+            bg-app
             px-4
             py-5
             md:px-6
@@ -762,7 +762,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
                         border-t
                         border-white/[0.07]
                         pt-2.5
-                        text-[10px]
+                        text-xs
                         text-zinc-600
                       "
                     >
@@ -827,7 +827,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
           className="
             border-t
             border-white/[0.07]
-            bg-[#0A0A0B]/90
+            bg-app/90
             p-3
             backdrop-blur-2xl
             md:p-4
@@ -913,7 +913,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
             </button>
           </div>
 
-          <p className="mt-2 hidden text-center text-[10px] text-zinc-700 sm:block">
+          <p className="mt-2 hidden text-center text-xs text-zinc-700 sm:block">
             Invio con Enter · Nuova riga con Shift + Enter
           </p>
         </footer>
@@ -943,7 +943,7 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
               flex-col
               border-l
               border-white/[0.08]
-              bg-[#0A0A0B]
+              bg-app
               shadow-2xl
             "
           >

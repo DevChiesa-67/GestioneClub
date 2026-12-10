@@ -198,7 +198,7 @@ Nessun dato disponibile. </div>
 
         {inHover && (
           <div className="pointer-events-none absolute top-0 left-1/2 z-10 -translate-x-1/2 rounded-xl border border-zinc-700 bg-zinc-950/95 px-3 py-2 shadow-2xl">
-            <p className="whitespace-nowrap text-[11px] font-black uppercase tracking-wider text-zinc-400">
+            <p className="whitespace-nowrap text-xs font-black uppercase tracking-wider text-zinc-400">
               {formatData(item.data)}
             </p>
 
@@ -266,7 +266,7 @@ Nessun dato disponibile. </div>
 </div>
 
 {dati.length > 3 && (
-  <p className="mt-1 text-center text-[10px] text-zinc-600 sm:hidden">
+  <p className="mt-1 text-center text-xs text-zinc-600 sm:hidden">
     Scorri lateralmente per vedere tutte le giornate.
   </p>
 )}
@@ -375,20 +375,20 @@ function TabellaPresenzePerGiocatore({
       <table className="w-full border-collapse">
         <thead>
           <tr className="bg-black/30">
-            <th className="sticky left-0 z-10 bg-[#18181b] px-3 py-3 text-left text-xs font-black uppercase tracking-wide text-zinc-400">
+            <th className="sticky left-0 z-10 bg-card px-3 py-3 text-left text-xs font-black uppercase tracking-wide text-zinc-400">
               Giocatore
             </th>
 
             {date.map((data) => (
               <th
                 key={data}
-                className="whitespace-nowrap border-b border-white/10 px-2 py-3 text-center text-[11px] font-black text-zinc-400"
+                className="whitespace-nowrap border-b border-white/10 px-2 py-3 text-center text-xs font-black text-zinc-400"
               >
                 {formatData(data)}
               </th>
             ))}
 
-            <th className="whitespace-nowrap border-b border-white/10 px-3 py-3 text-center text-[11px] font-black text-zinc-400">
+            <th className="whitespace-nowrap border-b border-white/10 px-3 py-3 text-center text-xs font-black text-zinc-400">
               Presenze
             </th>
           </tr>
@@ -418,7 +418,7 @@ function TabellaPresenzePerGiocatore({
 
             return (
               <tr key={id} className="border-t border-white/5">
-                <th className="sticky left-0 z-10 bg-[#18181b] px-3 py-2 text-left">
+                <th className="sticky left-0 z-10 bg-card px-3 py-2 text-left">
                   <span className="flex items-center gap-2">
                     {giocatore?.foto_url ? (
                       <Image
@@ -430,8 +430,8 @@ function TabellaPresenzePerGiocatore({
                       />
                     ) : (
                       <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
-                        style={{ backgroundColor: `${themeColor}66` }}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                        style={{ backgroundColor: "color-mix(in srgb, var(--club) 40%, transparent)" }}
                       >
                         {iniziali}
                       </span>
@@ -464,7 +464,7 @@ function TabellaPresenzePerGiocatore({
                       {info ? (
                         <span
                           title={info.title}
-                          className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-[11px] font-black text-white"
+                          className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-xs font-black text-white"
                           style={{ backgroundColor: info.color }}
                         >
                           {info.label}
@@ -839,7 +839,7 @@ return ( <div className="space-y-4 sm:space-y-5"> <div className="grid grid-cols
       >
         <div className="flex items-center justify-between gap-2 p-3 sm:p-5">
           <div className="min-w-0">
-            <p className="truncate text-[11px] text-zinc-400 sm:text-xs">
+            <p className="truncate text-xs text-zinc-400 sm:text-xs">
               {stato.title}
             </p>
 

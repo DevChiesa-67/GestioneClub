@@ -13,7 +13,7 @@ export default async function DashboardReports() {
   const themeColor = await getThemeColor();
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#171717] p-4 sm:p-6">
+    <div className="rounded-2xl border border-white/10 bg-card p-4 sm:p-6">
       <h2 className="mb-5 text-lg font-bold text-white sm:text-xl">
         Report da leggere
       </h2>
@@ -31,8 +31,8 @@ export default async function DashboardReports() {
             <div
               className="flex h-11 w-11 items-center justify-center rounded-xl border text-white"
               style={{
-                borderColor: `${themeColor}66`,
-                color: themeColor,
+                borderColor: "color-mix(in srgb, var(--club) 40%, transparent)",
+                color: "var(--club-ink)",
               }}
             >
               <FileText size={21} />
@@ -50,7 +50,7 @@ export default async function DashboardReports() {
             <ChevronRight
               size={20}
               style={{
-                color: themeColor,
+                color: "var(--club-ink)",
               }}
             />
           </div>
@@ -60,8 +60,8 @@ export default async function DashboardReports() {
       <button
         className="mt-5 w-full rounded-xl border py-3 text-sm font-bold transition hover:text-white"
         style={{
-          color: themeColor,
-          borderColor: `${themeColor}55`,
+          color: "var(--club-ink)",
+          borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
         }}
       >
         Vedi tutti i report

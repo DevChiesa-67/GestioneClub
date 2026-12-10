@@ -109,8 +109,8 @@ export default function NuovoTipoTestModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
-      <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#111] shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim px-4">
+      <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-card shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <h2 className="text-lg font-bold text-white">
             {testDaModificare ? "Modifica tipo di test" : "Nuovo tipo di test"}
@@ -215,8 +215,8 @@ export default function NuovoTipoTestModal({
           <button
             onClick={handleSubmit}
             disabled={isPending}
-            style={{ backgroundColor: coloreFlag }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold text-white disabled:opacity-60"
+            style={{ backgroundColor: "var(--club)" }}
+            className="flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold text-on-club disabled:opacity-60"
           >
             {isPending ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} />}
             {testDaModificare ? "Aggiorna test" : "Salva test"}

@@ -1,12 +1,207 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+/*
+ * DESIGN SYSTEM – token
+ * =====================
+ * Due temi con gli stessi token: [data-theme="light"] (default) e
+ * [data-theme="dark"] su <html>. La scelta è salvata in localStorage
+ * (chiave "myclub-tema") e applicata prima del primo paint da uno script
+ * inline nel layout radice.
+ *
+ * La scala zinc e white/black di Tailwind sono rimappate sui token del
+ * tema: le classi già usate nel gestionale (text-white, bg-zinc-950,
+ * border-zinc-800, bg-white/5 …) seguono così automaticamente il tema.
+ *   text-white   → testo principale       bg-zinc-950 → card
+ *   zinc-400/500 → testo secondario       bg-zinc-900 → superficie rialzata
+ *   zinc-800     → bordi                  bg-white/x  → velature sul testo
+ *
+ * Colore del club: --club, --on-club, --club-ink (vedi lib/colore-club.ts).
+ * Si usa SOLO per azione principale, voce di menu attiva, evidenziazioni,
+ * serie principale dei grafici e card della prossima partita.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --raised: #F7F8FA;
+  --line: #E4E7EB;
+  --line-strong: #CFD5DC;
+  --ink: #1F2329;
+  --muted: #5B6470;
+  --scrim: rgba(15, 17, 20, 0.55);
+
+  --z-50: #15181C;
+  --z-100: #1F2329;
+  --z-200: #2A3038;
+  --z-300: #3A414A;
+  --z-400: #5B6470;
+  --z-500: #5B6470;
+  --z-600: #5B6470;
+  --z-700: #CFD5DC;
+  --z-800: #E4E7EB;
+  --z-900: #F7F8FA;
+  --z-950: #FFFFFF;
+  --c-white: #1F2329;
+  --c-black: #FFFFFF;
+
+  --club-ink: var(--club-ink-light, var(--club));
+
+  --ok: #0F7B3F;
+  --ok-bg: #E3F4EA;
+  --warn: #9A5200;
+  --warn-bg: #FDF0DD;
+  --danger: #B42318;
+  --danger-bg: #FDE8E7;
+  --info: #1D5FA8;
+  --info-bg: #E5EEF9;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1013;
+  --card: #15181C;
+  --raised: #1B1F24;
+  --line: #23272D;
+  --line-strong: #2E333A;
+  --ink: #E8EAED;
+  --muted: #A3AAB4;
+  --scrim: rgba(0, 0, 0, 0.7);
+
+  --z-50: #F3F4F6;
+  --z-100: #E8EAED;
+  --z-200: #DADDE1;
+  --z-300: #C8CDD3;
+  --z-400: #A3AAB4;
+  --z-500: #A3AAB4;
+  --z-600: #959CA7;
+  --z-700: #2E333A;
+  --z-800: #23272D;
+  --z-900: #1B1F24;
+  --z-950: #15181C;
+  --c-white: #E8EAED;
+  --c-black: #0A0B0D;
+
+  --club-ink: var(--club-ink-dark, var(--club));
+
+  --ok: #4ADE80;
+  --ok-bg: rgba(74, 222, 128, 0.12);
+  --warn: #FBBF24;
+  --warn-bg: rgba(251, 191, 36, 0.12);
+  --danger: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --info: #7CB4F5;
+  --info-bg: rgba(124, 180, 245, 0.12);
+}
+
+:root {
+  --club: #d71920;
+  --on-club: #FFFFFF;
+}
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Inter Variable", ui-sans-serif, sans-serif;
+
+  /* Corpo 15 px, minimo assoluto 13 px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5rem;
+}
+
+@theme inline {
+  --color-zinc-50: var(--z-50);
+  --color-zinc-100: var(--z-100);
+  --color-zinc-200: var(--z-200);
+  --color-zinc-300: var(--z-300);
+  --color-zinc-400: var(--z-400);
+  --color-zinc-500: var(--z-500);
+  --color-zinc-600: var(--z-600);
+  --color-zinc-700: var(--z-700);
+  --color-zinc-800: var(--z-800);
+  --color-zinc-900: var(--z-900);
+  --color-zinc-950: var(--z-950);
+  --color-neutral-400: var(--z-400);
+  --color-neutral-500: var(--z-500);
+  --color-neutral-800: var(--z-800);
+  --color-neutral-900: var(--z-900);
+  --color-neutral-950: var(--z-950);
+  --color-white: var(--c-white);
+  --color-black: var(--c-black);
+
+  --color-app: var(--bg);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-scrim: var(--scrim);
+
+  --color-club: var(--club);
+  --color-on-club: var(--on-club);
+  --color-club-ink: var(--club-ink);
+  --color-club-soft: color-mix(in srgb, var(--club) 10%, transparent);
+
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  /* Colore fisso, indipendente dal tema (testo sopra foto o colori pieni). */
+  --color-pure-white: #FFFFFF;
+}
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  font-size: 16px;
+}
+
 body {
   margin: 0;
-  background: #080808;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/* Numeri tabellari (KPI, tabelle) */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visibile per tastiera, coerente nei due temi. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--club-ink);
+  outline-offset: 2px;
+}
+
+/* Area cliccabile minima 44 px per i pulsanti di sola icona. */
+.tap {
+  min-height: 44px;
+  min-width: 44px;
 }
 
 /*
@@ -26,7 +221,7 @@ body {
  */
 .scrollbar-gestionale {
   scrollbar-width: thin;
-  scrollbar-color: #3f3f46 transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 .scrollbar-gestionale::-webkit-scrollbar {
@@ -35,17 +230,17 @@ body {
 }
 
 .scrollbar-gestionale::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: transparent;
   border-radius: 999px;
 }
 
 .scrollbar-gestionale::-webkit-scrollbar-thumb {
-  background: #3f3f46;
+  background: var(--line-strong);
   border-radius: 999px;
 }
 
 .scrollbar-gestionale::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+  background: var(--muted);
 }
 
 .scrollbar-gestionale::-webkit-scrollbar-corner {

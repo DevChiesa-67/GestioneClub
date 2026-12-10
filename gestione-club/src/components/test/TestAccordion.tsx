@@ -200,7 +200,7 @@ export default function TestAccordion({
           <div className="space-y-3">
             <div
               className="rounded-xl border border-white/10 p-4"
-              style={{ borderColor: `${coloreFlag}66` }}
+              style={{ borderColor: "color-mix(in srgb, var(--club) 40%, transparent)" }}
             >
               <p className="text-sm text-zinc-500">Obiettivo raggiunto</p>
               <p className="mt-1 text-4xl font-black text-white">

@@ -893,7 +893,7 @@ export default function UtentiPermessiClient({
               {colonnePerCategoria.map(
                 ([categoria, colonne]) => (
                   <div key={categoria}>
-                    <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-zinc-500">
+                    <p className="mb-2 text-xs font-bold uppercase tracking-wide text-zinc-500">
                       {categoria}
                     </p>
 
@@ -925,7 +925,7 @@ export default function UtentiPermessiClient({
                               {colonna.label}
                             </span>
 
-                            <span className="shrink-0 text-[10px]">
+                            <span className="shrink-0 text-xs">
                               {visibile ? "visibile" : "nascosta"}
                             </span>
                           </button>
@@ -1064,7 +1064,7 @@ export default function UtentiPermessiClient({
                       {nomeTipo}
                     </h2>
 
-                    <span className="rounded-md bg-zinc-800 px-2 py-0.5 font-mono text-[11px] text-zinc-400">
+                    <span className="rounded-md bg-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-400">
                       {codiceTipoProfilo}
                     </span>
                   </div>
@@ -1262,7 +1262,7 @@ export default function UtentiPermessiClient({
       )}
 
       {openTipiProfilo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-950 p-5 shadow-2xl sm:p-6">
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
@@ -1408,12 +1408,12 @@ export default function UtentiPermessiClient({
                             {tipo.nome}
                           </p>
 
-                          <span className="rounded-md bg-zinc-800 px-2 py-0.5 font-mono text-[11px] text-zinc-400">
+                          <span className="rounded-md bg-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-400">
                             {tipo.codice}
                           </span>
 
                           {tipo.protetto && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-300">
                               <ShieldCheck className="h-3 w-3" />
                               Protetto
                             </span>
@@ -1485,7 +1485,7 @@ export default function UtentiPermessiClient({
       )}
 
       {openCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4">
           <div className="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-950 p-5 shadow-2xl sm:p-6">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
@@ -1614,7 +1614,7 @@ export default function UtentiPermessiClient({
       )}
 
       {utenteDaEliminare && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl border border-red-500/30 bg-zinc-950 p-5 shadow-2xl">
             <h3 className="text-lg font-semibold text-white">
               Eliminare questo utente?

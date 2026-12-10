@@ -44,7 +44,7 @@ export default async function GiocatoreDetailPage({
 
   if (userError || !user) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-[#171717] p-6 shadow-2xl shadow-black/20 md:p-8">
+      <div className="rounded-2xl border border-white/10 bg-card p-6 shadow-2xl shadow-black/20 md:p-8">
         <h1 className="text-2xl font-black text-white">
           Utente non autenticato
         </h1>
@@ -67,7 +67,7 @@ export default async function GiocatoreDetailPage({
 
   if (profiloError || !profilo?.last_club_id) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-[#171717] p-6 shadow-2xl shadow-black/20 md:p-8">
+      <div className="rounded-2xl border border-white/10 bg-card p-6 shadow-2xl shadow-black/20 md:p-8">
         <h1 className="text-2xl font-black text-white">
           Nessun club selezionato
         </h1>
@@ -159,7 +159,7 @@ export default async function GiocatoreDetailPage({
 
   if (giocatoreError || !giocatore) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-[#171717] p-6 shadow-2xl shadow-black/20 md:p-8">
+      <div className="rounded-2xl border border-white/10 bg-card p-6 shadow-2xl shadow-black/20 md:p-8">
         <h1 className="text-2xl font-black text-white">
           Giocatore non trovato
         </h1>
@@ -167,7 +167,7 @@ export default async function GiocatoreDetailPage({
         <Link
           href="/giocatori"
           className="mt-4 inline-flex items-center gap-2 text-sm font-bold transition hover:opacity-80"
-          style={{ color: coloreFlag }}
+          style={{ color: "var(--club-ink)" }}
         >
           <ArrowLeft size={16} />
           Torna ai giocatori
@@ -187,13 +187,13 @@ export default async function GiocatoreDetailPage({
       <Link
         href="/giocatori"
         className="inline-flex items-center gap-2 text-sm font-semibold transition hover:opacity-80"
-        style={{ color: coloreFlag }}
+        style={{ color: "var(--club-ink)" }}
       >
         <ArrowLeft size={16} />
         Torna ai giocatori
       </Link>
 
-      <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#171717] shadow-2xl shadow-black/20">
+      <section className="overflow-hidden rounded-3xl border border-white/10 bg-card shadow-2xl shadow-black/20">
         <div className="grid gap-0 lg:grid-cols-[360px_1fr]">
           <div className="relative h-[320px] bg-zinc-900 sm:h-[420px] lg:h-full lg:min-h-[520px]">
             {giocatore.foto_url ? (
@@ -209,8 +209,8 @@ export default async function GiocatoreDetailPage({
               <div
                 className="flex h-full w-full items-center justify-center"
                 style={{
-                  color: coloreFlag,
-                  backgroundColor: `${coloreFlag}18`,
+                  color: "var(--club-ink)",
+                  backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
                 }}
               >
                 <User size={90} />
@@ -220,7 +220,7 @@ export default async function GiocatoreDetailPage({
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-5 lg:hidden">
               <p
                 className="text-xs font-bold uppercase tracking-[0.25em]"
-                style={{ color: coloreFlag }}
+                style={{ color: "var(--club-ink)" }}
               >
                 {giocatore.id_atleta ?? "ID atleta non impostato"}
               </p>
@@ -236,7 +236,7 @@ export default async function GiocatoreDetailPage({
               <div className="hidden lg:block">
                 <p
                   className="text-sm font-bold uppercase tracking-[0.25em]"
-                  style={{ color: coloreFlag }}
+                  style={{ color: "var(--club-ink)" }}
                 >
                   {giocatore.id_atleta ?? "ID atleta non impostato"}
                 </p>
@@ -345,7 +345,7 @@ export default async function GiocatoreDetailPage({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-white/10 bg-[#171717] p-5 shadow-2xl shadow-black/20 md:p-6">
+      <section className="rounded-2xl border border-white/10 bg-card p-5 shadow-2xl shadow-black/20 md:p-6">
         <h2 className="text-xl font-black text-white">Note</h2>
 
         <p className="mt-3 whitespace-pre-wrap leading-7 text-zinc-400">

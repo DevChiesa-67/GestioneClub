@@ -392,7 +392,7 @@ export default function TestPageClient({
             <button
               type="button"
               onClick={() => setOpenAggiungi(true)}
-              style={{ backgroundColor: coloreFlag }}
+              style={{ backgroundColor: "var(--club)" }}
               className="flex min-w-0 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold text-white transition hover:opacity-90 sm:px-5"
             >
               <Plus size={17} className="shrink-0" />
@@ -466,11 +466,11 @@ export default function TestPageClient({
                     </p>
 
                     <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:hidden">
-                      <span className="rounded-full bg-white/5 px-2 py-1 text-[10px] font-bold uppercase text-zinc-400">
+                      <span className="rounded-full bg-white/5 px-2 py-1 text-xs font-bold uppercase text-zinc-400">
                         {gruppo.test.tipo_test}
                       </span>
 
-                      <span className="rounded-full bg-white/5 px-2 py-1 text-[10px] font-bold text-zinc-400">
+                      <span className="rounded-full bg-white/5 px-2 py-1 text-xs font-bold text-zinc-400">
                         {etichettaUnitaTest(gruppo.test.unita_misura)}
                       </span>
                     </div>
@@ -543,11 +543,11 @@ export default function TestPageClient({
                       <div
                         className="min-w-0 rounded-xl border border-white/10 p-3"
                         style={{
-                          borderColor: `${coloreFlag}66`,
-                          backgroundColor: `${coloreFlag}10`,
+                          borderColor: "color-mix(in srgb, var(--club) 40%, transparent)",
+                          backgroundColor: "color-mix(in srgb, var(--club) 6%, transparent)",
                         }}
                       >
-                        <p className="text-[10px] leading-4 text-zinc-500">
+                        <p className="text-xs leading-4 text-zinc-500">
                           Raggiunto
                         </p>
 
@@ -557,7 +557,7 @@ export default function TestPageClient({
                       </div>
 
                       <div className="min-w-0 rounded-xl border border-white/10 bg-white/[0.02] p-3">
-                        <p className="text-[10px] leading-4 text-zinc-500">
+                        <p className="text-xs leading-4 text-zinc-500">
                           Almeno 50%
                         </p>
 
@@ -567,7 +567,7 @@ export default function TestPageClient({
                       </div>
 
                       <div className="min-w-0 rounded-xl border border-white/10 bg-white/[0.02] p-3">
-                        <p className="text-[10px] leading-4 text-zinc-500">
+                        <p className="text-xs leading-4 text-zinc-500">
                           Sotto 50%
                         </p>
 
@@ -605,8 +605,8 @@ export default function TestPageClient({
                               <div
                                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
                                 style={{
-                                  backgroundColor: `${coloreFlag}18`,
-                                  color: coloreFlag,
+                                  backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+                                  color: "var(--club-ink)",
                                 }}
                               >
                                 <User size={19} />
@@ -637,7 +637,7 @@ export default function TestPageClient({
                                 <div className="flex items-center gap-1.5 text-zinc-500">
                                   <TrendingUp size={13} />
 
-                                  <span className="text-[10px] font-bold uppercase tracking-wide">
+                                  <span className="text-xs font-bold uppercase tracking-wide">
                                     Valore
                                   </span>
                                 </div>
@@ -654,7 +654,7 @@ export default function TestPageClient({
                                 <div className="flex items-center gap-1.5 text-zinc-500">
                                   <Target size={13} />
 
-                                  <span className="text-[10px] font-bold uppercase tracking-wide">
+                                  <span className="text-xs font-bold uppercase tracking-wide">
                                     Obiettivo
                                   </span>
                                 </div>
@@ -677,11 +677,11 @@ export default function TestPageClient({
                             {/* STORICO */}
                             <div className="p-4">
                               <div className="mb-3 flex items-center justify-between gap-3">
-                                <p className="text-[10px] font-bold uppercase tracking-wide text-zinc-500">
+                                <p className="text-xs font-bold uppercase tracking-wide text-zinc-500">
                                   Andamento storico
                                 </p>
 
-                                <span className="text-[10px] text-zinc-600">
+                                <span className="text-xs text-zinc-600">
                                   {storico.length} rilevazioni
                                 </span>
                               </div>
@@ -862,7 +862,7 @@ export default function TestPageClient({
                       <div
                         className="rounded-xl border border-white/10 p-4"
                         style={{
-                          borderColor: `${coloreFlag}66`,
+                          borderColor: "color-mix(in srgb, var(--club) 40%, transparent)",
                         }}
                       >
                         <p className="text-sm text-zinc-500">

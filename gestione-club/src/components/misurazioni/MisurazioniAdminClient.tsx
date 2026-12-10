@@ -600,7 +600,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
       <section className="overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950">
         <div
           className="h-1.5 w-full"
-          style={{ backgroundColor: coloreClub }}
+          style={{ backgroundColor: "var(--club)" }}
         />
 
         <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
@@ -631,7 +631,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                 setModalAperta(true);
               }}
               className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110 sm:w-auto"
-              style={{ backgroundColor: coloreClub }}
+              style={{ backgroundColor: "var(--club)" }}
             >
               <Plus className="h-5 w-5" />
               Nuova misurazione
@@ -645,7 +645,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                 setModalBenessereAperta(true);
               }}
               className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110 sm:w-auto"
-              style={{ backgroundColor: coloreClub }}
+              style={{ backgroundColor: "var(--club)" }}
             >
               <Plus className="h-5 w-5" />
               Nuova compilazione
@@ -662,7 +662,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
           style={
             tabPrincipale === "antropometria"
               ? { backgroundColor: coloreClub, color: "#ffffff" }
-              : { color: "#a1a1aa" }
+              : { color: "var(--muted)" }
           }
         >
           Antropometria
@@ -675,7 +675,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
           style={
             tabPrincipale === "benessere"
               ? { backgroundColor: coloreClub, color: "#ffffff" }
-              : { color: "#a1a1aa" }
+              : { color: "var(--muted)" }
           }
         >
           Benessere · RPE
@@ -948,7 +948,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
           >
             <div
               className="h-1 w-full"
-              style={{ backgroundColor: coloreClub }}
+              style={{ backgroundColor: "var(--club)" }}
             />
 
             <div className="p-4">
@@ -1248,7 +1248,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                 >
                   <div
                     className="h-1 w-full"
-                    style={{ backgroundColor: coloreClub }}
+                    style={{ backgroundColor: "var(--club)" }}
                   />
 
                   <div className="p-4">
@@ -1372,7 +1372,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                         />
 
                         <div className="rounded-xl bg-zinc-900 p-3">
-                          <p className="text-[11px] uppercase tracking-wide text-zinc-500">
+                          <p className="text-xs uppercase tracking-wide text-zinc-500">
                             Fastidio
                           </p>
                           <p
@@ -1413,7 +1413,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
       )}
 
       {modalAperta && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 backdrop-blur-sm sm:items-center sm:p-4">
           <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-zinc-800 bg-zinc-950 sm:max-w-2xl sm:rounded-3xl">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-800 bg-zinc-950/95 p-4 backdrop-blur sm:p-5">
               <div>
@@ -1503,7 +1503,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
         >
           <div
             className="h-1 w-full"
-            style={{ backgroundColor: coloreClub }}
+            style={{ backgroundColor: "var(--club)" }}
           />
 
           <div className="p-4">
@@ -1675,8 +1675,8 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
         salvataggio ||
         giocatoriSelezionatiIds.length === 0
       }
-      className="min-h-11 rounded-xl px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-      style={{ backgroundColor: coloreClub }}
+      className="min-h-11 rounded-xl px-5 text-sm font-semibold text-on-club transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+      style={{ backgroundColor: "var(--club)" }}
     >
       {salvataggio
         ? "Salvataggio..."
@@ -1695,7 +1695,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
       )}
 
       {misurazioneInModifica && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 backdrop-blur-sm sm:items-center sm:p-4">
           <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-zinc-800 bg-zinc-950 sm:max-w-lg sm:rounded-3xl">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-800 bg-zinc-950/95 p-4 backdrop-blur sm:p-5">
               <div className="flex min-w-0 items-center gap-3">
@@ -1869,8 +1869,8 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                 <button
                   type="submit"
                   disabled={salvataggioModifica}
-                  className="min-h-11 rounded-xl px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-                  style={{ backgroundColor: coloreClub }}
+                  className="min-h-11 rounded-xl px-5 text-sm font-semibold text-on-club transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                  style={{ backgroundColor: "var(--club)" }}
                 >
                   {salvataggioModifica ? "Salvataggio..." : "Salva modifiche"}
                 </button>
@@ -1881,7 +1881,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
       )}
 
       {modalBenessereAperta && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-scrim backdrop-blur-sm sm:items-center sm:p-4">
           <div className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-zinc-800 bg-zinc-950 sm:max-w-xl sm:rounded-3xl">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-800 bg-zinc-950/95 p-4 backdrop-blur">
               <div className="flex items-center gap-2">
@@ -1991,7 +1991,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                             style={
                               selezionata
                                 ? { backgroundColor: coloreClub, color: "#fff" }
-                                : { backgroundColor: "#18181b", color: "#a1a1aa" }
+                                : { backgroundColor: "var(--card)", color: "var(--muted)" }
                             }
                           >
                             {opzione}
@@ -2012,7 +2012,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                     onChange={setRpeBenessere}
                     accentColor={coloreClub}
                   >
-                    <ul className="mt-2 space-y-0.5 text-[11px] text-zinc-500">
+                    <ul className="mt-2 space-y-0.5 text-xs text-zinc-500">
                       {(stepBenessere === "palestra"
                         ? ANCORAGGI_RPE_PALESTRA
                         : ANCORAGGI_RPE_CAMPO
@@ -2067,7 +2067,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                             style={
                               selezionata
                                 ? { backgroundColor: coloreClub, color: "#fff" }
-                                : { backgroundColor: "#18181b", color: "#a1a1aa" }
+                                : { backgroundColor: "var(--card)", color: "var(--muted)" }
                             }
                           >
                             {opzione.label}
@@ -2105,7 +2105,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                     onClick={() => void handleSubmitBenessere()}
                     disabled={salvataggioBenessere}
                     className="min-h-12 w-full rounded-2xl px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
-                    style={{ backgroundColor: coloreClub }}
+                    style={{ backgroundColor: "var(--club)" }}
                   >
                     {salvataggioBenessere ? "Invio in corso..." : "Invia il modulo"}
                   </button>
@@ -2179,7 +2179,7 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
                     onClick={() => void handleSubmitBenessere()}
                     disabled={salvataggioBenessere}
                     className="min-h-12 w-full rounded-2xl px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
-                    style={{ backgroundColor: coloreClub }}
+                    style={{ backgroundColor: "var(--club)" }}
                   >
                     {salvataggioBenessere ? "Invio in corso..." : "Invia il modulo"}
                   </button>
@@ -2257,7 +2257,7 @@ function MobileValue({
 }) {
   return (
     <div className="rounded-xl bg-zinc-900 p-3">
-      <p className="text-[11px] uppercase tracking-wide text-zinc-500">
+      <p className="text-xs uppercase tracking-wide text-zinc-500">
         {label}
       </p>
       <p className="mt-1 text-sm font-semibold text-white">
@@ -2278,7 +2278,7 @@ function MobileValueColorata({
 }) {
   return (
     <div className="rounded-xl bg-zinc-900 p-3">
-      <p className="text-[11px] uppercase tracking-wide text-zinc-500">
+      <p className="text-xs uppercase tracking-wide text-zinc-500">
         {label}
       </p>
       <p
@@ -2375,7 +2375,7 @@ function ScalaField({
                   style={
                     selezionato
                       ? { backgroundColor: accentColor, color: "#fff" }
-                      : { backgroundColor: "#18181b", color: "#a1a1aa" }
+                      : { backgroundColor: "var(--card)", color: "var(--muted)" }
                   }
                 >
                   {valore}
@@ -2384,7 +2384,7 @@ function ScalaField({
             })}
           </div>
 
-          <div className="mt-1.5 flex justify-between text-[11px] text-zinc-600">
+          <div className="mt-1.5 flex justify-between text-xs text-zinc-600">
             <span>{leftLabel}</span>
             <span>{rightLabel}</span>
           </div>
@@ -2691,7 +2691,7 @@ function GiocatoriMultiSelect({
                 type="button"
                 onClick={onSelectAll}
                 className="text-xs font-semibold transition hover:brightness-125"
-                style={{ color: coloreClub }}
+                style={{ color: "var(--club-ink)" }}
               >
                 Seleziona tutti
               </button>
@@ -2753,7 +2753,7 @@ function GiocatoriMultiSelect({
                             backgroundColor: coloreClub,
                           }
                         : {
-                            borderColor: "#3f3f46",
+                            borderColor: "var(--line-strong)",
                           }
                     }
                   >
@@ -2789,7 +2789,7 @@ function GiocatoreAvatar({
   size: "small" | "medium" | "large";
 }) {
   const sizeClass = {
-    small: "h-6 w-6 text-[9px]",
+    small: "h-6 w-6 text-xs",
     medium: "h-10 w-10 text-xs",
     large: "h-12 w-12 text-sm",
   }[size];

@@ -109,8 +109,8 @@ export default function DistanceVsSprintChart<T extends ChartRow>({
                     x={left - 12}
                     y={yy + 4}
                     textAnchor="end"
-                    fontSize="12"
-                    fill="#a1a1aa"
+                    fontSize="13"
+                    fill="var(--muted)"
                   >
                     {value.toFixed(0)}
                   </text>
@@ -178,8 +178,8 @@ export default function DistanceVsSprintChart<T extends ChartRow>({
                       x={groupX}
                       y={height - 35}
                       textAnchor="end"
-                      fontSize="11"
-                      fill="#a1a1aa"
+                      fontSize="13"
+                      fill="var(--muted)"
                       transform={`rotate(-45 ${groupX} ${height - 35})`}
                     >
                       {formatDate(row.date)}
@@ -192,13 +192,13 @@ export default function DistanceVsSprintChart<T extends ChartRow>({
             <g transform={`translate(${width - 220}, 35)`}>
               <rect width="10" height="10" fill={coloreFlag} rx="2" />
 
-              <text x="18" y="10" fontSize="12" fill="#d4d4d8">
+              <text x="18" y="10" fontSize="13" fill="var(--ink)">
                 Distanza (m)
               </text>
 
               <rect y="24" width="10" height="10" fill={coloreSprint} rx="2" />
 
-              <text x="18" y="34" fontSize="12" fill="#d4d4d8">
+              <text x="18" y="34" fontSize="13" fill="var(--ink)">
                 Sprint Distance (m)
               </text>
             </g>
@@ -207,8 +207,8 @@ export default function DistanceVsSprintChart<T extends ChartRow>({
               x={20}
               y={height / 2}
               textAnchor="middle"
-              fontSize="12"
-              fill="#d4d4d8"
+              fontSize="13"
+              fill="var(--ink)"
               transform={`rotate(-90 20 ${height / 2})`}
             >
               Metri

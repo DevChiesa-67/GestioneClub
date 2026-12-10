@@ -130,19 +130,19 @@ export default function ScaricaTemplateAllenamentiModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-scrim p-4 backdrop-blur-sm">
       <div
-        className="my-auto w-full max-w-xl rounded-3xl border bg-[#090909] p-5 shadow-2xl sm:p-7"
+        className="my-auto w-full max-w-xl rounded-3xl border bg-app p-5 shadow-2xl sm:p-7"
         style={{
-          borderColor: `${themeColor}55`,
-          boxShadow: `0 30px 80px ${themeColor}22`,
+          borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+          boxShadow: `0 30px 80px color-mix(in srgb, var(--club) 13%, transparent)`,
         }}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex gap-3">
             <div
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
-              style={{ backgroundColor: `${themeColor}20`, color: themeColor }}
+              style={{ backgroundColor: "color-mix(in srgb, var(--club) 13%, transparent)", color: "var(--club-ink)" }}
             >
               <FileSpreadsheet className="h-5 w-5" />
             </div>
@@ -199,7 +199,7 @@ export default function ScaricaTemplateAllenamentiModal({
                 className="rounded-2xl border p-4 text-left transition"
                 style={{
                   borderColor: attivo ? themeColor : "#27272a",
-                  backgroundColor: attivo ? `${themeColor}18` : "transparent",
+                  backgroundColor: attivo ? "color-mix(in srgb, var(--club) 9%, transparent)" : "transparent",
                 }}
               >
                 <Icona
@@ -253,7 +253,7 @@ export default function ScaricaTemplateAllenamentiModal({
             <div className="mt-4 flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
               <CalendarRange
                 className="h-5 w-5 shrink-0"
-                style={{ color: themeColor }}
+                style={{ color: "var(--club-ink)" }}
               />
               <div>
                 <p className="text-sm font-bold text-white">
@@ -410,8 +410,8 @@ export default function ScaricaTemplateAllenamentiModal({
           <button
             type="button"
             onClick={scarica}
-            className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black text-white transition hover:brightness-110"
-            style={{ backgroundColor: themeColor }}
+            className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black text-on-club transition hover:brightness-110"
+            style={{ backgroundColor: "var(--club)" }}
           >
             <Download className="h-4 w-4" />
             Scarica template

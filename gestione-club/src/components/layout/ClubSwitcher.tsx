@@ -69,8 +69,8 @@ export default function ClubSwitcher() {
       </div>
 
       {open && isAdmin && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 px-6 backdrop-blur-sm">
-          <div className="w-full max-w-3xl rounded-3xl border border-white/10 bg-[#171717] p-6 shadow-2xl">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-scrim px-6 backdrop-blur-sm">
+          <div className="w-full max-w-3xl rounded-3xl border border-white/10 bg-card p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <h2 className="text-2xl font-black text-white">
@@ -96,7 +96,7 @@ export default function ClubSwitcher() {
                   onClick={() => selectClub(club)}
                   className={`rounded-2xl border p-5 text-left transition ${
                     activeClub?.id === club.id
-                      ? "border-[#d71920] bg-[#d71920]/10"
+                      ? "border-club bg-club/10"
                       : "border-white/10 bg-black/20 hover:border-white/30"
                   }`}
                 >

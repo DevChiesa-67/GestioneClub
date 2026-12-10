@@ -139,7 +139,7 @@ function tipoEventoLabel(item: Video) {
 
 function FilePopup({ file, onClose }: { file: Video; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={file.titolo} onClick={(event) => event.stopPropagation()} className="max-h-[92vh] w-full max-w-6xl overflow-auto rounded-3xl border border-zinc-700 bg-zinc-950 p-4 shadow-2xl sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
@@ -600,7 +600,7 @@ function BloccoFileModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-scrim p-3 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
       <div
@@ -1345,7 +1345,7 @@ export default function FileVideoClient({
                               <p className="mt-1 text-xs font-bold uppercase text-zinc-500">
                                 Visibilità: {item.visibilita}
                               </p>
-                              <span className="mt-2 inline-flex rounded-full border border-blue-400/30 bg-blue-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-blue-300">
+                              <span className="mt-2 inline-flex rounded-full border border-blue-400/30 bg-blue-400/10 px-2.5 py-1 text-xs font-black uppercase tracking-wide text-blue-300">
                                 {tipoEventoLabel(item)}
                               </span>
                             </div>

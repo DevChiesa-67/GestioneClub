@@ -164,7 +164,7 @@ export default function GiocateClient({ giocate, coloreClub }: Props) {
                 className="rounded-3xl border p-5 text-left transition hover:bg-zinc-900"
                 style={{
                   borderColor: active ? coloreClub : "rgb(39 39 42)",
-                  backgroundColor: active ? `${coloreClub}22` : "rgb(9 9 11)",
+                  backgroundColor: active ? "color-mix(in srgb, var(--club) 13%, transparent)" : "rgb(9 9 11)",
                 }}
               >
                 <div className="flex items-center justify-between">
@@ -240,8 +240,8 @@ export default function GiocateClient({ giocate, coloreClub }: Props) {
                             <div
                               className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium"
                               style={{
-                                backgroundColor: `${coloreClub}22`,
-                                color: coloreClub,
+                                backgroundColor: "color-mix(in srgb, var(--club) 13%, transparent)",
+                                color: "var(--club-ink)",
                               }}
                             >
                               <Star className="h-3 w-3 fill-current" />
@@ -269,7 +269,7 @@ export default function GiocateClient({ giocate, coloreClub }: Props) {
 
       {giocataSelezionata && (
         <div
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm md:items-center md:p-6"
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-scrim p-0 backdrop-blur-sm md:items-center md:p-6"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               setGiocataSelezionata(null);
@@ -291,8 +291,8 @@ export default function GiocateClient({ giocate, coloreClub }: Props) {
                   <div
                     className="mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
                     style={{
-                      backgroundColor: `${coloreClub}22`,
-                      color: coloreClub,
+                      backgroundColor: "color-mix(in srgb, var(--club) 13%, transparent)",
+                      color: "var(--club-ink)",
                     }}
                   >
                     <Star className="h-3.5 w-3.5 fill-current" />
@@ -426,8 +426,8 @@ function BullsMapField({
         <div
           className="rounded-3xl border p-5"
           style={{
-            borderColor: coloreClub,
-            backgroundColor: `${coloreClub}18`,
+            borderColor: "var(--club)",
+            backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
           }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">
@@ -490,7 +490,7 @@ function BullsMapField({
                         : "rgba(255,255,255,0.24)",
                       backgroundColor: `${zoneColor}${active ? "72" : "3D"}`,
                       boxShadow: active
-                        ? `0 0 0 2px ${coloreClub}44 inset`
+                        ? `0 0 0 2px color-mix(in srgb, var(--club) 27%, transparent) inset`
                         : undefined,
                     }}
                   >
@@ -504,13 +504,13 @@ function BullsMapField({
                         <div className="truncate text-base font-black uppercase tracking-wide text-white sm:text-xl">
                           {item.codice}
                         </div>
-                        <div className="mt-1 truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-xs">
+                        <div className="mt-1 truncate text-xs font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-xs">
                           {item.famiglia ?? "Zona campo"}
                         </div>
                       </div>
 
                       <span
-                        className="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold sm:px-3 sm:text-xs"
+                        className="shrink-0 rounded-full px-2.5 py-1 text-xs font-bold sm:px-3 sm:text-xs"
                         style={{
                           backgroundColor: active
                             ? coloreClub
@@ -538,7 +538,7 @@ function BullsMapField({
                         : "rgba(0,0,0,0.04)",
                   }}
                 >
-                  <div className="absolute inset-x-0 top-3 text-center text-[9px] font-black uppercase tracking-[0.18em] text-white/55 sm:text-[10px]">
+                  <div className="absolute inset-x-0 top-3 text-center text-xs font-black uppercase tracking-[0.18em] text-white/55 sm:text-xs">
                     {numero === 1
                       ? "SX"
                       : numero === 4
@@ -546,7 +546,7 @@ function BullsMapField({
                         : "Centro"}
                   </div>
 
-                  <span className="rounded-full border border-white/20 bg-black/40 px-2 py-2 text-center text-[10px] font-black uppercase tracking-wide text-white backdrop-blur-sm sm:px-4 sm:text-sm">
+                  <span className="rounded-full border border-white/20 bg-black/40 px-2 py-2 text-center text-xs font-black uppercase tracking-wide text-white backdrop-blur-sm sm:px-4 sm:text-sm">
                     Corsia {numero}
                   </span>
                 </div>
@@ -588,7 +588,7 @@ function BullsMapField({
                               className="h-full rounded-full transition-all"
                               style={{
                                 width: `${Math.min(percentuale.valore, 100)}%`,
-                                backgroundColor: coloreClub,
+                                backgroundColor: "var(--club)",
                               }}
                             />
                           </div>
@@ -651,7 +651,7 @@ function BullsMapField({
                     <p className="text-xs font-bold text-white">
                       Corsia {numero}
                     </p>
-                    <p className="mt-1 text-[11px] text-zinc-500">
+                    <p className="mt-1 text-xs text-zinc-500">
                       {numero === 1
                         ? "Lato sinistro"
                         : numero === 4
@@ -681,20 +681,20 @@ function RugbyFieldShell({ children }: { children: ReactNode }) {
       <div className="absolute left-[4%] right-[4%] top-[72%] border-t border-dashed border-white/45" />
       <div className="absolute bottom-[7%] left-[4%] right-[4%] border-t-2 border-white/55" />
 
-      <div className="absolute inset-x-0 top-2 text-center text-[9px] font-black uppercase tracking-[0.25em] text-white/70 sm:text-[10px]">
+      <div className="absolute inset-x-0 top-2 text-center text-xs font-black uppercase tracking-[0.25em] text-white/70 sm:text-xs">
         Meta avversaria
       </div>
-      <div className="absolute bottom-2 inset-x-0 text-center text-[9px] font-black uppercase tracking-[0.25em] text-white/70 sm:text-[10px]">
+      <div className="absolute bottom-2 inset-x-0 text-center text-xs font-black uppercase tracking-[0.25em] text-white/70 sm:text-xs">
         Nostra meta
       </div>
 
-      <div className="absolute left-[5%] top-[25%] rounded-full bg-black/35 px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-white/65 sm:text-[9px]">
+      <div className="absolute left-[5%] top-[25%] rounded-full bg-black/35 px-2 py-1 text-xs font-bold uppercase tracking-wider text-white/65 sm:text-xs">
         22 m
       </div>
-      <div className="absolute left-[5%] top-[47%] rounded-full bg-black/35 px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-white/70 sm:text-[9px]">
+      <div className="absolute left-[5%] top-[47%] rounded-full bg-black/35 px-2 py-1 text-xs font-bold uppercase tracking-wider text-white/70 sm:text-xs">
         Metà campo
       </div>
-      <div className="absolute left-[5%] top-[69%] rounded-full bg-black/35 px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-white/65 sm:text-[9px]">
+      <div className="absolute left-[5%] top-[69%] rounded-full bg-black/35 px-2 py-1 text-xs font-bold uppercase tracking-wider text-white/65 sm:text-xs">
         22 m
       </div>
 

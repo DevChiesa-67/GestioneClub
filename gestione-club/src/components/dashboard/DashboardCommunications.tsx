@@ -7,7 +7,7 @@ export default async function DashboardCommunications() {
   const communications = await getRecentCommunications();
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#171717] p-4 sm:p-6">
+    <div className="rounded-2xl border border-white/10 bg-card p-4 sm:p-6">
       <h2 className="mb-5 text-lg font-bold text-white sm:text-xl">
         Comunicazioni recenti
       </h2>
@@ -25,7 +25,7 @@ export default async function DashboardCommunications() {
             href={`/comunicazioni/${item.id}`}
             className="-m-2 flex gap-4 rounded-xl p-2 transition-colors hover:bg-white/5"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-club text-on-club">
               <Megaphone size={22} />
             </div>
 

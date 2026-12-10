@@ -387,11 +387,11 @@ export default function CalendarioClient({
   return (
     <div className="min-w-0 space-y-4 sm:space-y-5">
       {/* INTESTAZIONE */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#171717] p-4 sm:p-5">
+      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="flex items-center gap-2 text-xl font-bold text-white sm:text-2xl">
-              <CalendarDays size={22} style={{ color: coloreClub }} />
+              <CalendarDays size={22} style={{ color: "var(--club-ink)" }} />
               Calendario
             </h1>
 
@@ -502,7 +502,7 @@ export default function CalendarioClient({
 
                   <span>{config.plurale}</span>
 
-                  <span className="text-[10px] text-zinc-400">
+                  <span className="text-xs text-zinc-400">
                     {conteggioPerTipo[tipo]}
                   </span>
                 </button>
@@ -568,12 +568,12 @@ function VistaMese({
   const MAX_VISIBILI = 3;
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#171717]">
+    <div className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-card">
       <div className="grid grid-cols-7 border-b border-white/10">
         {GIORNI_SETTIMANA.map((giorno) => (
           <div
             key={giorno}
-            className="px-1 py-2 text-center text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:text-xs"
+            className="px-1 py-2 text-center text-xs font-bold uppercase tracking-wide text-zinc-500 sm:text-xs"
           >
             {giorno}
           </div>
@@ -598,7 +598,7 @@ function VistaMese({
               <button
                 type="button"
                 onClick={() => onApriGiorno(giorno)}
-                className={`mb-1 flex h-6 w-6 items-center justify-center rounded-lg text-[11px] font-bold transition sm:text-xs ${
+                className={`mb-1 flex h-6 w-6 items-center justify-center rounded-lg text-xs font-bold transition sm:text-xs ${
                   isOggi
                     ? "text-white"
                     : fuoriMese
@@ -630,7 +630,7 @@ function VistaMese({
                 })}
 
                 {eventi.length > 4 && (
-                  <span className="text-[9px] font-semibold text-zinc-500">
+                  <span className="text-xs font-semibold text-zinc-500">
                     +{eventi.length - 4}
                   </span>
                 )}
@@ -650,7 +650,7 @@ function VistaMese({
                   <button
                     type="button"
                     onClick={() => onApriGiorno(giorno)}
-                    className="px-1 text-left text-[10px] font-semibold text-zinc-500 transition hover:text-white"
+                    className="px-1 text-left text-xs font-semibold text-zinc-500 transition hover:text-white"
                   >
                     +{extra} altri
                   </button>
@@ -691,9 +691,9 @@ function VistaSettimana({
         return (
           <div
             key={giorno}
-            className="flex min-w-0 flex-col rounded-2xl border bg-[#171717] p-3"
+            className="flex min-w-0 flex-col rounded-2xl border bg-card p-3"
             style={{
-              borderColor: isOggi ? `${coloreClub}80` : "rgba(255,255,255,0.1)",
+              borderColor: isOggi ? "color-mix(in srgb, var(--club) 50%, transparent)" : "rgba(255,255,255,0.1)",
             }}
           >
             <button
@@ -754,7 +754,7 @@ function VistaGiorno({
   eventi: EventoCalendario[];
 }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-white/10 bg-[#171717] p-4 sm:p-5">
+    <div className="min-w-0 rounded-2xl border border-white/10 bg-card p-4 sm:p-5">
       <div className="mb-4 flex items-center gap-3">
         <div
           className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl"
@@ -762,7 +762,7 @@ function VistaGiorno({
             backgroundColor: giorno === oggi ? coloreClub : "rgba(0,0,0,0.45)",
           }}
         >
-          <span className="text-[10px] uppercase text-white/70">
+          <span className="text-xs uppercase text-white/70">
             {fromIso(giorno).toLocaleDateString("it-IT", { weekday: "short" })}
           </span>
 
@@ -832,7 +832,7 @@ function ChipEvento({
   );
 
   const classi =
-    "flex items-center gap-1 rounded-md px-1.5 py-1 text-[10px] font-medium text-zinc-100 transition hover:brightness-125";
+    "flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-zinc-100 transition hover:brightness-125";
 
   const stile = {
     backgroundColor: `${colore}26`,
@@ -899,7 +899,7 @@ function RigaEvento({
 
         <span
           className={`mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-zinc-400 ${
-            compatta ? "text-[10px]" : "text-xs"
+            compatta ? "text-xs" : "text-xs"
           }`}
         >
           <span style={{ color: colore }}>

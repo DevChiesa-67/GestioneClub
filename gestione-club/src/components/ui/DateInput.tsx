@@ -140,7 +140,7 @@ export function DateInput({
 
       <div
         className={cn(
-          "relative flex items-center rounded-xl border border-white/10 bg-black/30 transition focus-within:border-[#d71920] focus-within:ring-4 focus-within:ring-[#d71920]/10",
+          "relative flex items-center rounded-xl border border-white/10 bg-black/30 transition focus-within:border-club focus-within:ring-4 focus-within:ring-club/10",
           disabled && "cursor-not-allowed opacity-40",
           wrapperClassName,
         )}

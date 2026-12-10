@@ -286,7 +286,7 @@ export default function GestisciDefinizioniCatapultModal({
       />
 
       {/* MODAL */}
-      <div className="relative z-10 flex max-h-[90vh] w-full max-w-5xl min-w-0 flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-[#0d0d0d] shadow-2xl">
+      <div className="relative z-10 flex max-h-[90vh] w-full max-w-5xl min-w-0 flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-card shadow-2xl">
         {/* HEADER */}
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-zinc-800 px-5 py-5 sm:px-6">
           <div className="min-w-0">
@@ -294,8 +294,8 @@ export default function GestisciDefinizioniCatapultModal({
               <div
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
                 style={{
-                  backgroundColor: `${coloreFlag}22`,
-                  color: coloreFlag,
+                  backgroundColor: "color-mix(in srgb, var(--club) 13%, transparent)",
+                  color: "var(--club-ink)",
                 }}
               >
                 <Tags className="h-5 w-5" />
@@ -460,9 +460,9 @@ export default function GestisciDefinizioniCatapultModal({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-on-club transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                   style={{
-                    backgroundColor: coloreFlag,
+                    backgroundColor: "var(--club)",
                   }}
                 >
                   {saving ? (

@@ -207,7 +207,7 @@ export default function NuovaFaseProgrammazioneModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-scrim p-4 backdrop-blur-[2px]">
       <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-3xl bg-zinc-950 shadow-2xl">
         <div
           className="flex items-center justify-between px-6 py-5 text-white"

@@ -54,7 +54,7 @@ export function Sidebar({
 
   return (
     <aside
-      className={`fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-white/10 bg-[#0d0d0d] transition-[width] duration-300 ${
+      className={`fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-white/10 bg-card transition-[width] duration-300 ${
         collapsed ? "w-20" : "w-60"
       }`}
     >
@@ -78,9 +78,9 @@ export function Sidebar({
               </div>
             ) : (
               <div
-                className="flex h-7 w-7 items-center justify-center rounded-lg text-[10px] font-bold text-white"
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold text-on-club"
                 style={{
-                  backgroundColor: themeColor,
+                  backgroundColor: "var(--club)",
                 }}
               >
                 {clubTheme?.nome?.charAt(0) ?? "C"}
@@ -152,10 +152,10 @@ export function Sidebar({
         onClick={() =>
           setCollapsed((value) => !value)
         }
-        className="absolute bottom-24 -right-4 z-50 flex h-10 w-8 items-center justify-center rounded-r-xl border border-l-0 border-white/10 bg-[#0d0d0d] text-zinc-400 shadow-lg transition hover:text-white"
+        className="absolute bottom-24 -right-4 z-50 flex h-10 w-8 items-center justify-center rounded-r-xl border border-l-0 border-white/10 bg-card text-zinc-400 shadow-lg transition hover:text-white"
         style={{
           boxShadow: collapsed
-            ? `0 0 18px ${themeColor}33`
+            ? `0 0 18px color-mix(in srgb, var(--club) 20%, transparent)`
             : "0 10px 25px rgba(0,0,0,0.35)",
         }}
         aria-label={

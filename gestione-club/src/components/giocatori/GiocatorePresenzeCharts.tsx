@@ -108,7 +108,7 @@ function BarChart({
             <p className="text-sm font-bold text-white">{item.totale}</p>
 
             <div
-              className="w-9 rounded-t-xl bg-[#d71920]"
+              className="w-9 rounded-t-xl bg-club"
               style={{ height: `${altezza}px` }}
             />
 
@@ -273,7 +273,7 @@ export function GiocatorePresenzeCharts({
       : 0;
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-[#171717] p-6">
+    <section className="rounded-2xl border border-white/10 bg-card p-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-white">Presenze</h2>

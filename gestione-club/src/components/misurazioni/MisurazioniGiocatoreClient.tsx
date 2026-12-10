@@ -327,13 +327,13 @@ export default function MisurazioniGiocatoreClient({
   return (
     <div className="min-h-full space-y-4 p-4 sm:space-y-6 sm:p-6">
       <section className="overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950">
-        <div className="h-1.5 w-full" style={{ backgroundColor: coloreClub }} />
+        <div className="h-1.5 w-full" style={{ backgroundColor: "var(--club)" }} />
 
         <div className="p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-bold text-white"
-              style={{ backgroundColor: coloreClub }}
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-bold text-on-club"
+              style={{ backgroundColor: "var(--club)" }}
             >
               {giocatore.nome.charAt(0)}
               {giocatore.cognome.charAt(0)}
@@ -364,7 +364,7 @@ export default function MisurazioniGiocatoreClient({
               setModalAperta(true);
             }}
             className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold text-white transition hover:brightness-110 sm:w-auto"
-            style={{ backgroundColor: coloreClub }}
+            style={{ backgroundColor: "var(--club)" }}
           >
             <Plus className="h-5 w-5" />
             Come va?
@@ -389,8 +389,8 @@ export default function MisurazioniGiocatoreClient({
               onClick={apriFormRpe}
               title="Inserisci RPE"
               aria-label="Inserisci RPE"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white transition hover:brightness-110"
-              style={{ backgroundColor: coloreClub }}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-on-club transition hover:brightness-110"
+              style={{ backgroundColor: "var(--club)" }}
             >
               <Plus className="h-5 w-5" />
             </button>
@@ -430,7 +430,7 @@ export default function MisurazioniGiocatoreClient({
           style={
             tab === "benessere"
               ? { backgroundColor: coloreClub, color: "#ffffff" }
-              : { color: "#a1a1aa" }
+              : { color: "var(--muted)" }
           }
         >
           Come va
@@ -443,7 +443,7 @@ export default function MisurazioniGiocatoreClient({
           style={
             tab === "antropometria"
               ? { backgroundColor: coloreClub, color: "#ffffff" }
-              : { color: "#a1a1aa" }
+              : { color: "var(--muted)" }
           }
         >
           Antropometria
@@ -569,7 +569,7 @@ export default function MisurazioniGiocatoreClient({
                     />
 
                     <div className="rounded-xl bg-zinc-900 p-3">
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
                         Fastidio
                       </p>
 
@@ -617,7 +617,7 @@ export default function MisurazioniGiocatoreClient({
               key={misurazione.id}
               className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950"
             >
-              <div className="h-1 w-full" style={{ backgroundColor: coloreClub }} />
+              <div className="h-1 w-full" style={{ backgroundColor: "var(--club)" }} />
 
               <div className="p-4">
                 <div className="flex items-center justify-between">
@@ -671,7 +671,7 @@ export default function MisurazioniGiocatoreClient({
       )}
 
       {modalAperta && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-scrim backdrop-blur-sm sm:items-center sm:p-4">
           <div className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-zinc-800 bg-zinc-950 sm:max-w-xl sm:rounded-3xl">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-800 bg-zinc-950/95 p-4 backdrop-blur">
               <div className="flex items-center gap-2">
@@ -764,7 +764,7 @@ export default function MisurazioniGiocatoreClient({
                             style={
                               selezionata
                                 ? { backgroundColor: coloreClub, color: "#fff" }
-                                : { backgroundColor: "#18181b", color: "#a1a1aa" }
+                                : { backgroundColor: "var(--card)", color: "var(--muted)" }
                             }
                           >
                             {opzione}
@@ -785,7 +785,7 @@ export default function MisurazioniGiocatoreClient({
                     onChange={setRpe}
                     accentColor={coloreClub}
                   >
-                    <ul className="mt-2 space-y-0.5 text-[11px] text-zinc-500">
+                    <ul className="mt-2 space-y-0.5 text-xs text-zinc-500">
                       {ancoraggiRpe.map((ancora) => (
                         <li key={ancora.valore}>
                           <span className="font-semibold text-zinc-400">
@@ -837,7 +837,7 @@ export default function MisurazioniGiocatoreClient({
                             style={
                               selezionata
                                 ? { backgroundColor: coloreClub, color: "#fff" }
-                                : { backgroundColor: "#18181b", color: "#a1a1aa" }
+                                : { backgroundColor: "var(--card)", color: "var(--muted)" }
                             }
                           >
                             {opzione.label}
@@ -865,7 +865,7 @@ export default function MisurazioniGiocatoreClient({
                     onClick={() => void handleSubmit()}
                     disabled={salvataggio}
                     className="min-h-12 w-full rounded-2xl px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
-                    style={{ backgroundColor: coloreClub }}
+                    style={{ backgroundColor: "var(--club)" }}
                   >
                     {salvataggio ? "Invio in corso..." : "Invia il modulo"}
                   </button>
@@ -940,7 +940,7 @@ export default function MisurazioniGiocatoreClient({
                     onClick={() => void handleSubmit()}
                     disabled={salvataggio}
                     className="min-h-12 w-full rounded-2xl px-5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
-                    style={{ backgroundColor: coloreClub }}
+                    style={{ backgroundColor: "var(--club)" }}
                   >
                     {salvataggio ? "Invio in corso..." : "Invia il modulo"}
                   </button>
@@ -1059,7 +1059,7 @@ function ScalaField({
                   style={
                     selezionato
                       ? { backgroundColor: accentColor, color: "#fff" }
-                      : { backgroundColor: "#18181b", color: "#a1a1aa" }
+                      : { backgroundColor: "var(--card)", color: "var(--muted)" }
                   }
                 >
                   {valore}
@@ -1068,7 +1068,7 @@ function ScalaField({
             })}
           </div>
 
-          <div className="mt-1.5 flex justify-between text-[11px] text-zinc-600">
+          <div className="mt-1.5 flex justify-between text-xs text-zinc-600">
             <span>{leftLabel}</span>
             <span>{rightLabel}</span>
           </div>
@@ -1120,7 +1120,7 @@ function WellnessValue({
 }) {
   return (
     <div className="rounded-xl bg-zinc-900 p-3">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+      <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
         {label}
       </p>
 

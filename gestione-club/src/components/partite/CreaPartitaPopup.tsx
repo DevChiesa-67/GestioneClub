@@ -56,13 +56,13 @@ function SquadraDropdown({
         onClick={() => setOpen((prev) => !prev)}
         className="flex w-full items-center gap-3 rounded-xl border bg-zinc-900 px-3 py-2 text-left text-sm text-white"
         style={{
-          borderColor: value ? `${coloreClub}80` : `${coloreClub}35`,
+          borderColor: value ? "color-mix(in srgb, var(--club) 50%, transparent)" : "color-mix(in srgb, var(--club) 21%, transparent)",
         }}
       >
         <div
           className="h-9 w-9 shrink-0 rounded-full border bg-zinc-950 bg-contain bg-center bg-no-repeat"
           style={{
-            borderColor: `${coloreClub}50`,
+            borderColor: "color-mix(in srgb, var(--club) 31%, transparent)",
             backgroundImage: selected?.logo_url
               ? `url(${selected.logo_url})`
               : undefined,
@@ -83,7 +83,7 @@ function SquadraDropdown({
       {open && (
         <div
           className="absolute z-50 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border bg-zinc-950 p-2 shadow-2xl"
-          style={{ borderColor: `${coloreClub}55` }}
+          style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
         >
           {squadre.map((squadra) => (
             <button
@@ -99,7 +99,7 @@ function SquadraDropdown({
                 className="h-10 w-10 shrink-0 rounded-full border bg-zinc-950 bg-contain bg-center bg-no-repeat"
                 style={{
                   borderColor:
-                    value === squadra.id ? coloreClub : `${coloreClub}35`,
+                    value === squadra.id ? coloreClub : "color-mix(in srgb, var(--club) 21%, transparent)",
                   backgroundImage: squadra.logo_url
                     ? `url(${squadra.logo_url})`
                     : undefined,
@@ -350,7 +350,7 @@ if (!res.ok) {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm">
           <div
             className="relative max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl border bg-zinc-950 p-4 shadow-2xl sm:p-6"
             style={{

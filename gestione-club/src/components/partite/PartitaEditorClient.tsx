@@ -518,7 +518,7 @@ function GiocatoreSelect({
             : "flex w-full min-w-0 items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-left text-white outline-none transition hover:border-zinc-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-zinc-800"
         } ${
           compact
-            ? "px-1.5 py-1.5 text-[10px]"
+            ? "px-1.5 py-1.5 text-xs"
             : "px-2 py-2 text-xs sm:px-3 sm:py-2.5 sm:text-sm"
         }`}
       >
@@ -539,7 +539,7 @@ function GiocatoreSelect({
                   annoNascita(selezionato) === ANNO_SOGLIA
                     ? "text-amber-400"
                     : "text-zinc-500"
-                } ${compact ? "text-[9px]" : "text-[10px] sm:text-xs"}`}
+                } ${compact ? "text-xs" : "text-xs sm:text-xs"}`}
               >
                 {annoNascita(selezionato)}
               </span>
@@ -605,7 +605,7 @@ function GiocatoreSelect({
 
                 {annoNascita(giocatore) && (
                   <span
-                    className={`shrink-0 text-[10px] font-bold ${
+                    className={`shrink-0 text-xs font-bold ${
                       annoNascita(giocatore) === ANNO_SOGLIA
                         ? "text-amber-400"
                         : "text-zinc-500"
@@ -684,7 +684,7 @@ function StatInput({
       className={`block min-w-0 rounded-xl border px-3 py-2 transition ${fullWidth ? "col-span-2" : ""} ${TONE_CLASSES[tone]}`}
     >
       <span
-        className={`block truncate text-[11px] font-bold uppercase tracking-wide ${TONE_LABEL_CLASSES[tone]}`}
+        className={`block truncate text-xs font-bold uppercase tracking-wide ${TONE_LABEL_CLASSES[tone]}`}
       >
         {label}
       </span>
@@ -715,7 +715,7 @@ function GruppoStatistiche({
   return (
     <div className="min-w-0 rounded-2xl border border-zinc-800/80 bg-black/20 p-3 sm:p-4">
       <div className="mb-3 flex items-center gap-2">
-        <Icon className="h-4 w-4 shrink-0" style={{ color: coloreClub }} />
+        <Icon className="h-4 w-4 shrink-0" style={{ color: "var(--club-ink)" }} />
 
         <h3 className="truncate text-xs font-bold uppercase tracking-wide text-zinc-400 sm:text-sm">
           {titolo}
@@ -1734,7 +1734,7 @@ function giocatoriPerPosizione(
           sm:p-6
         "
         style={{
-          boxShadow: `0 0 40px ${coloreClub}18`,
+          boxShadow: `0 0 40px color-mix(in srgb, var(--club) 9%, transparent)`,
         }}
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -1749,7 +1749,7 @@ function giocatoriPerPosizione(
                 border
                 px-3
                 py-1
-                text-[10px]
+                text-xs
                 font-bold
                 uppercase
                 tracking-[0.18em]
@@ -1757,9 +1757,9 @@ function giocatoriPerPosizione(
                 sm:tracking-[0.25em]
               "
               style={{
-                borderColor: `${coloreClub}55`,
-                backgroundColor: `${coloreClub}18`,
-                color: coloreClub,
+                borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+                backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
+                color: "var(--club-ink)",
               }}
             >
               <Trophy className="h-3.5 w-3.5 shrink-0" />
@@ -1802,9 +1802,9 @@ function giocatoriPerPosizione(
                     transition
                   "
                   style={{
-                    borderColor: `${coloreClub}45`,
-                    backgroundColor: `${coloreClub}12`,
-                    color: coloreClub,
+                    borderColor: "color-mix(in srgb, var(--club) 27%, transparent)",
+                    backgroundColor: "color-mix(in srgb, var(--club) 7%, transparent)",
+                    color: "var(--club-ink)",
                   }}
                 >
                   <Pencil className="h-3.5 w-3.5" />
@@ -1859,11 +1859,11 @@ function giocatoriPerPosizione(
               md:text-center
             "
             style={{
-              borderColor: `${coloreClub}44`,
-              backgroundColor: `${coloreClub}12`,
+              borderColor: "color-mix(in srgb, var(--club) 27%, transparent)",
+              backgroundColor: "color-mix(in srgb, var(--club) 7%, transparent)",
             }}
           >
-            <p className="text-[10px] uppercase tracking-widest text-zinc-400 sm:text-xs">
+            <p className="text-xs uppercase tracking-widest text-zinc-400 sm:text-xs">
               Risultato
             </p>
 
@@ -1921,7 +1921,7 @@ function giocatoriPerPosizione(
                     border: `1px solid ${coloreClub}55`,
                   }
                 : {
-                    color: "#a1a1aa",
+                    color: "var(--muted)",
                     border:
                       "1px solid transparent",
                   }
@@ -1963,7 +1963,7 @@ function giocatoriPerPosizione(
                     border: `1px solid ${coloreClub}55`,
                   }
                 : {
-                    color: "#a1a1aa",
+                    color: "var(--muted)",
                     border:
                       "1px solid transparent",
                   }
@@ -1995,7 +1995,7 @@ function giocatoriPerPosizione(
             <Shield
               className="h-5 w-5 shrink-0"
               style={{
-                color: coloreClub,
+                color: "var(--club-ink)",
               }}
             />
 
@@ -2225,7 +2225,7 @@ function giocatoriPerPosizione(
               sm:w-auto
             "
             style={{
-              backgroundColor: coloreClub,
+              backgroundColor: "var(--club)",
             }}
           >
             <Save className="h-4 w-4" />
@@ -2253,7 +2253,7 @@ function giocatoriPerPosizione(
               sm:p-5
             "
             style={{
-              boxShadow: `0 0 32px ${coloreClub}12`,
+              boxShadow: `0 0 32px color-mix(in srgb, var(--club) 7%, transparent)`,
             }}
           >
             {/* HEADER CONVOCAZIONI */}
@@ -2406,7 +2406,7 @@ function giocatoriPerPosizione(
                     sm:w-auto
                   "
                   style={{
-                    backgroundColor: coloreClub,
+                    backgroundColor: "var(--club)",
                   }}
                 >
                   <Save className="h-4 w-4" />
@@ -2450,7 +2450,7 @@ function giocatoriPerPosizione(
                       <p
                         className="text-lg font-black"
                         style={{
-                          color: coloreClub,
+                          color: "var(--club-ink)",
                         }}
                       >
                         #{slot.numero}
@@ -2517,7 +2517,7 @@ function giocatoriPerPosizione(
                         ?.capitano ||
                         slot.convocazione
                           ?.vicecapitano) && (
-                        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] font-black text-zinc-950">
+                        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-black text-zinc-950">
                           {slot.convocazione
                             ?.capitano
                             ? "C"
@@ -2589,7 +2589,7 @@ function giocatoriPerPosizione(
                       <Users
                         className="h-5 w-5"
                         style={{
-                          color: coloreClub,
+                          color: "var(--club-ink)",
                         }}
                       />
 
@@ -2613,8 +2613,8 @@ function giocatoriPerPosizione(
                       p-3
                     "
                     style={{
-                      borderColor: `${coloreClub}55`,
-                      backgroundColor: `${coloreClub}0D`,
+                      borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+                      backgroundColor: "color-mix(in srgb, var(--club) 5%, transparent)",
                     }}
                   >
                     <p
@@ -2626,7 +2626,7 @@ function giocatoriPerPosizione(
                         tracking-widest
                       "
                       style={{
-                        color: coloreClub,
+                        color: "var(--club-ink)",
                       }}
                     >
                       Aggiungi giocatore
@@ -2713,7 +2713,7 @@ function giocatoriPerPosizione(
                                   border border-zinc-700
                                   px-2
                                   py-1
-                                  text-[10px]
+                                  text-xs
                                   font-bold
                                   text-zinc-300
                                   transition
@@ -2727,7 +2727,7 @@ function giocatoriPerPosizione(
 
                             <div className="mt-3 grid grid-cols-[0.7fr_1.3fr] gap-2">
                               <label className="min-w-0">
-                                <span className="mb-1 block text-[10px] font-bold uppercase text-zinc-500">
+                                <span className="mb-1 block text-xs font-bold uppercase text-zinc-500">
                                   Numero
                                 </span>
 
@@ -2773,7 +2773,7 @@ function giocatoriPerPosizione(
                               </label>
 
                               <label className="min-w-0">
-                                <span className="mb-1 block text-[10px] font-bold uppercase text-zinc-500">
+                                <span className="mb-1 block text-xs font-bold uppercase text-zinc-500">
                                   Ruolo
                                 </span>
 
@@ -3002,7 +3002,7 @@ function giocatoriPerPosizione(
                           <div className="relative mb-[-7px] flex h-14 w-14 items-center justify-center @sm:h-16 @sm:w-16 @lg:h-[72px] @lg:w-[72px] @2xl:h-20 @2xl:w-20">
                             <div
                               className="absolute inset-[8%] rotate-6 rounded-[28%_28%_42%_42%] opacity-90 shadow-[0_12px_30px_rgba(0,0,0,0.55)]"
-                              style={{ backgroundColor: coloreClub }}
+                              style={{ backgroundColor: "var(--club)" }}
                             />
 
                             {slot.giocatore ? (
@@ -3093,7 +3093,7 @@ function giocatoriPerPosizione(
                                 ?.capitano ||
                                 slot.convocazione
                                   ?.vicecapitano) && (
-                                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[6px] font-black text-zinc-950 @lg:text-[7px]">
+                                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-black text-zinc-950 @lg:text-xs">
                                   {slot.convocazione
                                     ?.capitano
                                     ? "C"
@@ -3104,8 +3104,8 @@ function giocatoriPerPosizione(
                           </div>
 
                           <div className="relative z-10 mb-1 w-full rounded-lg border border-white/10 bg-zinc-950/90 px-2 py-1 text-center shadow-[0_10px_24px_rgba(0,0,0,0.5)] backdrop-blur-md">
-                            <p className="truncate text-[9px] font-black uppercase leading-tight text-white @sm:text-[10px] @lg:text-xs">
-                              <span style={{ color: coloreClub }}>
+                            <p className="truncate text-xs font-black uppercase leading-tight text-white @sm:text-xs @lg:text-xs">
+                              <span style={{ color: "var(--club-ink)" }}>
                                 {slot.numero}
                               </span>{" "}
                               {slot.giocatore
@@ -3115,11 +3115,11 @@ function giocatoriPerPosizione(
                             </p>
                             {slot.giocatore && (
                               <>
-                                <p className="mt-0.5 hidden truncate text-[8px] font-bold uppercase tracking-wide text-white/45 @md:block">
+                                <p className="mt-0.5 hidden truncate text-xs font-bold uppercase tracking-wide text-white/45 @md:block">
                                   {slot.label}
                                 </p>
                                 {annoNascita(slot.giocatore) && (
-                                  <p className="mt-0.5 text-[8px] font-black leading-none text-white/65">
+                                  <p className="mt-0.5 text-xs font-black leading-none text-white/65">
                                     {annoNascita(slot.giocatore)}
                                   </p>
                                 )}
@@ -3145,7 +3145,7 @@ function giocatoriPerPosizione(
                     <Users
                       className="h-5 w-5"
                       style={{
-                        color: coloreClub,
+                        color: "var(--club-ink)",
                       }}
                     />
 
@@ -3169,8 +3169,8 @@ function giocatoriPerPosizione(
                     p-3
                   "
                   style={{
-                    borderColor: `${coloreClub}55`,
-                    backgroundColor: `${coloreClub}0D`,
+                    borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+                    backgroundColor: "color-mix(in srgb, var(--club) 5%, transparent)",
                   }}
                 >
                   <p
@@ -3182,7 +3182,7 @@ function giocatoriPerPosizione(
                       tracking-widest
                     "
                     style={{
-                      color: coloreClub,
+                      color: "var(--club-ink)",
                     }}
                   >
                     Aggiungi giocatore
@@ -3439,7 +3439,7 @@ function giocatoriPerPosizione(
                     disabled:opacity-60
                   "
                   style={{
-                    backgroundColor: coloreClub,
+                    backgroundColor: "var(--club)",
                   }}
                 >
                   <Save className="h-4 w-4" />
@@ -3481,12 +3481,12 @@ function giocatoriPerPosizione(
           ANTEPRIMA PDF FORMAZIONE
       ====================================================== */}
       {canViewConvocazioni && pdfInAnteprima && (
-        <div className="fixed inset-0 z-[110] overflow-y-auto bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
+        <div className="fixed inset-0 z-[110] overflow-y-auto bg-scrim px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-8">
           <div
-            className="mx-auto min-w-0 max-w-4xl overflow-x-hidden rounded-3xl border bg-[#090909] p-4 shadow-2xl sm:p-6"
+            className="mx-auto min-w-0 max-w-4xl overflow-x-hidden rounded-3xl border bg-app p-4 shadow-2xl sm:p-6"
             style={{
-              borderColor: `${coloreClub}55`,
-              boxShadow: `0 30px 80px ${coloreClub}22`,
+              borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
+              boxShadow: `0 30px 80px color-mix(in srgb, var(--club) 13%, transparent)`,
             }}
           >
             <PdfPreviewModal
@@ -3508,7 +3508,7 @@ function giocatoriPerPosizione(
           ANTEPRIMA CONVOCAZIONI
       ====================================================== */}
       {canViewConvocazioni && showAnteprima && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-scrim p-4 backdrop-blur-[2px]">
           <div className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl sm:rounded-3xl">
             {/* HEADER */}
             <div className="flex items-center justify-between gap-3 border-b border-zinc-800 px-4 py-4 sm:px-6">
@@ -3546,7 +3546,7 @@ function giocatoriPerPosizione(
               )}
 
               <h4 className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-zinc-500">
-                <Shirt className="h-3.5 w-3.5" style={{ color: coloreClub }} />
+                <Shirt className="h-3.5 w-3.5" style={{ color: "var(--club-ink)" }} />
                 Formazione titolare
               </h4>
 
@@ -3559,7 +3559,7 @@ function giocatoriPerPosizione(
                     <div className="flex min-w-0 items-center gap-3">
                       <span
                         className="w-6 shrink-0 text-right text-base font-black"
-                        style={{ color: coloreClub }}
+                        style={{ color: "var(--club-ink)" }}
                       >
                         {slot.numero}
                       </span>
@@ -3571,7 +3571,7 @@ function giocatoriPerPosizione(
                             : "Non assegnato"}
                         </p>
 
-                        <p className="truncate text-[11px] uppercase tracking-wide text-zinc-500">
+                        <p className="truncate text-xs uppercase tracking-wide text-zinc-500">
                           {slot.label}
                         </p>
                       </div>
@@ -3580,10 +3580,10 @@ function giocatoriPerPosizione(
                     {(slot.convocazione?.capitano ||
                       slot.convocazione?.vicecapitano) && (
                       <span
-                        className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-black"
+                        className="shrink-0 rounded-full px-2 py-0.5 text-xs font-black"
                         style={{
-                          backgroundColor: `${coloreClub}22`,
-                          color: coloreClub,
+                          backgroundColor: "color-mix(in srgb, var(--club) 13%, transparent)",
+                          color: "var(--club-ink)",
                         }}
                       >
                         {slot.convocazione?.capitano ? "C" : "VC"}
@@ -3594,7 +3594,7 @@ function giocatoriPerPosizione(
               </div>
 
               <h4 className="mb-3 mt-6 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-zinc-500">
-                <Users className="h-3.5 w-3.5" style={{ color: coloreClub }} />
+                <Users className="h-3.5 w-3.5" style={{ color: "var(--club-ink)" }} />
                 Panchina
               </h4>
 
@@ -3641,7 +3641,7 @@ function giocatoriPerPosizione(
                   onClick={inviaComunicazioneFormazione}
                   disabled={inviandoComunicazione}
                   className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-zinc-950 disabled:opacity-60 sm:order-2"
-                  style={{ backgroundColor: coloreClub }}
+                  style={{ backgroundColor: "var(--club)" }}
                   title={titoloComunicazioneFormazione}
                 >
                   {inviandoComunicazione ? (

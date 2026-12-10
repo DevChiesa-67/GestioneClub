@@ -275,7 +275,7 @@ Infortuni </h1>
                 </div>
               </div>
 
-              <span className="shrink-0 rounded-full bg-red-500/10 px-2.5 py-1 text-[11px] font-medium text-red-300">
+              <span className="shrink-0 rounded-full bg-red-500/10 px-2.5 py-1 text-xs font-medium text-red-300">
                 {getStatoLabel(item.stato)}
               </span>
             </div>
@@ -285,7 +285,7 @@ Infortuni </h1>
               <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
 
               <div className="min-w-0">
-                <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+                <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
                   Infortunio
                 </p>
 
@@ -300,7 +300,7 @@ Infortuni </h1>
               <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-3">
                 <div className="flex items-center gap-1.5 text-zinc-500">
                   <CalendarDays className="h-3.5 w-3.5" />
-                  <span className="text-[10px] font-medium uppercase tracking-wide">
+                  <span className="text-xs font-medium uppercase tracking-wide">
                     Data
                   </span>
                 </div>
@@ -313,7 +313,7 @@ Infortuni </h1>
               <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-3">
                 <div className="flex items-center gap-1.5 text-zinc-500">
                   <CalendarDays className="h-3.5 w-3.5" />
-                  <span className="text-[10px] font-medium uppercase tracking-wide">
+                  <span className="text-xs font-medium uppercase tracking-wide">
                     Rientro
                   </span>
                 </div>

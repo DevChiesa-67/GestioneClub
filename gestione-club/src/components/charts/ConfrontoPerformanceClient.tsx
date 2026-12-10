@@ -368,7 +368,7 @@ function ConfrontoTraGiocatori({
                       className="h-full rounded-full transition-all"
                       style={{
                         width: `${percentuale}%`,
-                        backgroundColor: coloreFlag,
+                        backgroundColor: "var(--club)",
                       }}
                     />
                   </div>
@@ -733,7 +733,7 @@ export default function ConfrontoPerformanceClient(props: Props) {
           style={
             modalita === "giocatori"
               ? { backgroundColor: props.coloreFlag, color: "#fff" }
-              : { backgroundColor: "transparent", color: "#a1a1aa" }
+              : { backgroundColor: "transparent", color: "var(--muted)" }
           }
         >
           Tra giocatori
@@ -746,7 +746,7 @@ export default function ConfrontoPerformanceClient(props: Props) {
           style={
             modalita === "sedute"
               ? { backgroundColor: props.coloreFlag, color: "#fff" }
-              : { backgroundColor: "transparent", color: "#a1a1aa" }
+              : { backgroundColor: "transparent", color: "var(--muted)" }
           }
         >
           Andamento tra due sedute
