@@ -131,9 +131,9 @@ export default async function UtentiPermessiPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-white">
+        <h2 className="text-2xl font-semibold text-white">
           Utenti e permessi
-        </h1>
+        </h2>
 
         <p className="mt-1 text-sm text-zinc-400">
           Gestisci le pagine visibili per ogni tipo profilo del club corrente.

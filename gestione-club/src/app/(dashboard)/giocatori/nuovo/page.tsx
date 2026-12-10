@@ -260,9 +260,9 @@ export default function NuovoGiocatorePage() {
             Giocatori
           </div>
 
-          <h1 className="text-3xl font-black tracking-tight text-white md:text-4xl">
+          <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">
             Nuovo giocatore
-          </h1>
+          </h2>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400 md:text-base">
             Inserisci anagrafica, dati sportivi, contatti e documenti.

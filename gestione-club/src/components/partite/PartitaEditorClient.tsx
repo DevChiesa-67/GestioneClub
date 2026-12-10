@@ -1767,7 +1767,7 @@ function giocatoriPerPosizione(
               Gestione Partita
             </div>
 
-            <h1 className="break-words text-2xl font-black leading-tight text-white sm:text-3xl">
+            <h2 className="break-words text-2xl font-black leading-tight text-white sm:text-3xl">
               {nomeSquadraCasa}
 
               <span className="mx-2 text-zinc-600">
@@ -1775,7 +1775,7 @@ function giocatoriPerPosizione(
               </span>
 
               {nomeSquadraFuori}
-            </h1>
+            </h2>
 
             <p className="mt-2 text-sm leading-6 text-zinc-400">
               Modifica punteggio, statistiche e

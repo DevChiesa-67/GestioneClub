@@ -838,9 +838,9 @@ export default function ReportTabsClient({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm text-zinc-400">Performance</p>
-          <h1 className="text-xl font-semibold text-white sm:text-2xl">
+          <h2 className="text-xl font-semibold text-white sm:text-2xl">
             Report performance
-          </h1>
+          </h2>
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-3">

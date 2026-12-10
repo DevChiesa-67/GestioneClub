@@ -178,9 +178,9 @@ const numeroDestinatari = isTutti
           <div>
             <p className="text-sm text-zinc-500">Comunicazione</p>
 
-            <h1 className="text-2xl font-semibold tracking-tight text-white">
+            <h2 className="text-2xl font-semibold tracking-tight text-white">
               {comunicazione.titolo}
-            </h1>
+            </h2>
           </div>
         </div>
 

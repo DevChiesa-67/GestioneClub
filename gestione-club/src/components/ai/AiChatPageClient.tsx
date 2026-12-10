@@ -509,9 +509,9 @@ export default function AiChatPageClient({ coloreFlag }: Props) {
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-base font-semibold tracking-[-0.02em]">
+                <h2 className="truncate text-base font-semibold tracking-[-0.02em]">
                   Claude AI
-                </h1>
+                </h2>
 
                 <span
                   className="

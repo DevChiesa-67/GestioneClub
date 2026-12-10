@@ -668,9 +668,9 @@ export default function ImportaDatiPerformanceClient({
         <div>
           <p className="text-sm text-zinc-400">Performance</p>
 
-          <h1 className="text-2xl font-semibold text-white">
+          <h2 className="text-2xl font-semibold text-white">
             Importa Dati
-          </h1>
+          </h2>
         </div>
 
         <button

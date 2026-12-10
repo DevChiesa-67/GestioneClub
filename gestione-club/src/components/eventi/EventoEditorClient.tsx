@@ -302,9 +302,9 @@ export default function EventoEditorClient({
                 {evento.tipo_evento?.nome || "Evento"}
               </span>
 
-              <h1 className="text-2xl font-black text-white sm:text-3xl">
+              <h2 className="text-2xl font-black text-white sm:text-3xl">
                 {evento.titolo}
-              </h1>
+              </h2>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-300">
                 <span className="flex items-center gap-2">

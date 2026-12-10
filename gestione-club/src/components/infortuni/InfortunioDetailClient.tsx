@@ -100,9 +100,9 @@ export default function InfortunioDetailClient({
             Torna agli infortuni
           </Link>
 
-          <h1 className="break-words text-xl font-semibold leading-tight text-white sm:text-2xl">
+          <h2 className="break-words text-xl font-semibold leading-tight text-white sm:text-2xl">
             {infortunio.giocatori?.cognome} {infortunio.giocatori?.nome}
-          </h1>
+          </h2>
 
           <p className="mt-1 break-words text-xs leading-5 text-zinc-400 sm:text-sm">
             {infortunio.tipo_infortunio} · {infortunio.squadre?.nome ?? "-"}

@@ -390,10 +390,10 @@ export default function CalendarioClient({
       <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="flex items-center gap-2 text-xl font-bold text-white sm:text-2xl">
+            <h2 className="flex items-center gap-2 text-xl font-bold text-white sm:text-2xl">
               <CalendarDays size={22} style={{ color: "var(--club-ink)" }} />
               Calendario
-            </h1>
+            </h2>
 
             <p className="mt-1 text-sm text-zinc-400">
               Allenamenti, partite ed eventi

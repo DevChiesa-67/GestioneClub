@@ -128,9 +128,9 @@ export default function GiocateClient({ giocate, coloreClub }: Props) {
                 Sistema di gioco
               </p>
 
-              <h1 className="mt-2 text-2xl font-bold text-white">
+              <h2 className="mt-2 text-2xl font-bold text-white">
                 Giocate Rugby
-              </h1>
+              </h2>
 
               <p className="mt-2 max-w-2xl text-sm text-zinc-400">
                 Consulta codici, famiglie, significati e movimenti tattici

@@ -110,8 +110,8 @@ setOpen(false);
 }
 
 return ( <div className="space-y-4 sm:space-y-6">
-{/* HEADER */} <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center"> <div className="min-w-0"> <h1 className="text-2xl font-semibold text-white">
-Infortuni </h1>
+{/* HEADER */} <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center"> <div className="min-w-0"> <h2 className="text-2xl font-semibold text-white">
+Infortuni </h2>
 
 ```
       <p className="mt-1 text-sm leading-5 text-zinc-400">

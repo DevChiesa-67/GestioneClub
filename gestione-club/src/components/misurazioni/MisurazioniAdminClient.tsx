@@ -610,11 +610,11 @@ async function handleElimina(misurazione: MisurazioneAntropometrica) {
               {nomeClub}
             </div>
 
-            <h1 className="text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
               {tabPrincipale === "antropometria"
                 ? "Misurazioni antropometriche"
                 : "Benessere · RPE"}
-            </h1>
+            </h2>
 
             <p className="mt-1 text-sm text-zinc-400">
               {tabPrincipale === "antropometria"

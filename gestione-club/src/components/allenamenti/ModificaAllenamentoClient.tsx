@@ -696,9 +696,9 @@ export default function ModificaAllenamentoClient({
               Torna agli allenamenti
             </button>
 
-            <h1 className="break-words text-2xl font-black leading-tight text-white sm:text-3xl">
+            <h2 className="break-words text-2xl font-black leading-tight text-white sm:text-3xl">
               Modifica allenamento
-            </h1>
+            </h2>
 
             <p className="mt-2 text-sm leading-6 text-zinc-400">
               Aggiorna i dati generali e i lavori della seduta.

@@ -344,9 +344,9 @@ export default function MisurazioniGiocatoreClient({
                 Il tuo stato
               </p>
 
-              <h1 className="truncate text-xl font-bold text-white sm:text-2xl">
+              <h2 className="truncate text-xl font-bold text-white sm:text-2xl">
                 {giocatore.nome} {giocatore.cognome}
-              </h1>
+              </h2>
 
               {giocatore.id_atleta && (
                 <p className="text-xs text-zinc-500">

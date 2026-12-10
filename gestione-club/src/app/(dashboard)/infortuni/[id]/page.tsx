@@ -139,7 +139,7 @@ export default async function InfortunioDetailPage({ params }: PageProps) {
 
     return (
       <AppCard>
-        <h1 className="text-xl font-bold text-white">Infortunio non trovato</h1>
+        <h2 className="text-xl font-bold text-white">Infortunio non trovato</h2>
 
         <p className="mt-3 text-sm text-zinc-400">{motivo}</p>
 

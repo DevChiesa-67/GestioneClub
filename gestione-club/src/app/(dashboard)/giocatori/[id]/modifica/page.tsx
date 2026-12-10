@@ -372,9 +372,9 @@ export default function ModificaGiocatorePage() {
   if (erroreAccesso) {
     return (
       <div className="rounded-2xl border border-white/10 bg-card p-6 shadow-2xl shadow-black/20 md:p-8">
-        <h1 className="text-2xl font-black text-white">
+        <h2 className="text-2xl font-black text-white">
           Accesso non disponibile
-        </h1>
+        </h2>
 
         <p className="mt-2 text-zinc-400">{erroreAccesso}</p>
       </div>
@@ -391,9 +391,9 @@ export default function ModificaGiocatorePage() {
             Giocatori
           </div>
 
-          <h1 className="text-3xl font-black tracking-tight text-white md:text-4xl">
+          <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">
             Modifica giocatore
-          </h1>
+          </h2>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400 md:text-base">
             Aggiorna anagrafica, dati sportivi, contatti e documenti.

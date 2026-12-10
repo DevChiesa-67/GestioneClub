@@ -101,7 +101,7 @@ export default async function ReportisticaPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Reportistica</h1>
+          <h2 className="text-2xl font-semibold text-white">Reportistica</h2>
           <p className="mt-1 text-sm text-zinc-400">
             Crea report personalizzati e pubblica i parametri Catapult che
             vuoi mostrare nel riepilogo Performance, per gruppo.

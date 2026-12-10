@@ -1804,9 +1804,9 @@ export default function Page() {
         Allenamenti
       </p>
 
-      <h1 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
+      <h2 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
         Planning sedute
-      </h1>
+      </h2>
 
       <p className="mt-1 text-sm text-zinc-400">
         Gestisci lavori, presenze e riepiloghi della squadra.

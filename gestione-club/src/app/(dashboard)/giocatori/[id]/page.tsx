@@ -45,9 +45,9 @@ export default async function GiocatoreDetailPage({
   if (userError || !user) {
     return (
       <div className="rounded-2xl border border-white/10 bg-card p-6 shadow-2xl shadow-black/20 md:p-8">
-        <h1 className="text-2xl font-black text-white">
+        <h2 className="text-2xl font-black text-white">
           Utente non autenticato
-        </h1>
+        </h2>
       </div>
     );
   }
@@ -68,9 +68,9 @@ export default async function GiocatoreDetailPage({
   if (profiloError || !profilo?.last_club_id) {
     return (
       <div className="rounded-2xl border border-white/10 bg-card p-6 shadow-2xl shadow-black/20 md:p-8">
-        <h1 className="text-2xl font-black text-white">
+        <h2 className="text-2xl font-black text-white">
           Nessun club selezionato
-        </h1>
+        </h2>
 
         <p className="mt-2 text-zinc-400">
           Seleziona prima un club attivo.
@@ -160,9 +160,9 @@ export default async function GiocatoreDetailPage({
   if (giocatoreError || !giocatore) {
     return (
       <div className="rounded-2xl border border-white/10 bg-card p-6 shadow-2xl shadow-black/20 md:p-8">
-        <h1 className="text-2xl font-black text-white">
+        <h2 className="text-2xl font-black text-white">
           Giocatore non trovato
-        </h1>
+        </h2>
 
         <Link
           href="/giocatori"
@@ -225,9 +225,9 @@ export default async function GiocatoreDetailPage({
                 {giocatore.id_atleta ?? "ID atleta non impostato"}
               </p>
 
-              <h1 className="mt-2 text-3xl font-black leading-tight text-white">
+              <h2 className="mt-2 text-3xl font-black leading-tight text-white">
                 {giocatore.nome} {giocatore.cognome}
-              </h1>
+              </h2>
             </div>
           </div>
 
@@ -241,9 +241,9 @@ export default async function GiocatoreDetailPage({
                   {giocatore.id_atleta ?? "ID atleta non impostato"}
                 </p>
 
-                <h1 className="mt-3 text-5xl font-black leading-tight text-white">
+                <h2 className="mt-3 text-5xl font-black leading-tight text-white">
                   {giocatore.nome} {giocatore.cognome}
-                </h1>
+                </h2>
               </div>
 
               <div className="lg:hidden">
