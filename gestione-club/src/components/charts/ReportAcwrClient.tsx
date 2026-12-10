@@ -18,7 +18,7 @@ import {
   useHoverGrafico,
 } from "@/components/charts/hover-grafico";
 
-type AcwrRow = {
+export type AcwrRow = {
   id: string;
   club_id: string;
   squadra_id: string | null;
@@ -111,14 +111,128 @@ function coloreZonaAcwr(
   return "#fca5a5"; // red-300, rischio elevato
 }
 
-function AcwrChart({
-  rows,
+type IntervalloAcwr = "4" | "8" | "stagione" | "filtri";
+
+const OPZIONI_INTERVALLO: { chiave: IntervalloAcwr; label: string }[] = [
+  { chiave: "4", label: "4 settimane" },
+  { chiave: "8", label: "8 settimane" },
+  { chiave: "stagione", label: "Stagione" },
+  { chiave: "filtri", label: "Filtri pagina" },
+];
+
+function isoGiorniFa(giorni: number) {
+  const d = new Date();
+  d.setDate(d.getDate() - giorni);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Inizio stagione sportiva: 1 agosto. */
+function inizioStagione() {
+  const oggi = new Date();
+  const anno = oggi.getMonth() >= 7 ? oggi.getFullYear() : oggi.getFullYear() - 1;
+  return `${anno}-08-01`;
+}
+
+function rangeIntervallo(intervallo: IntervalloAcwr, dataDa: string, dataA: string) {
+  if (intervallo === "4") return { da: isoGiorniFa(28), a: "" };
+  if (intervallo === "8") return { da: isoGiorniFa(56), a: "" };
+  if (intervallo === "stagione") return { da: inizioStagione(), a: "" };
+  return { da: dataDa, a: dataA };
+}
+
+function lunedi(iso: string) {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
+/*
+ * Il grafico mostra UNA linea: con più giocatori i valori dello stesso
+ * giorno (o settimana) vengono mediati, invece di essere disegnati uno
+ * dopo l'altro sulla stessa linea.
+ */
+function aggregaPerData(rows: AcwrRow[], settimanale: boolean): AcwrRow[] {
+  const gruppi = new Map<string, { mm: number[]; ew: number[]; pl: number[] }>();
+  for (const r of rows) {
+    const chiave = settimanale ? lunedi(r.data) : r.data;
+    const g = gruppi.get(chiave) ?? { mm: [], ew: [], pl: [] };
+    if (r.acwr_media_mobile != null) g.mm.push(r.acwr_media_mobile);
+    if (r.acwr_ewma != null) g.ew.push(r.acwr_ewma);
+    g.pl.push(r.player_load_giornaliero);
+    gruppi.set(chiave, g);
+  }
+  const media = (v: number[]) => (v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 100) / 100 : null);
+  return Array.from(gruppi.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([data, g]) => ({
+      id: data,
+      club_id: "",
+      squadra_id: null,
+      giocatore_id: null,
+      data,
+      player_load_giornaliero: media(g.pl) ?? 0,
+      acuto_media_7gg: null,
+      cronico_media_28gg: null,
+      acwr_media_mobile: media(g.mm),
+      acuto_ewma: null,
+      cronico_ewma: null,
+      acwr_ewma: media(g.ew),
+    }));
+}
+
+export function AcwrChart({
+  rows: tutteLeRighe,
   coloreFlag,
+  zonaMin = 0.8,
+  zonaMax = 1.3,
+  etichettaData = formatDate,
 }: {
   rows: AcwrRow[];
   coloreFlag: string;
+  zonaMin?: number;
+  zonaMax?: number;
+  etichettaData?: (data: string) => string;
 }) {
   const coloreEwma = sceglieColoreSecondario(coloreFlag);
+
+  /*
+   * ZOOM: trascinando sul grafico si seleziona un intervallo da
+   * ingrandire; i pulsanti Ingrandisci/Riduci/Reimposta fanno lo stesso
+   * da tastiera e da telefono. Lo zoom è una finestra [inizio, fine]
+   * sugli indici dei dati.
+   */
+  const [zoom, setZoom] = useState<[number, number] | null>(null);
+  const [trascinaDa, setTrascinaDa] = useState<number | null>(null);
+  const [chiaveDati, setChiaveDati] = useState(tutteLeRighe);
+  if (chiaveDati !== tutteLeRighe) {
+    setChiaveDati(tutteLeRighe);
+    setZoom(null);
+  }
+  const finestra: [number, number] = useMemo(
+    () => zoom ?? [0, Math.max(0, tutteLeRighe.length - 1)],
+    [zoom, tutteLeRighe.length]
+  );
+  const rows = useMemo(
+    () => tutteLeRighe.slice(finestra[0], finestra[1] + 1),
+    [tutteLeRighe, finestra]
+  );
+
+  function zoomIn() {
+    const [a, b] = finestra;
+    const ampiezza = b - a;
+    if (ampiezza < 6) return;
+    const nuova = Math.max(6, Math.round(ampiezza / 2));
+    // ingrandisce verso i dati più recenti
+    setZoom([b - nuova, b]);
+  }
+
+  function zoomOut() {
+    const [a, b] = finestra;
+    const ampiezza = Math.max(6, (b - a) * 2);
+    const inizio = Math.max(0, b - ampiezza);
+    if (inizio === 0 && b === tutteLeRighe.length - 1) setZoom(null);
+    else setZoom([inizio, b]);
+  }
 
   const width = 1200;
   const height = 430;
@@ -143,8 +257,8 @@ function AcwrChart({
   const minValue = valori.length > 0 ? Math.min(...valori) : 0.8;
   const maxValue = valori.length > 0 ? Math.max(...valori) : 1.2;
 
-  const minY = Math.min(0.4, Math.floor((minValue - 0.1) * 10) / 10);
-  const maxY = Math.max(1.2, Math.ceil((maxValue + 0.1) * 10) / 10);
+  const minY = Math.min(0.4, zonaMin - 0.2, Math.floor((minValue - 0.1) * 10) / 10);
+  const maxY = Math.max(zonaMax + 0.2, Math.ceil((maxValue + 0.1) * 10) / 10);
 
   const xForIndex = useCallback(
     (index: number) => {
@@ -235,7 +349,7 @@ function AcwrChart({
 
   if (rows.length === 0) {
     return (
-      <div className="flex min-h-[360px] items-center justify-center text-sm font-semibold text-zinc-500">
+      <div className="flex min-h-[360px] items-center justify-center text-sm font-semibold text-muted">
         Nessun dato ACWR disponibile.
       </div>
     );
@@ -244,6 +358,23 @@ function AcwrChart({
   const rigaAttiva = indice !== null ? rows[indice] : null;
 
   return (
+    <div className="w-full">
+      <div className="mb-2 flex flex-wrap items-center gap-2 text-sm text-muted">
+        <span className="mr-auto">
+          {zoom ? "Zoom attivo" : "Trascina sul grafico per ingrandire un periodo"}
+          {" · "}
+          {etichettaData(rows[0].data)} – {etichettaData(rows[rows.length - 1].data)}
+        </span>
+        <button type="button" onClick={zoomIn} className="min-h-11 rounded-xl border border-line px-3 font-semibold text-ink hover:bg-raised">
+          Ingrandisci
+        </button>
+        <button type="button" onClick={zoomOut} disabled={!zoom} className="min-h-11 rounded-xl border border-line px-3 font-semibold text-ink hover:bg-raised disabled:opacity-50">
+          Riduci
+        </button>
+        <button type="button" onClick={() => setZoom(null)} disabled={!zoom} className="min-h-11 rounded-xl border border-line px-3 font-semibold text-ink hover:bg-raised disabled:opacity-50">
+          Reimposta
+        </button>
+      </div>
     <div className="scrollbar-gestionale w-full overflow-x-auto">
       <div className="relative min-w-[900px]">
         <svg
@@ -253,6 +384,20 @@ function AcwrChart({
           role="img"
           aria-label="ACWR nel tempo"
           {...handlers}
+          onMouseDown={() => setTrascinaDa(indice)}
+          onMouseUp={() => {
+            if (trascinaDa !== null && indice !== null && Math.abs(indice - trascinaDa) >= 2) {
+              const a = finestra[0] + Math.min(trascinaDa, indice);
+              const b = finestra[0] + Math.max(trascinaDa, indice);
+              setZoom([a, b]);
+            }
+            setTrascinaDa(null);
+          }}
+          onMouseLeave={() => {
+            handlers.onMouseLeave();
+            setTrascinaDa(null);
+          }}
+          style={{ cursor: "crosshair", userSelect: "none" }}
         >
           {yTicks.map((tick) => {
             const y = yForValue(tick);
@@ -264,7 +409,7 @@ function AcwrChart({
                   x2={width - paddingRight}
                   y1={y}
                   y2={y}
-                  stroke="rgba(255,255,255,0.12)"
+                  stroke="var(--line)"
                   strokeWidth="1"
                 />
 
@@ -273,7 +418,7 @@ function AcwrChart({
                   y={y + 5}
                   textAnchor="end"
                   fill="var(--muted)"
-                  fontSize="13"
+                  fontSize="18"
                 >
                   {tick.toFixed(2).replace(".", ",")}
                 </text>
@@ -286,7 +431,7 @@ function AcwrChart({
             x2={paddingLeft}
             y1={paddingTop}
             y2={height - paddingBottom}
-            stroke="rgba(255,255,255,0.25)"
+            stroke="var(--line-strong)"
           />
 
           <line
@@ -294,8 +439,43 @@ function AcwrChart({
             x2={width - paddingRight}
             y1={height - paddingBottom}
             y2={height - paddingBottom}
-            stroke="rgba(255,255,255,0.25)"
+            stroke="var(--line-strong)"
           />
+
+          {/* Fascia ottimale */}
+          {zonaMax > minY && zonaMin < maxY && (
+            <g aria-hidden>
+              <rect
+                x={paddingLeft}
+                width={chartWidth}
+                y={yForValue(Math.min(zonaMax, maxY))}
+                height={yForValue(Math.max(zonaMin, minY)) - yForValue(Math.min(zonaMax, maxY))}
+                fill="var(--ok)"
+                opacity={0.13}
+              />
+              <text
+                x={paddingLeft + 10}
+                y={yForValue(Math.max(zonaMin, minY)) - 10}
+                fill="var(--ok)"
+                fontSize="18"
+                fontWeight={600}
+              >
+                {`Fascia ottimale ${formatAcwr(zonaMin)}–${formatAcwr(zonaMax)}`}
+              </text>
+            </g>
+          )}
+
+          {/* Selezione in corso per lo zoom */}
+          {trascinaDa !== null && indice !== null && indice !== trascinaDa && (
+            <rect
+              x={Math.min(xForIndex(trascinaDa), xForIndex(indice))}
+              width={Math.abs(xForIndex(indice) - xForIndex(trascinaDa))}
+              y={paddingTop}
+              height={chartHeight}
+              fill="var(--club)"
+              opacity={0.12}
+            />
+          )}
 
           {indice !== null && (
             <LineaHover
@@ -310,7 +490,7 @@ function AcwrChart({
               key={`mobile-${index}`}
               points={segment.join(" ")}
               fill="none"
-              stroke={coloreFlag}
+              stroke="var(--club-ink)"
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -343,8 +523,8 @@ function AcwrChart({
                   height - paddingBottom + 20
                 }) rotate(-45)`}
               >
-                <text textAnchor="end" fill="var(--muted)" fontSize="13">
-                  {formatDate(row.data)}
+                <text textAnchor="end" fill="var(--muted)" fontSize="18">
+                  {etichettaData(row.data)}
                 </text>
               </g>
             );
@@ -356,7 +536,7 @@ function AcwrChart({
               <PuntoHover
                 x={xForIndex(indice)}
                 y={yForValue(rigaAttiva.acwr_media_mobile)}
-                colore={coloreFlag}
+                colore="var(--club-ink)"
               />
             )}
 
@@ -375,12 +555,12 @@ function AcwrChart({
           <TooltipGrafico
             xPixel={proiettaX(xForIndex(indice))}
             larghezza={larghezzaSvg()}
-            titolo={formatDate(rigaAttiva.data)}
+            titolo={etichettaData(rigaAttiva.data)}
             voci={[
               {
                 label: "Media mobile",
                 valore: formatValore(rigaAttiva.acwr_media_mobile),
-                colore: coloreFlag,
+                colore: "var(--club-ink)",
               },
               {
                 label: "EWMA",
@@ -413,6 +593,7 @@ function AcwrChart({
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }
@@ -637,6 +818,20 @@ export default function ReportAcwrClient({
   giocatori = [],
 }: Props) {
   const [rows, setRows] = useState<AcwrRow[]>([]);
+
+  /*
+   * Intervallo del grafico ACWR: di default le ultime 8 settimane, oppure
+   * 4 settimane, la stagione intera in vista settimanale, o il periodo
+   * scelto nei filtri della pagina. Vale solo per il grafico.
+   */
+  const [intervallo, setIntervallo] = useState<IntervalloAcwr>("8");
+  const rangeGrafico = mode === "chart" ? rangeIntervallo(intervallo, dataDa, dataA) : { da: dataDa, a: dataA };
+  const dataDaEff = rangeGrafico.da;
+  const dataAEff = rangeGrafico.a;
+  const datiGrafico = useMemo(
+    () => aggregaPerData(rows, intervallo === "stagione"),
+    [rows, intervallo]
+  );
   const [loading, setLoading] = useState(true);
   const [parametri, setParametri] = useState<AcwrParametriModello | null>(null);
   const nomiGiocatori = useMemo(
@@ -781,12 +976,12 @@ export default function ReportAcwrClient({
         query = query.in("giocatore_id", filtroGiocatori);
       }
 
-      if (dataDa) {
-        query = query.gte("data", dataDa);
+      if (dataDaEff) {
+        query = query.gte("data", dataDaEff);
       }
 
-      if (dataA) {
-        query = query.lte("data", dataA);
+      if (dataAEff) {
+        query = query.lte("data", dataAEff);
       }
 
       if (dateSeduta !== null) {
@@ -842,8 +1037,8 @@ export default function ReportAcwrClient({
     squadraId,
     giocatoreId,
     giocatoreIds.join(","),
-    dataDa,
-    dataA,
+    dataDaEff,
+    dataAEff,
     tipiSeduta.join(","),
   ]);
 
@@ -858,9 +1053,35 @@ export default function ReportAcwrClient({
   }
 
   if (mode === "chart") {
+    const settimanale = intervallo === "stagione";
     return (
-      <AppCard title="ACWR nel tempo — Media Mobile vs EWMA">
-        <AcwrChart rows={rows} coloreFlag={coloreFlag} />
+      <AppCard
+        title={settimanale ? "ACWR della stagione — media settimanale" : "ACWR nel tempo — Media mobile e EWMA"}
+        headerAction={
+          <div role="group" aria-label="Intervallo del grafico ACWR" className="flex flex-wrap gap-1 rounded-xl border border-line p-1">
+            {OPZIONI_INTERVALLO.map((o) => (
+              <button
+                key={o.chiave}
+                type="button"
+                onClick={() => setIntervallo(o.chiave)}
+                aria-pressed={intervallo === o.chiave}
+                className={`min-h-10 rounded-lg px-3 text-sm font-semibold transition ${
+                  intervallo === o.chiave ? "bg-club text-on-club" : "text-muted hover:bg-raised hover:text-ink"
+                }`}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
+        }
+      >
+        <AcwrChart
+          rows={datiGrafico}
+          coloreFlag={coloreFlag}
+          zonaMin={parametri?.zona_ottimale_min ?? 0.8}
+          zonaMax={parametri?.zona_ottimale_max ?? 1.3}
+          etichettaData={settimanale ? (d) => `Sett. ${formatDate(d).slice(0, 5)}` : (d) => formatDate(d).slice(0, 5)}
+        />
         <AcwrRiskLegend parametri={parametri} />
       </AppCard>
     );

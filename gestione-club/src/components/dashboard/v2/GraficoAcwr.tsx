@@ -72,8 +72,8 @@ export function GraficoAcwr({
         <text x={sx + 6} y={y(ACWR_MAX) - 6} textAnchor="start" fontSize="13" fill="var(--ok)">
           fascia ottimale
         </text>
-        <path d={path} fill="none" stroke="var(--club)" strokeWidth={2.5} strokeLinejoin="round" />
-        <circle cx={x(punti.length - 1)} cy={y(ultimo.valore)} r={5} fill="var(--club)" stroke="var(--card)" strokeWidth={2} />
+        <path d={path} fill="none" stroke="var(--club-ink)" strokeWidth={2.5} strokeLinejoin="round" />
+        <circle cx={x(punti.length - 1)} cy={y(ultimo.valore)} r={5} fill="var(--club-ink)" stroke="var(--card)" strokeWidth={2} />
         {punti.map((p, i) =>
           (i % passoEtichette === 0 && punti.length - 1 - i >= passoEtichette / 2) || i === punti.length - 1 ? (
             <text key={p.data} x={x(i)} y={H - 8} textAnchor={i === punti.length - 1 ? "end" : i === 0 ? "start" : "middle"} fontSize="13" fill="var(--muted)">
