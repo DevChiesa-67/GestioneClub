@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { createClient } from "@/lib/supabase-server";
+import { urlImmagine } from "@/lib/immagini";
+import { getAppContext, getSupabaseServer } from "@/lib/app-context/server";
 import DashboardRpe from "./DashboardRpe";
 
 type GiocatoreDashboard = {
@@ -26,50 +27,13 @@ type InfortunioDashboardRow = {
 };
 
 async function getDashboardContext() {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return {
-      supabase,
-      lastClubId: null,
-      lastSquadraId: null,
-      themeColor: "#d71920",
-      tipoProfilo: "",
-    };
-  }
-
-  const { data: profile } = await supabase
-    .from("profili")
-    .select("last_club_id,last_squadra_id,tipo_profilo")
-    .eq("auth_user_id", user.id)
-    .single();
-
-  if (!profile?.last_club_id) {
-    return {
-      supabase,
-      lastClubId: null,
-      lastSquadraId: null,
-      themeColor: "#d71920",
-      tipoProfilo: "",
-    };
-  }
-
-  const { data: club } = await supabase
-    .from("club")
-    .select("colore_flag")
-    .eq("id", profile.last_club_id)
-    .single();
-
+  const [supabase, ctx] = await Promise.all([getSupabaseServer(), getAppContext()]);
   return {
     supabase,
-    lastClubId: profile.last_club_id as string,
-    lastSquadraId: profile.last_squadra_id as string | null,
-    themeColor: club?.colore_flag || "#d71920",
-    tipoProfilo: String(profile.tipo_profilo || "").toLowerCase(),
+    lastClubId: ctx?.club?.id ?? null,
+    lastSquadraId: ctx?.squadra?.id ?? null,
+    themeColor: ctx?.club?.colore ?? "#d71920",
+    tipoProfilo: ctx?.profilo.tipoProfilo ?? "",
   };
 }
 
@@ -204,7 +168,7 @@ export default async function DashboardMedical() {
                 >
                   {player?.foto_url ? (
                     <Image
-                      src={player.foto_url}
+                      src={urlImmagine(player.foto_url, 400)}
                       alt={`${player.nome ?? ""} ${player.cognome ?? ""}`}
                       fill
                       className="object-cover"

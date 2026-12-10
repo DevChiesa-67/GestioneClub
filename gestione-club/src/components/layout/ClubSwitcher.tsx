@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { ChevronsUpDown, X } from "lucide-react";
-import { supabase } from "@/lib/supabase-client";
+import { useAppContext } from "@/lib/app-context/client";
 
 type Club = {
   id: string;
@@ -12,161 +12,24 @@ type Club = {
   slug: string;
 };
 
-type Profile = {
-  club_id: string[] | null;
-  last_club_id: string | null;
-  last_squadra_id: string | null;
-  tipo_profilo: string | null;
-};
-
 export default function ClubSwitcher() {
-  const [clubs, setClubs] = useState<Club[]>([]);
-  const [activeClub, setActiveClub] = useState<Club | null>(null);
+  const { clubs: clubList, club, isAdmin, selezionaClub } = useAppContext();
   const [open, setOpen] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
 
-  async function loadClubs() {
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
+  const clubs: Club[] = clubList.map((item) => ({
+    id: item.id,
+    nome: item.nome,
+    logo_url: item.logoUrl,
+    slug: item.slug ?? "",
+  }));
+  const activeClub: Club | null = club
+    ? { id: club.id, nome: club.nome, logo_url: club.logoUrl, slug: club.slug ?? "" }
+    : null;
 
-    if (userError || !user) return;
-
-    const { data: profile, error: profileError } = await supabase
-      .from("profili")
-      .select("club_id, last_club_id, last_squadra_id, tipo_profilo")
-      .eq("auth_user_id", user.id)
-      .single<Profile>();
-
-    if (profileError || !profile) return;
-
-    const admin = profile.tipo_profilo === "admin";
-
-    setIsAdmin(admin);
-
-    const clubIds = profile.club_id ?? [];
-
-    let formattedClubs: Club[] = [];
-
-    if (admin) {
-      const { data: allClubs } = await supabase
-        .from("club")
-        .select("id,nome,logo_url,slug")
-        .eq("attivo", true)
-        .order("created_at", { ascending: true });
-
-      formattedClubs = allClubs ?? [];
-    } else {
-      if (clubIds.length > 0) {
-        const { data: userClubs } = await supabase
-          .from("club")
-          .select("id,nome,logo_url,slug")
-          .in("id", clubIds)
-          .eq("attivo", true)
-          .order("created_at", { ascending: true });
-
-        formattedClubs = userClubs ?? [];
-      }
-    }
-
-    setClubs(formattedClubs);
-
-    const selected =
-      formattedClubs.find((club) => club.id === profile.last_club_id) ??
-      formattedClubs[0] ??
-      null;
-
-    setActiveClub(selected);
-
-    if (selected) {
-      const { data: squadraCorrente } = profile.last_squadra_id
-        ? await supabase
-            .from("squadre")
-            .select("id")
-            .eq("id", profile.last_squadra_id)
-            .eq("club_id", selected.id)
-            .maybeSingle()
-        : { data: null };
-
-      let squadraCorrettaId = squadraCorrente?.id ?? null;
-
-      if (!squadraCorrettaId) {
-        const { data: primaSquadra } = await supabase
-          .from("squadre")
-          .select("id")
-          .eq("club_id", selected.id)
-          .order("created_at", { ascending: true })
-          .limit(1)
-          .maybeSingle();
-
-        squadraCorrettaId = primaSquadra?.id ?? null;
-      }
-
-      if (
-        profile.last_club_id !== selected.id ||
-        profile.last_squadra_id !== squadraCorrettaId
-      ) {
-        await supabase
-          .from("profili")
-          .update({
-            last_club_id: selected.id,
-            last_squadra_id: squadraCorrettaId,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("auth_user_id", user.id);
-      }
-    }
-  }
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void loadClubs();
-  }, []);
-
-  async function selectClub(club: Club) {
+  async function selectClub(target: Club) {
     if (!isAdmin) return;
-
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) return;
-
-    // Club e squadra formano un unico contesto. Conservare la squadra del
-    // club precedente fa eseguire le pagine con dati appartenenti a due club
-    // diversi. Selezioniamo la prima squadra del nuovo club (o null se il
-    // club non ne ha ancora una) nello stesso aggiornamento del profilo.
-    const { data: primaSquadra, error: squadraError } = await supabase
-      .from("squadre")
-      .select("id")
-      .eq("club_id", club.id)
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
-
-    if (squadraError) {
-      console.error(squadraError);
-      return;
-    }
-
-    const { error } = await supabase
-      .from("profili")
-      .update({
-        last_club_id: club.id,
-        last_squadra_id: primaSquadra?.id ?? null,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("auth_user_id", user.id);
-
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    setActiveClub(club);
     setOpen(false);
-    window.location.reload();
+    await selezionaClub(target.id);
   }
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { Clock, Dumbbell, Pencil, Trash2, X } from "lucide-react";
@@ -368,7 +369,7 @@ export default function RegistraPresenzeModal({
                   <div className="flex items-center gap-3">
                     {giocatore.foto_url ? (
                       <Image
-                        src={giocatore.foto_url}
+                        src={urlImmagine(giocatore.foto_url, 400)}
                         alt={`${giocatore.nome} ${giocatore.cognome}`}
                         width={48}
                         height={48}
@@ -507,7 +508,7 @@ export default function RegistraPresenzeModal({
               <div className="flex items-center gap-3">
                 {giustificazioneAperta.giocatore.foto_url ? (
                   <Image
-                    src={giustificazioneAperta.giocatore.foto_url}
+                    src={urlImmagine(giustificazioneAperta.giocatore.foto_url, 400)}
                     alt={`${giustificazioneAperta.giocatore.nome} ${giustificazioneAperta.giocatore.cognome}`}
                     width={56}
                     height={56}

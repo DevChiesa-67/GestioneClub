@@ -8,3 +8,19 @@ if (!supabaseUrl || !supabaseAnonKey) {
 }
 
 export const supabase = createBrowserClient(supabaseUrl, supabaseAnonKey);
+
+/**
+ * Utente corrente lato client letto dalla sessione locale (getSession),
+ * senza chiamare auth/v1/user. La validazione forte del token avviene
+ * una volta sola lato server, nel layout (getUser). Stessa forma di
+ * supabase.auth.getUser() per sostituirla senza toccare il codice
+ * chiamante.
+ */
+export async function getClientUser() {
+  const {
+    data: { session },
+    error,
+  } = await supabase.auth.getSession();
+
+  return { data: { user: session?.user ?? null }, error };
+}

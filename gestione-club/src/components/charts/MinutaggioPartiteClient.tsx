@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, Timer, UserRound } from "lucide-react";
@@ -449,7 +450,7 @@ export default function MinutaggioPartiteClient({
                         <div className="flex items-center gap-2.5">
                           {giocatore?.foto_url ? (
                             <Image
-                              src={giocatore.foto_url}
+                              src={urlImmagine(giocatore.foto_url, 400)}
                               alt={nomeCompleto(giocatore)}
                               width={32}
                               height={32}

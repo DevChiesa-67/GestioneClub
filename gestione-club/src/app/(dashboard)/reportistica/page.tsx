@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Plus, LayoutDashboard, Users, Activity, FlaskConical } from "lucide-react";
 
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { AppCard } from "@/components/ui/AppCard";
 import ReportisticaListaClient from "@/components/reportistica/ReportisticaListaClient";
 
@@ -33,7 +34,7 @@ export default async function ReportisticaPage() {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     redirect("/login");

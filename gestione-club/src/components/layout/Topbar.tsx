@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 
-import { supabase } from "@/lib/supabase-client";
+import { useAppContext } from "@/lib/app-context/client";
 import { usePagePermissions } from "@/hooks/use-page-permissions";
 import {
   useComunicazioniBell,
@@ -275,6 +276,9 @@ function formatOraNotifica(createdAt: string) {
 }
 
 export function Topbar() {
+  const appCtx = useAppContext();
+  const themeColor = appCtx.club?.colore ?? DEFAULT_THEME_COLOR;
+
   const pathname = usePathname();
   const router = useRouter();
 
@@ -285,7 +289,7 @@ export function Topbar() {
 
   const { showToast } = useToast();
 
-  const [themeColor, setThemeColor] = useState(DEFAULT_THEME_COLOR);
+
 
   const onNuovaComunicazioneVisibile = useCallback(
     (comunicazione: ComunicazioneBell, scope: ComunicazioneScope) => {
@@ -327,15 +331,27 @@ export function Topbar() {
     [allowedMenuItems],
   );
 
-  const [squadre, setSquadre] = useState<Squadra[]>([]);
 
-  const [activeSquadra, setActiveSquadra] = useState<Squadra | null>(null);
 
-  const [profilo, setProfilo] = useState<Profilo | null>(null);
 
-  const [clubName, setClubName] = useState("Nome Club");
 
-  const [clubLogoUrl, setClubLogoUrl] = useState<string | null>(null);
+
+  /*
+   * Profilo, club e squadre arrivano dal contesto applicativo caricato una
+   * volta nel layout: nessuna query a auth/profili/club/squadre qui.
+   */
+  const squadre: Squadra[] = appCtx.squadre;
+  const activeSquadra: Squadra | null = appCtx.squadra;
+  const profilo: Profilo = {
+    nome: appCtx.profilo.nome,
+    cognome: appCtx.profilo.cognome,
+    email: appCtx.profilo.email,
+    last_club_id: appCtx.profilo.lastClubId,
+    last_squadra_id: appCtx.profilo.lastSquadraId,
+  };
+  const clubName = appCtx.club?.nome ?? "Nome Club";
+  const [logoRotto, setLogoRotto] = useState(false);
+  const clubLogoUrl = logoRotto ? null : appCtx.club?.logoUrl ?? null;
 
   const [openSquadre, setOpenSquadre] = usePathBoundBoolean(pathname);
 
@@ -427,213 +443,9 @@ export function Topbar() {
     };
   }, [openMobileMenu]);
 
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadTopbarData() {
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
-
-      if (userError || !user || !isMounted) {
-        return;
-      }
-
-      /*
-       * 1. Profilo corrente.
-       */
-      const { data: profiloData, error: profiloError } = await supabase
-        .from("profili")
-        .select(
-          `
-            nome,
-            cognome,
-            email,
-            last_club_id,
-            last_squadra_id
-          `,
-        )
-        .eq("auth_user_id", user.id)
-        .single<Profilo>();
-
-      if (profiloError || !profiloData || !isMounted) {
-        console.error("Errore caricamento profilo:", profiloError);
-
-        return;
-      }
-
-      setProfilo(profiloData);
-
-      if (!profiloData.last_club_id) {
-        setSquadre([]);
-        setActiveSquadra(null);
-        setThemeColor(DEFAULT_THEME_COLOR);
-        setClubName("Nome Club");
-        setClubLogoUrl(null);
-
-        return;
-      }
-
-      const activeClubId = profiloData.last_club_id;
-
-      /*
-       * 2. Club attivo.
-       */
-      const { data: clubData, error: clubError } = await supabase
-        .from("club")
-        .select("nome,colore_flag,logo_url")
-        .eq("id", activeClubId)
-        .single<ClubTheme>();
-
-      if (!isMounted) {
-        return;
-      }
-
-      if (clubError) {
-        console.error("Errore caricamento tema club:", clubError);
-
-        setThemeColor(DEFAULT_THEME_COLOR);
-        setClubName("Nome Club");
-        setClubLogoUrl(null);
-      } else {
-        setThemeColor(clubData?.colore_flag || DEFAULT_THEME_COLOR);
-
-        setClubName(clubData?.nome || "Nome Club");
-
-        /*
-         * Il logo del club è quello salvato su club.logo_url (bucket
-         * pubblico "club-loghi"), la stessa fonte usata da ClubSwitcher e
-         * dalla Sidebar desktop. In precedenza qui si leggeva invece un
-         * logo_path da squadre_partite (che è l'anagrafica delle squadre
-         * avversarie) costruendo un getPublicUrl sul bucket privato
-         * "loghi-squadre": quell'URL non è accessibile senza firma, quindi
-         * su mobile compariva sempre l'immagine rotta.
-         */
-        setClubLogoUrl(clubData?.logo_url?.trim() || null);
-      }
-
-      /*
-       * 3. Squadre appartenenti al club attivo.
-       */
-      const { data: squadreData, error: squadreError } = await supabase
-        .from("squadre")
-        .select(
-          `
-            id,
-            nome,
-            categoria,
-            stagione
-          `,
-        )
-        .eq("club_id", activeClubId)
-        .order("nome", {
-          ascending: true,
-        });
-
-      if (squadreError || !isMounted) {
-        console.error("Errore caricamento squadre:", squadreError);
-
-        return;
-      }
-
-      const formattedSquadre: Squadra[] = squadreData ?? [];
-
-      setSquadre(formattedSquadre);
-
-      const selectedSquadra =
-        formattedSquadre.find(
-          (squadra) => squadra.id === profiloData.last_squadra_id,
-        ) ??
-        formattedSquadre[0] ??
-        null;
-
-      setActiveSquadra(selectedSquadra);
-
-      /*
-       * 4. Sincronizza last_squadra_id.
-       */
-      if (
-        selectedSquadra &&
-        profiloData.last_squadra_id !== selectedSquadra.id
-      ) {
-        const { error: updateError } = await supabase
-          .from("profili")
-          .update({
-            last_squadra_id: selectedSquadra.id,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("auth_user_id", user.id);
-
-        if (updateError) {
-          console.error("Errore aggiornamento squadra attiva:", updateError);
-        }
-      }
-
-      if (!selectedSquadra && profiloData.last_squadra_id) {
-        const { error: resetError } = await supabase
-          .from("profili")
-          .update({
-            last_squadra_id: null,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("auth_user_id", user.id);
-
-        if (resetError) {
-          console.error("Errore reset squadra attiva:", resetError);
-        }
-      }
-
-    }
-
-    void loadTopbarData();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
   async function selectSquadra(squadra: Squadra) {
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (userError || !user) {
-      return;
-    }
-
-    /*
-     * Impedisce di impostare una squadra
-     * che non appartiene all'elenco caricato
-     * per il club attivo.
-     */
-    const squadraValida = squadre.some((item) => item.id === squadra.id);
-
-    if (!squadraValida) {
-      console.error("Tentativo di selezionare una squadra non valida.");
-
-      return;
-    }
-
-    const { error } = await supabase
-      .from("profili")
-      .update({
-        last_squadra_id: squadra.id,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("auth_user_id", user.id);
-
-    if (error) {
-      console.error("Errore selezione squadra:", error);
-
-      return;
-    }
-
-    setActiveSquadra(squadra);
     setOpenSquadre(false);
-
-    window.location.reload();
+    await appCtx.selezionaSquadra(squadra.id);
   }
 
   function apriComunicazione(comunicazione: ComunicazioneBell) {
@@ -666,12 +478,12 @@ export function Topbar() {
                   {clubLogoUrl ? (
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center">
                       <Image
-                        src={clubLogoUrl}
+                        src={urlImmagine(clubLogoUrl, 320)}
                         alt={`Logo ${clubName}`}
                         width={96}
                         height={96}
                         className="h-12 w-12 object-contain"
-                        onError={() => setClubLogoUrl(null)}
+                        onError={() => setLogoRotto(true)}
                       />
                     </div>
                   ) : (
@@ -955,12 +767,12 @@ export function Topbar() {
             {clubLogoUrl ? (
               <div className="flex h-12 w-12 shrink-0 items-center justify-center">
                 <Image
-                  src={clubLogoUrl}
+                  src={urlImmagine(clubLogoUrl, 320)}
                   alt={`Logo ${clubName}`}
                   width={96}
                   height={96}
                   className="h-12 w-12 object-contain"
-                  onError={() => setClubLogoUrl(null)}
+                  onError={() => setLogoRotto(true)}
                 />
               </div>
             ) : (

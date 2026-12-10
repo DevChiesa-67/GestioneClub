@@ -2,18 +2,17 @@
 
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import {
   Dispatch,
   SetStateAction,
-  useEffect,
   useMemo,
-  useState,
 } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ClubSwitcher from "./ClubSwitcher";
-import { supabase } from "@/lib/supabase-client";
+import { useAppContext } from "@/lib/app-context/client";
 import {
   PanelLeftClose,
   PanelLeftOpen,
@@ -22,12 +21,6 @@ import {
   isMenuItemActive,
 } from "@/lib/navigation/app-menu";
 import { usePagePermissions } from "@/hooks/use-page-permissions";
-
-type ClubTheme = {
-  nome: string | null;
-  logo_url: string | null;
-  colore_flag: string | null;
-};
 
 type SidebarProps = {
   collapsed: boolean;
@@ -42,12 +35,9 @@ export function Sidebar({
 }: SidebarProps) {
   const pathname = usePathname();
 
-  const [themeColor, setThemeColor] = useState(
-    DEFAULT_THEME_COLOR
-  );
-
-  const [clubTheme, setClubTheme] =
-    useState<ClubTheme | null>(null);
+  const { club } = useAppContext();
+  const themeColor = club?.colore ?? DEFAULT_THEME_COLOR;
+  const clubTheme = club ? { nome: club.nome, logo_url: club.logoUrl } : null;
 
   const {
     loading: permissionsLoading,
@@ -61,54 +51,6 @@ export function Sidebar({
       ),
     [allowedMenuItems]
   );
-
-  useEffect(() => {
-    let mounted = true;
-
-    async function loadThemeColor() {
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
-
-      if (userError || !user || !mounted) return;
-
-      const { data: profile, error: profileError } =
-        await supabase
-          .from("profili")
-          .select("last_club_id")
-          .eq("auth_user_id", user.id)
-          .single();
-
-      if (
-        profileError ||
-        !profile?.last_club_id ||
-        !mounted
-      ) {
-        return;
-      }
-
-      const { data: club, error: clubError } =
-        await supabase
-          .from("club")
-          .select("nome,logo_url,colore_flag")
-          .eq("id", profile.last_club_id)
-          .single<ClubTheme>();
-
-      if (clubError || !club || !mounted) return;
-
-      setClubTheme(club);
-      setThemeColor(
-        club.colore_flag || DEFAULT_THEME_COLOR
-      );
-    }
-
-    void loadThemeColor();
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   return (
     <aside
@@ -127,7 +69,7 @@ export function Sidebar({
             {clubTheme?.logo_url ? (
               <div className="relative h-7 w-7">
                 <Image
-                  src={clubTheme.logo_url}
+                  src={urlImmagine(clubTheme.logo_url, 320)}
                   alt={clubTheme.nome ?? "Logo club"}
                   fill
                   sizes="28px"

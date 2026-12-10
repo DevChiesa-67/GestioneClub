@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -83,7 +84,7 @@ function GiocatoreAvatar({
     return (
       <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-zinc-700 bg-zinc-900">
         <Image
-          src={giocatore.foto_url}
+          src={urlImmagine(giocatore.foto_url, 400)}
           alt={`${giocatore.nome} ${giocatore.cognome}`}
           fill
           sizes="40px"
@@ -279,7 +280,7 @@ export default function EventoEditorClient({
             {evento.logo_url && (
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-950 sm:h-16 sm:w-16">
                 <Image
-                  src={evento.logo_url}
+                  src={urlImmagine(evento.logo_url, 320)}
                   alt={`Logo ${evento.titolo}`}
                   fill
                   sizes="64px"
@@ -601,7 +602,7 @@ export default function EventoEditorClient({
                     />
                   ) : evento.logo_url && !rimuoviLogoModifica ? (
                     <img
-                      src={evento.logo_url}
+                      src={urlImmagine(evento.logo_url, 320)}
                       alt="Logo attuale"
                       className="h-12 w-12 shrink-0 rounded-xl border border-zinc-700 object-contain"
                     />

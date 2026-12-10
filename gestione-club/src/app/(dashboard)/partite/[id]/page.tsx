@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { AppCard } from "@/components/ui/AppCard";
 import PartitaEditorClient from "@/components/partite/PartitaEditorClient";
 
@@ -12,7 +13,7 @@ export default async function PartitaDetailPage({ params }: PageProps) {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     return <AppCard>Accesso non autorizzato.</AppCard>;

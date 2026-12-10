@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { Loader2 } from "lucide-react";
@@ -421,7 +422,7 @@ function TabellaPresenzePerGiocatore({
                   <span className="flex items-center gap-2">
                     {giocatore?.foto_url ? (
                       <Image
-                        src={giocatore.foto_url}
+                        src={urlImmagine(giocatore.foto_url, 400)}
                         alt={nomeCompleto}
                         width={64}
                         height={64}

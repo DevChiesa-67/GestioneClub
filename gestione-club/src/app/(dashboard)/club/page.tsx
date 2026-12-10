@@ -1,6 +1,9 @@
 import Image from "next/image";
+import { urlImmagine } from "@/lib/immagini";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase-server";
+import { ridimensionaLogo } from "@/lib/immagini-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { AppCard } from "@/components/ui/AppCard";
 import { AppButton } from "@/components/ui/AppButton";
@@ -65,13 +68,17 @@ async function uploadLogo(
 ) {
   if (!file || file.size === 0) return null;
 
+  // Logo servito a 160 px: lo salviamo gia' ridimensionato (320 px, 2x).
+  file = await ridimensionaLogo(file);
+
   const ext = file.name.split(".").pop() || "png";
   const path = `${folder}/${crypto.randomUUID()}.${ext}`;
 
   const { error } = await supabase.storage
     .from(BUCKET_CLUB_LOGHI)
     .upload(path, file, {
-      cacheControl: "3600",
+      contentType: file.type,
+      cacheControl: "31536000",
       upsert: false,
     });
 
@@ -92,7 +99,7 @@ async function creaClub(formData: FormData) {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     throw new Error("Utente non autenticato.");
@@ -181,7 +188,7 @@ async function aggiornaClub(formData: FormData) {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     throw new Error("Utente non autenticato.");
@@ -266,7 +273,7 @@ async function creaSquadra(formData: FormData) {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     throw new Error("Utente non autenticato.");
@@ -327,7 +334,7 @@ export default async function ClubPage() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   let isAdmin = false;
 
@@ -374,7 +381,7 @@ export default async function ClubPage() {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     throw new Error("Utente non autenticato.");
@@ -545,7 +552,7 @@ export default async function ClubPage() {
                 <div className="flex items-center gap-4">
                   {club.logo_url ? (
                     <Image
-                      src={club.logo_url}
+                      src={urlImmagine(club.logo_url, 320)}
                       alt={club.nome}
                       width={80}
                       height={80}
@@ -951,7 +958,7 @@ export default async function ClubPage() {
                           <div className="flex items-center gap-3">
                             {squadra.logo_url ? (
                               <Image
-                                src={squadra.logo_url}
+                                src={urlImmagine(squadra.logo_url, 320)}
                                 alt={squadra.nome}
                                 width={48}
                                 height={48}

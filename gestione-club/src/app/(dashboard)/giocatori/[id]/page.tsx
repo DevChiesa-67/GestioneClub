@@ -1,4 +1,6 @@
 import { createClient } from "@/lib/supabase-server";
+import { urlImmagine } from "@/lib/immagini";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Pencil, User } from "lucide-react";
@@ -38,7 +40,7 @@ export default async function GiocatoreDetailPage({
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     return (
@@ -196,7 +198,7 @@ export default async function GiocatoreDetailPage({
           <div className="relative h-[320px] bg-zinc-900 sm:h-[420px] lg:h-full lg:min-h-[520px]">
             {giocatore.foto_url ? (
               <Image
-                src={giocatore.foto_url}
+                src={urlImmagine(giocatore.foto_url, 400)}
                 alt={`${giocatore.nome} ${giocatore.cognome}`}
                 className="object-cover"
                 fill

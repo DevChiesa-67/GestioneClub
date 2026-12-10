@@ -4,6 +4,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase-client";
+import { useOptionalAppContext } from "@/lib/app-context/client";
 import {
   comunicazioneVisibilePerProfilo,
   getComunicazioneScope,
@@ -38,11 +39,16 @@ export function useComunicazioniBell(
     scope: ComunicazioneScope
   ) => void
 ) {
-  const [userId, setUserId] = useState<string | null>(null);
-  const [profiloId, setProfiloId] = useState<string | null>(null);
-  const [tipoProfilo, setTipoProfilo] = useState<string | null>(null);
-  const [giocatoreId, setGiocatoreId] = useState<string | null>(null);
-  const [clubId, setClubId] = useState<string | null>(null);
+  /*
+   * Utente, profilo, club e giocatore collegato arrivano dal contesto
+   * applicativo (caricato una volta nel layout): niente getUser/profili qui.
+   */
+  const appCtx = useOptionalAppContext();
+  const userId = appCtx?.userId ?? null;
+  const profiloId = appCtx?.profilo.id ?? null;
+  const tipoProfilo = appCtx?.profilo.tipoProfilo ?? null;
+  const giocatoreId = appCtx?.giocatoreId ?? null;
+  const clubId = appCtx?.club?.id ?? null;
 
   const [comunicazioni, setComunicazioni] = useState<ComunicazioneBell[]>([]);
   const [lettureIds, setLettureIds] = useState<Set<string>>(new Set());
@@ -112,51 +118,14 @@ export function useComunicazioniBell(
     let mounted = true;
 
     async function init() {
+      if (!userId || !clubId) {
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
 
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user || !mounted) {
-        setLoading(false);
-        return;
-      }
-
-      setUserId(user.id);
-
-      const { data: profilo, error } = await supabase
-        .from("profili")
-        .select("id,tipo_profilo,last_club_id")
-        .eq("auth_user_id", user.id)
-        .single();
-
-      if (error || !profilo?.last_club_id || !mounted) {
-        setLoading(false);
-        return;
-      }
-
-      setProfiloId(profilo.id);
-      setTipoProfilo(profilo.tipo_profilo);
-      setClubId(profilo.last_club_id);
-
-      if (String(profilo.tipo_profilo ?? "").toLowerCase() === "giocatore") {
-        const { data: giocatore } = await supabase
-          .from("giocatori")
-          .select("id")
-          .eq("club_id", profilo.last_club_id)
-          .eq("id_atleta", profilo.id)
-          .maybeSingle();
-
-        setGiocatoreId(giocatore?.id ?? null);
-      } else {
-        setGiocatoreId(null);
-      }
-
-      await Promise.all([
-        loadComunicazioni(profilo.last_club_id),
-        loadLetture(user.id),
-      ]);
+      await Promise.all([loadComunicazioni(clubId), loadLetture(userId)]);
 
       if (mounted) setLoading(false);
     }
@@ -166,7 +135,7 @@ export function useComunicazioniBell(
     return () => {
       mounted = false;
     };
-  }, [loadComunicazioni, loadLetture]);
+  }, [loadComunicazioni, loadLetture, userId, clubId]);
 
   /*
    * Realtime: nuove comunicazioni nel club attivo.

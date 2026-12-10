@@ -3,7 +3,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase-client";
+import { getClientUser, supabase } from "@/lib/supabase-client";
 
 export type Notifica = {
   id: string;
@@ -43,7 +43,7 @@ export function useNotifiche() {
 
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await getClientUser();
 
       if (!user || !mounted) {
         setLoading(false);

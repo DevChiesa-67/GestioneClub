@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { puoGestireInfortuni } from "@/lib/permessi/infortuni";
 import { AppCard } from "@/components/ui/AppCard";
 import InfortunioDetailClient from "@/components/infortuni/InfortunioDetailClient";
@@ -21,7 +22,7 @@ export default async function InfortunioDetailPage({ params }: PageProps) {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     throw new Error("Utente non autenticato.");

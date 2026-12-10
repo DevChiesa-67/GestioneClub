@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Paperclip, Pencil, Plus, Trash2, X } from "lucide-react";
-import { supabase } from "@/lib/supabase-client";
+import { getClientUser, supabase } from "@/lib/supabase-client";
 import { AppCard } from "@/components/ui/AppCard";
 import Link from "next/link";
 import { comunicazioneVisibilePerProfilo } from "@/lib/comunicazioni/destinatari";
@@ -218,7 +218,7 @@ export default function ComunicazioniClient() {
 
     const {
       data: { user },
-    } = await supabase.auth.getUser();
+    } = await getClientUser();
 
     if (!user) {
       setLoading(false);

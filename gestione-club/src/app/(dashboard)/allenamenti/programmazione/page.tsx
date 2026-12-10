@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import ProgrammazioneClient from "@/components/allenamenti/ProgrammazioneClient";
 
 export default async function ProgrammazionePage() {
@@ -6,7 +7,7 @@ export default async function ProgrammazionePage() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     throw new Error("Utente non autenticato");

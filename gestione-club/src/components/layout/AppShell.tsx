@@ -2,10 +2,10 @@
 
 import { ReactNode, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import dynamic from "next/dynamic";
 
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
-import ClaudeChatbot from "@/components/ai/ClaudeChatbot";
 import { PushSubscriptionManager } from "@/components/notifiche/PushSubscriptionManager";
 import { ToastProvider } from "@/components/ui/Toast";
 import { usePagePermissions } from "@/hooks/use-page-permissions";
@@ -13,6 +13,9 @@ import {
   appartieneAllaSezione,
   pulisciFiltriAllenamenti,
 } from "@/lib/allenamenti/filtri-sezione";
+
+// Chatbot (solo admin) caricato a parte: non pesa sul bundle degli altri.
+const ClaudeChatbot = dynamic(() => import("@/components/ai/ClaudeChatbot"));
 
 type AppShellProps = {
   children: ReactNode;

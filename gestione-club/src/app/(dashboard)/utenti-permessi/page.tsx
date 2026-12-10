@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { AppCard } from "@/components/ui/AppCard";
 import UtentiPermessiClient from "@/components/utenti/UtentiPermessiClient";
 import { PAGINE_GESTIONALE } from "@/lib/permessi/pagine-gestionale";
@@ -14,7 +15,7 @@ export default async function UtentiPermessiPage() {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     redirect("/login");

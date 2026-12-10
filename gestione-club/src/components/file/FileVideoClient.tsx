@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState, useTransition } from "react";
@@ -202,7 +203,7 @@ function GiocatoriMultiSelect({
               <div className="relative h-11 w-11 overflow-hidden rounded-full bg-zinc-800">
                 {giocatore.foto_url ? (
                   <Image
-                    src={giocatore.foto_url}
+                    src={urlImmagine(giocatore.foto_url, 400)}
                     alt={nomeCompleto || "Giocatore"}
                     fill
                     className="object-cover"

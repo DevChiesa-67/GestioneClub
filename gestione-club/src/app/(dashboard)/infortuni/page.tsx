@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { puoGestireInfortuni } from "@/lib/permessi/infortuni";
 import InfortuniClient from "@/components/infortuni/InfortuniClient";
 
@@ -7,7 +8,7 @@ export default async function InfortuniPage() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     throw new Error("Utente non autenticato.");

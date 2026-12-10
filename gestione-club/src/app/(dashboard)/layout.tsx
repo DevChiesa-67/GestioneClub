@@ -2,46 +2,18 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { AppShell } from "@/components/layout/AppShell";
-import { createClient } from "@/lib/supabase-server";
+import { AppContextProvider } from "@/lib/app-context/client";
+import { getAppContext } from "@/lib/app-context/server";
 
-// Favicon dinamica: mostra il logo del club attivo (profili.last_club_id)
-// al posto dell'icona di default, così le tab del browser si distinguono
-// subito quando si gestiscono più club. Se l'utente non è autenticato o
-// il club non ha un logo caricato, resta l'icona di default del sito
-// (definita in src/app/layout.tsx).
+// Favicon dinamica: mostra il logo del club attivo al posto dell'icona di
+// default. Usa lo stesso contesto (memoizzato) del layout: nessuna query
+// in piu'.
 export async function generateMetadata(): Promise<Metadata> {
   try {
-    const supabase = await createClient();
-
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) return {};
-
-    const { data: profilo } = await supabase
-      .from("profili")
-      .select("last_club_id")
-      .eq("auth_user_id", user.id)
-      .single();
-
-    if (!profilo?.last_club_id) return {};
-
-    const { data: club } = await supabase
-      .from("club")
-      .select("logo_url")
-      .eq("id", profilo.last_club_id)
-      .single();
-
-    if (!club?.logo_url) return {};
-
-    return {
-      icons: {
-        icon: club.logo_url,
-        shortcut: club.logo_url,
-        apple: club.logo_url,
-      },
-    };
+    const ctx = await getAppContext();
+    const logo = ctx?.club?.logoUrl;
+    if (!logo) return {};
+    return { icons: { icon: logo, shortcut: logo, apple: logo } };
   } catch (error) {
     console.error("Errore generazione favicon dinamica:", error);
     return {};
@@ -54,19 +26,20 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   /*
-   * Protezione centrale di tutte le route contenute nel gruppo dashboard.
-   * getUser() valida la sessione con Supabase, quindi non ci affidiamo alla
-   * sola presenza di un cookie potenzialmente scaduto o contraffatto.
+   * Protezione centrale di tutte le route del gruppo dashboard.
+   * getAppContext() valida la sessione con getUser() una sola volta per
+   * richiesta e carica profilo, club, squadre e permessi, poi condivisi
+   * con tutti i componenti client tramite AppContextProvider.
    */
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+  const ctx = await getAppContext();
 
-  if (error || !user) {
+  if (!ctx) {
     redirect("/login");
   }
 
-  return <AppShell>{children}</AppShell>;
+  return (
+    <AppContextProvider value={ctx}>
+      <AppShell>{children}</AppShell>
+    </AppContextProvider>
+  );
 }

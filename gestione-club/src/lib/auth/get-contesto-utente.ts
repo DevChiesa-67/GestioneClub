@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 
 export type ContestoUtente = {
   userId: string;
@@ -20,7 +21,7 @@ export async function getContestoUtente(): Promise<ContestoUtente> {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     redirect("/login");

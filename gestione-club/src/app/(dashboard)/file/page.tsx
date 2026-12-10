@@ -1,13 +1,14 @@
 import { PageHeader } from "@/components/layout/PageHeader";
 import FileVideoClient from "@/components/file/FileVideoClient";
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 
 export default async function Page() {
   const supabase = await createClient();
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) return null;
 

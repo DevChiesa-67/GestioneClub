@@ -1,5 +1,6 @@
 import { AppCard } from "@/components/ui/AppCard";
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { creaSupabaseAdminOpzionale } from "@/lib/supabase-admin";
 import { CreaPartitaPopup } from "@/components/partite/CreaPartitaPopup";
 import { CreaEventoPopup } from "@/components/partite/CreaEventoPopup";
@@ -117,7 +118,7 @@ export default async function Page() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     return (

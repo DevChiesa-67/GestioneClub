@@ -1,6 +1,7 @@
 // src/components/misurazioni/MisurazioniAdminClient.tsx
 
 "use client";
+import { urlImmagine } from "@/lib/immagini";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState ,useEffect,useRef} from "react";
@@ -2804,7 +2805,7 @@ function GiocatoreAvatar({
         className={`relative shrink-0 overflow-hidden rounded-full border border-zinc-700 bg-zinc-800 ${sizeClass}`}
       >
         <Image
-          src={giocatore.foto_url}
+          src={urlImmagine(giocatore.foto_url, 400)}
           alt={`${giocatore.nome} ${giocatore.cognome}`}
           fill
           sizes={

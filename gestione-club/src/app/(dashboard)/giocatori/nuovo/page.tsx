@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Camera, Upload, X } from "lucide-react";
-import { supabase } from "@/lib/supabase-client";
+import { getClientUser, supabase } from "@/lib/supabase-client";
+import { ridimensionaImmagine } from "@/lib/immagini";
 import { creaNuovoGiocatoreAction } from "./actions";
 import { useToast } from "@/components/ui/Toast";
 import { DateInput } from "@/components/ui/DateInput";
@@ -68,7 +69,7 @@ export default function NuovoGiocatorePage() {
     async function loadData() {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await getClientUser();
 
       if (!user) {
         showToast({ type: "error", message: "Utente non autenticato." });
@@ -128,8 +129,13 @@ export default function NuovoGiocatorePage() {
   async function uploadFotoTemporanea() {
   if (!fotoFile || !clubId) return null;
 
+  // Foto ridimensionata nel browser prima dell'upload (max 800 px, WebP).
+
+  const fotoOttimizzata = await ridimensionaImmagine(fotoFile, { maxLato: 800 });
+
+
   const ext =
-    fotoFile.name.split(".").pop()?.toLowerCase() ||
+    fotoOttimizzata.name.split(".").pop()?.toLowerCase() ||
     "jpg";
 
   const temporaryId = crypto.randomUUID();
@@ -140,7 +146,8 @@ export default function NuovoGiocatorePage() {
   const { error: uploadError } =
     await supabase.storage
       .from("giocatori")
-      .upload(filePath, fotoFile, {
+      .upload(filePath, fotoOttimizzata, {
+        contentType: fotoOttimizzata.type,
         cacheControl: "3600",
         upsert: true,
       });

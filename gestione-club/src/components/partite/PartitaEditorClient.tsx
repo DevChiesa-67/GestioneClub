@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import {
   useEffect,
   useMemo,
@@ -45,13 +46,11 @@ import ModificaDettagliPartitaModal, {
   type SquadraPartitaOption,
 } from "@/components/partite/ModificaDettagliPartitaModal";
 import PdfPreviewModal from "@/components/allenamenti/PdfPreviewModal";
-import {
-  generaPdfConvocazioni,
-  scaricaPdfConvocazioni,
-  type PdfConvocazioniGenerato,
-  type RigaFormazionePdf,
+import type {
+  PdfConvocazioniGenerato,
+  RigaFormazionePdf,
 } from "@/lib/pdf-convocazioni";
-import { supabase } from "@/lib/supabase-client";
+import { getClientUser, supabase } from "@/lib/supabase-client";
 import { useToast } from "@/components/ui/Toast";
 
 type PosizioneRugby =
@@ -314,7 +313,7 @@ function AvatarGiocatore({
   if (giocatore.foto_url) {
     return (
       <Image
-        src={giocatore.foto_url}
+        src={urlImmagine(giocatore.foto_url, 400)}
         alt={nomeGiocatore(giocatore)}
         width={size}
         height={size}
@@ -1468,7 +1467,10 @@ function giocatoriPerPosizione(
     return anno ? String(anno) : "";
   }
 
-  function apriAnteprimaPdfFormazione() {
+  async function apriAnteprimaPdfFormazione() {
+    // jsPDF caricato solo al momento della generazione.
+    const { generaPdfConvocazioni } = await import("@/lib/pdf-convocazioni");
+
     const righeTitolari: RigaFormazionePdf[] = titolari.map((slot) => ({
       numero: slot.numero,
       nominativo: slot.giocatore
@@ -1599,7 +1601,7 @@ function giocatoriPerPosizione(
     try {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await getClientUser();
 
       if (!user) {
         showToast({
@@ -3007,7 +3009,7 @@ function giocatoriPerPosizione(
                               <div className="relative h-full w-full overflow-hidden rounded-[45%_45%_38%_38%] border-2 border-white/20 bg-zinc-900 shadow-[0_14px_24px_rgba(0,0,0,0.55)]">
                                 {slot.giocatore.foto_url ? (
                                   <Image
-                                    src={slot.giocatore.foto_url}
+                                    src={urlImmagine(slot.giocatore.foto_url, 400)}
                                     alt={nomeGiocatore(slot.giocatore)}
                                     fill
                                     unoptimized
@@ -3491,7 +3493,11 @@ function giocatoriPerPosizione(
               blobUrl={pdfInAnteprima.blobUrl}
               nomeFile={pdfInAnteprima.nomeFile}
               themeColor={coloreClub}
-              onDownload={() => scaricaPdfConvocazioni(pdfInAnteprima)}
+              onDownload={() =>
+                void import("@/lib/pdf-convocazioni").then((m) =>
+                  m.scaricaPdfConvocazioni(pdfInAnteprima)
+                )
+              }
               onClose={chiudiAnteprimaPdfFormazione}
             />
           </div>

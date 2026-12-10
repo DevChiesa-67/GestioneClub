@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -239,7 +240,7 @@ function GiocatoreAvatarMini({
     return (
       <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-zinc-700 bg-zinc-800">
         <Image
-          src={giocatore.foto_url}
+          src={urlImmagine(giocatore.foto_url, 400)}
           alt={`${giocatore.nome} ${giocatore.cognome}`}
           fill
           sizes="40px"

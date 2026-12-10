@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import LoginPage from "../app/(auth)/login/page"; // modifica il percorso se necessario
 
 export default async function Home() {
@@ -7,7 +8,7 @@ export default async function Home() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   // Utente autenticato -> Dashboard
   if (user) {

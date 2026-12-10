@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import MisurazioniAdminClient from "@/components/misurazioni/MisurazioniAdminClient";
 import MisurazioniGiocatoreClient from "@/components/misurazioni/MisurazioniGiocatoreClient";
@@ -79,7 +80,7 @@ export default async function MisurazioniPage({ searchParams }: PageProps) {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     redirect("/login");

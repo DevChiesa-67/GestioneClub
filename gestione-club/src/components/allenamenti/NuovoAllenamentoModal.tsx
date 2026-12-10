@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { X, Plus, Trash2, Save, Droplets, Users, ChevronDown } from "lucide-react";
 import { AppCard } from "@/components/ui/AppCard";
-import { supabase } from "@/lib/supabase-client";
+import { getClientUser, supabase } from "@/lib/supabase-client";
 import { useToast } from "@/components/ui/Toast";
 import { DateInput } from "@/components/ui/DateInput";
 import { formatDataIT } from "@/lib/date";
@@ -286,7 +286,7 @@ export default function NuovoAllenamentoModal({
     async function caricaDrillBank() {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await getClientUser();
 
       if (!user) return;
 
@@ -718,7 +718,7 @@ export default function NuovoAllenamentoModal({
 
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await getClientUser();
 
       if (!user) return;
 
@@ -894,7 +894,7 @@ if (settimanaProgrammata?.fase_id) {
       const {
         data: { user },
         error: userError,
-      } = await supabase.auth.getUser();
+      } = await getClientUser();
 
       if (userError || !user) {
         throw new Error("Utente non autenticato.");

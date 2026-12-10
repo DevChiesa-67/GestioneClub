@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -22,14 +23,12 @@ import {
 
 import { AppCard } from "@/components/ui/AppCard";
 import { DateInput } from "@/components/ui/DateInput";
-import { supabase } from "@/lib/supabase-client";
+import { getClientUser, supabase } from "@/lib/supabase-client";
 import NuovoAllenamentoModal from "@/components/allenamenti/NuovoAllenamentoModal";
 import RegistraPresenzeModal from "@/components/allenamenti/RegistraPresenzeModal";
-import ImportaAllenamentiModal from "@/components/allenamenti/ImportaAllenamentiModal";
-import ScaricaTemplateAllenamentiModal from "@/components/allenamenti/ScaricaTemplateAllenamentiModal";
 import PdfPreviewModal from "@/components/allenamenti/PdfPreviewModal";
 import DettaglioLavoroModal from "@/components/allenamenti/DettaglioLavoroModal";
-import { generaPdfAllenamento, scaricaPdfAllenamento } from "@/lib/pdf-allenamento";
+import type { generaPdfAllenamento } from "@/lib/pdf-allenamento";
 import {
   duplicaSettimanaAllenamenti,
   eliminaAllenamentiInBlocco,
@@ -40,6 +39,14 @@ import {
   salvaFiltriAllenamenti,
 } from "@/lib/allenamenti/filtri-sezione";
 import { fetchAllSupabaseRows } from "@/lib/fetch-all-supabase-rows";
+
+// Modali pesanti (lettura/scrittura Excel): caricate solo quando si aprono.
+const ImportaAllenamentiModal = dynamic(
+  () => import("@/components/allenamenti/ImportaAllenamentiModal")
+);
+const ScaricaTemplateAllenamentiModal = dynamic(
+  () => import("@/components/allenamenti/ScaricaTemplateAllenamentiModal")
+);
 
 type StatoPresenza = "PM" | "PP" | "P" | "I" | "AG" | "AI";
 
@@ -686,7 +693,7 @@ export default function Page() {
     const {
       data: { user },
       error: userError,
-    } = await supabase.auth.getUser();
+    } = await getClientUser();
 
     if (userError || !user) {
       console.error(userError);
@@ -1050,6 +1057,7 @@ export default function Page() {
     setGenerandoPdfId(allenamento.id);
 
     try {
+      const { generaPdfAllenamento } = await import("@/lib/pdf-allenamento");
       const { doc, nomeFile } = await generaPdfAllenamento(
         allenamento,
         lavoriPerAllenamento(allenamento.id),
@@ -4011,10 +4019,12 @@ export default function Page() {
               nomeFile={pdfInAnteprima.nomeFile}
               themeColor={themeColor}
               onDownload={() =>
-                scaricaPdfAllenamento({
-                  doc: pdfInAnteprima.doc,
-                  nomeFile: pdfInAnteprima.nomeFile,
-                })
+                void import("@/lib/pdf-allenamento").then((m) =>
+                  m.scaricaPdfAllenamento({
+                    doc: pdfInAnteprima.doc,
+                    nomeFile: pdfInAnteprima.nomeFile,
+                  })
+                )
               }
               onClose={chiudiAnteprimaPdf}
             />

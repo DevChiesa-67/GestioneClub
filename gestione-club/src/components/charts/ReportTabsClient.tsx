@@ -1,6 +1,8 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Download, Loader2, UserRound, Upload } from "lucide-react";
@@ -11,7 +13,6 @@ import ReportPerformanceClient, {
   calcolaStatistichePresenze,
   type StatoPresenzaDb,
 } from "@/components/charts/ReportPerformanceClient";
-import ReportAcwrClient from "@/components/charts/ReportAcwrClient";
 import { AppCard } from "@/components/ui/AppCard";
 import { DateInput } from "@/components/ui/DateInput";
 import { formatDataIT } from "@/lib/date";
@@ -23,17 +24,11 @@ import ReportPerformanceSessioniClient, {
   formatNumber as formatNumeroPerformance,
   type PerformanceRow,
 } from "@/components/charts/ReportPerformanceSessioniClient";
-import PerformanceDashboardChartsClient from "@/components/charts/PerformanceDashboardChartsClient";
-import ReportTestClient from "@/components/charts/ReportTestClient";
-import ConfrontoPerformanceClient from "@/components/charts/ConfrontoPerformanceClient";
-import MinutaggioPartiteClient from "@/components/charts/MinutaggioPartiteClient";
-import ReportRpeClient, { type RpePerformanceRow } from "@/components/charts/ReportRpeClient";
-import {
-  generaPdfPerformance,
-  generaPdfPresenze,
-  scaricaPdfPerformance,
-  type AndamentoSessionePdf,
-  type PdfPerformanceGenerato,
+import type { RpePerformanceRow } from "@/components/charts/ReportRpeClient";
+// jsPDF viene caricato solo quando si genera un PDF (import dinamico).
+import type {
+  AndamentoSessionePdf,
+  PdfPerformanceGenerato,
 } from "@/lib/pdf-performance";
 import PdfPreviewModal from "@/components/allenamenti/PdfPreviewModal";
 import {
@@ -41,6 +36,34 @@ import {
   TAG_PARTITA,
   type TipoSedutaSingolo,
 } from "@/lib/performance/catapult-filtri";
+// Schede caricate solo quando servono: le librerie dei grafici non
+// finiscono nel bundle iniziale della pagina.
+const caricamentoScheda = () => <div className="skeleton h-72 w-full rounded-2xl" />;
+const ReportAcwrClient = dynamic(() => import("@/components/charts/ReportAcwrClient"), {
+  loading: caricamentoScheda,
+});
+const PerformanceDashboardChartsClient = dynamic(() => import("@/components/charts/PerformanceDashboardChartsClient"), {
+  loading: caricamentoScheda,
+});
+const ReportTestClient = dynamic(() => import("@/components/charts/ReportTestClient"), {
+  loading: caricamentoScheda,
+});
+const ConfrontoPerformanceClient = dynamic(() => import("@/components/charts/ConfrontoPerformanceClient"), {
+  loading: caricamentoScheda,
+});
+const MinutaggioPartiteClient = dynamic(() => import("@/components/charts/MinutaggioPartiteClient"), {
+  loading: caricamentoScheda,
+});
+const ReportRpeClient = dynamic(() => import("@/components/charts/ReportRpeClient"), {
+  loading: caricamentoScheda,
+});
+
+function dataInizioUltime8Settimane() {
+  const d = new Date();
+  d.setDate(d.getDate() - 56);
+  return d.toISOString().slice(0, 10);
+}
+
 type TabKey =
   | "riepilogo"
   | "presenze"
@@ -242,7 +265,8 @@ export default function ReportTabsClient({
 }: Props) {
   const [activeTab, setActiveTab] = useState<TabKey>("riepilogo");
 
-  const [dataDa, setDataDa] = useState("");
+  // Filtro di default: ultime 8 settimane (meno dati da caricare).
+  const [dataDa, setDataDa] = useState(dataInizioUltime8Settimane);
   const [dataA, setDataA] = useState("");
 
   const [tipiSeduta, setTipiSeduta] =
@@ -666,7 +690,7 @@ export default function ReportTabsClient({
       ? `${filtroDescrizionePerformance}  |  Stato: ${statoInfo.title}`
       : filtroDescrizionePerformance;
 
-    return generaPdfPresenze(
+    return (await import("@/lib/pdf-performance")).generaPdfPresenze(
       titolo,
       sottotitolo,
       righeRiepilogo,
@@ -770,7 +794,7 @@ export default function ReportTabsClient({
 
     const andamentoSessioni = calcolaAndamentoSessioni(performanceRows);
 
-    return generaPdfPerformance(
+    return (await import("@/lib/pdf-performance")).generaPdfPerformance(
       "SCHEDA PERFORMANCE",
       filtroDescrizionePerformance,
       colonnePdf,
@@ -891,7 +915,7 @@ export default function ReportTabsClient({
                 {giocatoriSelezionati.length === 1 ? (
                   giocatoriSelezionati[0].foto_url ? (
                     <Image
-                      src={giocatoriSelezionati[0].foto_url}
+                      src={urlImmagine(giocatoriSelezionati[0].foto_url, 400)}
                       alt={nomeCompleto(giocatoriSelezionati[0])}
                       width={36}
                       height={36}
@@ -957,7 +981,7 @@ export default function ReportTabsClient({
                     >
                       {giocatore.foto_url ? (
                         <Image
-                          src={giocatore.foto_url}
+                          src={urlImmagine(giocatore.foto_url, 400)}
                           alt={nomeCompleto(giocatore)}
                           width={36}
                           height={36}
@@ -1303,7 +1327,7 @@ export default function ReportTabsClient({
           <button
             type="button"
             onClick={() => {
-              setDataDa("");
+              setDataDa(dataInizioUltime8Settimane());
               setDataA("");
               setTipiSeduta([]);
               setGiocatoreIds([]);
@@ -1509,7 +1533,11 @@ export default function ReportTabsClient({
               blobUrl={pdfInAnteprima.blobUrl}
               nomeFile={pdfInAnteprima.nomeFile}
               themeColor={coloreFlag}
-              onDownload={() => scaricaPdfPerformance(pdfInAnteprima)}
+              onDownload={() =>
+                void import("@/lib/pdf-performance").then((m) =>
+                  m.scaricaPdfPerformance(pdfInAnteprima)
+                )
+              }
               onClose={chiudiAnteprimaPdf}
             />
           </div>

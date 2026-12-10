@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import TestPageClient from "@/components/test/TestPageClient";
 
 export default async function TestPage() {
@@ -6,7 +7,7 @@ export default async function TestPage() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     return null;

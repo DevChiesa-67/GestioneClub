@@ -1,7 +1,9 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
@@ -35,9 +37,7 @@ import type {
   Partita,
   TipoEvento,
 } from "@/app/(dashboard)/partite/page";
-import AggiungiMinutaggioModal, {
-  type MinutaggioDaModificare,
-} from "@/components/partite/AggiungiMinutaggioModal";
+import type { MinutaggioDaModificare } from "@/components/partite/AggiungiMinutaggioModal";
 import SelettorePartita, {
   formatDataPartita,
 } from "@/components/partite/SelettorePartita";
@@ -45,6 +45,11 @@ import {
   associaMinutaggioImport,
   eliminaMinutaggioImport,
 } from "@/app/(dashboard)/partite/minutaggi/actions";
+
+// Modale con lettura Excel: caricata solo quando si apre.
+const AggiungiMinutaggioModal = dynamic(
+  () => import("@/components/partite/AggiungiMinutaggioModal")
+);
 
 type TabKey = "prossime" | "tutte" | "classifica" | "minutaggi";
 
@@ -153,7 +158,7 @@ function TeamLogo({
     >
       {logoUrl ? (
         <Image
-          src={logoUrl}
+          src={urlImmagine(logoUrl, 320)}
           alt={nome}
           width={mobile ? 56 : 80}
           height={mobile ? 56 : 80}
@@ -529,7 +534,7 @@ function EventoCard({
           {evento.logo_url && (
             <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950">
               <Image
-                src={evento.logo_url}
+                src={urlImmagine(evento.logo_url, 320)}
                 alt={`Logo ${evento.titolo}`}
                 fill
                 sizes="32px"

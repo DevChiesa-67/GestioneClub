@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import GiocateClient from "@/components/giocate/GiocateClient";
 
 export default async function GiocatePage() {
@@ -6,7 +7,7 @@ export default async function GiocatePage() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     throw new Error("Utente non autenticato");

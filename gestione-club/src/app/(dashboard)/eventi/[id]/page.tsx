@@ -1,5 +1,6 @@
 import { AppCard } from "@/components/ui/AppCard";
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import EventoEditorClient from "@/components/eventi/EventoEditorClient";
 
 type PageProps = {
@@ -53,7 +54,7 @@ export default async function EventoDetailPage({ params }: PageProps) {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     return <AppCard>Accesso non autorizzato.</AppCard>;

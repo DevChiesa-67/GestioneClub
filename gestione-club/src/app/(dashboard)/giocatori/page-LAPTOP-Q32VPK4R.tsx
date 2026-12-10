@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { Plus, User, ChevronRight } from "lucide-react";
 import { impostaAccademiaGiocatore } from "./actions";
 
@@ -25,7 +26,7 @@ async function getPageContext() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     return {

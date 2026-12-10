@@ -1,5 +1,5 @@
 
-import { createClient } from "@/lib/supabase-server";
+import { getAppContext, getSupabaseServer } from "@/lib/app-context/server";
 import { comunicazioneVisibilePerProfilo } from "@/lib/comunicazioni/destinatari";
 import { creaSupabaseAdminOpzionale } from "@/lib/supabase-admin";
 import {
@@ -10,67 +10,19 @@ import {
 
 
 async function getSelectedContext() {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
-
-  if (userError || !user) {
-    return {
-      supabase,
-      clubId: null,
-      squadraId: null,
-    };
-  }
-
-  const { data: profile, error: profileError } = await supabase
-    .from("profili")
-    .select("last_club_id,last_squadra_id")
-    .eq("auth_user_id", user.id)
-    .single();
-
-  if (profileError || !profile) {
-    return {
-      supabase,
-      clubId: null,
-      squadraId: null,
-    };
-  }
-
+  // Contesto condiviso e memoizzato per richiesta (un solo getUser).
+  const [supabase, ctx] = await Promise.all([getSupabaseServer(), getAppContext()]);
   return {
     supabase,
-    clubId: profile.last_club_id ?? null,
-    squadraId: profile.last_squadra_id ?? null,
+    clubId: ctx?.club?.id ?? null,
+    squadraId: ctx?.squadra?.id ?? null,
   };
 }
 export async function getDashboardTheme() {
-  const { supabase, clubId } = await getSelectedContext();
-
-  if (!clubId) {
-    return {
-      clubId: null,
-      themeColor: "#d71920",
-    };
-  }
-
-  const { data: club, error } = await supabase
-    .from("club")
-    .select("colore_flag")
-    .eq("id", clubId)
-    .single();
-
-  if (error || !club) {
-    return {
-      clubId,
-      themeColor: "#d71920",
-    };
-  }
-
+  const ctx = await getAppContext();
   return {
-    clubId,
-    themeColor: club.colore_flag || "#d71920",
+    clubId: ctx?.club?.id ?? null,
+    themeColor: ctx?.club?.colore ?? "#d71920",
   };
 }
 
@@ -167,7 +119,7 @@ function firstJoin<T>(
 }
 
 async function getLogoSignedUrl(
-  supabase: Awaited<ReturnType<typeof createClient>>,
+  supabase: Awaited<ReturnType<typeof getSupabaseServer>>,
   logoPath: string | null | undefined
 ) {
   if (!logoPath) return null;
@@ -438,38 +390,13 @@ export async function getUpcomingEvents() {
 }
 
 export async function getRecentCommunications() {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return [];
-
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("id, tipo_profilo, last_club_id")
-    .eq("auth_user_id", user.id)
-    .single();
-
-  if (profiloError) {
-  console.error("Errore profilo dashboard comunicazioni:", {
-    message: profiloError.message,
-    code: profiloError.code,
-    details: profiloError.details,
-    hint: profiloError.hint,
-  });
-
-  return [];
-}
-
-if (!profilo?.last_club_id) {
-  console.warn(
-    "Dashboard comunicazioni: profilo senza last_club_id."
-  );
-
-  return [];
-}
+  const [supabase, ctx] = await Promise.all([getSupabaseServer(), getAppContext()]);
+  if (!ctx?.club) return [];
+  const profilo = {
+    id: ctx.profilo.id,
+    tipo_profilo: ctx.profilo.tipoProfilo,
+    last_club_id: ctx.club.id,
+  };
 
   const { data, error } = await supabase
     .from("comunicazioni")
@@ -595,28 +522,13 @@ export async function getMedicalExpiringPlayers() {
 }
 
 export async function getPerformanceData() {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return [];
-
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("last_club_id, last_squadra_id, tipo_profilo")
-    .eq("auth_user_id", user.id)
-    .single();
-
-  if (profiloError || !profilo?.last_club_id) {
-    console.error(
-      "Errore profilo performance dashboard:",
-      JSON.stringify(profiloError, null, 2)
-    );
-
-    return [];
-  }
+  const [supabase, ctx] = await Promise.all([getSupabaseServer(), getAppContext()]);
+  if (!ctx?.club) return [];
+  const profilo = {
+    last_club_id: ctx.club.id,
+    last_squadra_id: ctx.squadra?.id ?? null,
+    tipo_profilo: ctx.profilo.tipoProfilo,
+  };
 
   let query = supabase
     .from("catapult_data")
@@ -660,22 +572,9 @@ export type DashboardAttendancePoint = {
  * vivono ora in src/lib/presenze/presenze-giornaliere.ts.
  */
 export async function getDashboardAttendanceData(): Promise<DashboardAttendancePoint[]> {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
-
-  if (userError || !user) return [];
-
-  const { data: profilo } = await supabase
-    .from("profili")
-    .select("last_club_id, last_squadra_id")
-    .eq("auth_user_id", user.id)
-    .single();
-
-  if (!profilo?.last_club_id) return [];
+  const [supabase, ctx] = await Promise.all([getSupabaseServer(), getAppContext()]);
+  if (!ctx?.club) return [];
+  const profilo = { last_club_id: ctx.club.id, last_squadra_id: ctx.squadra?.id ?? null };
 
   const sixtyDaysAgo = new Date();
   sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);

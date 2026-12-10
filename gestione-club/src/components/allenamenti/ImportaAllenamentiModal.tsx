@@ -14,7 +14,7 @@ import {
 
 import { AppCard } from "@/components/ui/AppCard";
 import ImportaPalestraSezione from "@/components/allenamenti/ImportaPalestraSezione";
-import { supabase } from "@/lib/supabase-client";
+import { getClientUser, supabase } from "@/lib/supabase-client";
 import { useToast } from "@/components/ui/Toast";
 import {
   parseSeduteDaExcel,
@@ -172,7 +172,7 @@ export default function ImportaAllenamentiModal({
       const {
         data: { user },
         error: userError,
-      } = await supabase.auth.getUser();
+      } = await getClientUser();
 
       if (userError || !user) throw new Error("Utente non autenticato.");
 

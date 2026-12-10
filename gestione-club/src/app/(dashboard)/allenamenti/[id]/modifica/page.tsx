@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import ModificaAllenamentoClient from "@/components/allenamenti/ModificaAllenamentoClient";
 
 export default async function ModificaAllenamentoPage({
@@ -17,7 +18,7 @@ export default async function ModificaAllenamentoPage({
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     redirect("/login");

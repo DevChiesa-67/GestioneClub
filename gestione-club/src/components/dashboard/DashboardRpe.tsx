@@ -9,7 +9,7 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 
-import { createClient } from "@/lib/supabase-server";
+import { getAppContext, getSupabaseServer } from "@/lib/app-context/server";
 
 type TipoCompilazione = "campo" | "palestra" | "mattino";
 
@@ -22,50 +22,13 @@ type MisurazioneBenessereDashboard = {
 };
 
 async function getContesto() {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return {
-      supabase,
-      clubId: null,
-      squadraId: null,
-      profiloId: null,
-      themeColor: "#d71920",
-    };
-  }
-
-  const { data: profilo } = await supabase
-    .from("profili")
-    .select("id, last_club_id, last_squadra_id")
-    .eq("auth_user_id", user.id)
-    .single();
-
-  if (!profilo?.last_club_id) {
-    return {
-      supabase,
-      clubId: null,
-      squadraId: null,
-      profiloId: null,
-      themeColor: "#d71920",
-    };
-  }
-
-  const { data: club } = await supabase
-    .from("club")
-    .select("colore_flag")
-    .eq("id", profilo.last_club_id)
-    .single();
-
+  const [supabase, ctx] = await Promise.all([getSupabaseServer(), getAppContext()]);
   return {
     supabase,
-    clubId: profilo.last_club_id as string,
-    squadraId: (profilo.last_squadra_id as string | null) ?? null,
-    profiloId: profilo.id as string,
-    themeColor: club?.colore_flag || "#d71920",
+    clubId: ctx?.club?.id ?? null,
+    squadraId: ctx?.squadra?.id ?? null,
+    profiloId: ctx?.profilo.id ?? null,
+    themeColor: ctx?.club?.colore ?? "#d71920",
   };
 }
 

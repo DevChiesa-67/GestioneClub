@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import ImportaDatiPerformanceClient from "@/components/performance/ImportaDatiPerformanceClient";
 
 export default async function ImportaDatiPerformancePage() {
@@ -7,7 +8,7 @@ export default async function ImportaDatiPerformancePage() {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     throw new Error("Utente non autenticato.");

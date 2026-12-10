@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { AppCard } from "@/components/ui/AppCard";
-import { supabase } from "@/lib/supabase-client";
+import { getClientUser, supabase } from "@/lib/supabase-client";
 import { useToast } from "@/components/ui/Toast";
 import {
   parsePalestraDaExcel,
@@ -265,7 +265,7 @@ export default function ImportaPalestraSezione({
       const {
         data: { user },
         error: userError,
-      } = await supabase.auth.getUser();
+      } = await getClientUser();
 
       if (userError || !user) throw new Error("Utente non autenticato.");
 

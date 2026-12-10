@@ -1,5 +1,6 @@
 "use client";
 
+import { urlImmagine } from "@/lib/immagini";
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { User, Mail, Shield, Save, Loader2, LayoutGrid } from "lucide-react";
@@ -219,7 +220,7 @@ export default function ProfiloImpostazioniClient({ profilo, club }: Props) {
           >
             {club.logo_url ? (
               <Image
-                src={club.logo_url}
+                src={urlImmagine(club.logo_url, 320)}
                 alt={club.nome}
                 width={96}
                 height={96}

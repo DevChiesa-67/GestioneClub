@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import { comunicazioneVisibilePerProfilo } from "@/lib/comunicazioni/destinatari";
 
 type PageProps = {
@@ -58,7 +59,7 @@ export default async function ComunicazionePage({ params }: PageProps) {
   const {
     data: { user },
     error: userError,
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (userError || !user) {
     redirect("/login");

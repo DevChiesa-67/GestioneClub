@@ -2,6 +2,7 @@
 
 import { AppCard } from "@/components/ui/AppCard";
 import { createClient } from "@/lib/supabase-server";
+import { getCachedAuthUser } from "@/lib/app-context/server";
 import CalendarioClient from "@/components/calendario/CalendarioClient";
 
 /*
@@ -115,7 +116,7 @@ export default async function CalendarioPage() {
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await getCachedAuthUser();
 
   if (!user) {
     return (
