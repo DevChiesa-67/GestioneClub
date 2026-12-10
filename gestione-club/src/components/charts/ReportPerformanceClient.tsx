@@ -430,7 +430,7 @@ function TabellaPresenzePerGiocatore({
                       />
                     ) : (
                       <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-pure-white"
                         style={{ backgroundColor: "color-mix(in srgb, var(--club) 40%, transparent)" }}
                       >
                         {iniziali}
@@ -464,7 +464,7 @@ function TabellaPresenzePerGiocatore({
                       {info ? (
                         <span
                           title={info.title}
-                          className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-xs font-black text-white"
+                          className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-xs font-black text-pure-white"
                           style={{ backgroundColor: info.color }}
                         >
                           {info.label}
@@ -849,7 +849,7 @@ return ( <div className="space-y-4 sm:space-y-5"> <div className="grid grid-cols
           </div>
 
           <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white sm:h-11 sm:w-11 sm:text-sm"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-pure-white sm:h-11 sm:w-11 sm:text-sm"
             style={{
               backgroundColor: stato.color,
             }}

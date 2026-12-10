@@ -175,7 +175,7 @@ export default async function DashboardMedical() {
                     />
                   ) : (
                     <div
-                      className="flex h-full w-full items-center justify-center text-sm font-bold text-white"
+                      className="flex h-full w-full items-center justify-center text-sm font-bold text-pure-white"
                       style={{
                         backgroundColor: "color-mix(in srgb, var(--club) 33%, transparent)",
                       }}
@@ -197,7 +197,7 @@ export default async function DashboardMedical() {
               </div>
 
               <span
-                className="shrink-0 rounded-full border px-3 py-1 text-xs font-bold text-white"
+                className="shrink-0 rounded-full border px-3 py-1 text-xs font-bold text-on-club"
                 style={{
                   backgroundColor: urgent ? themeColor : "color-mix(in srgb, var(--club) 13%, transparent)",
                   borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",

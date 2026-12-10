@@ -299,7 +299,7 @@ export default function RegistraPresenzeModal({
                   return (
                     <span
                       key={allenamento.id}
-                      className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold text-white"
+                      className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold text-pure-white"
                       style={{
                         borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
                         backgroundColor: "color-mix(in srgb, var(--club) 10%, transparent)",
@@ -416,7 +416,7 @@ export default function RegistraPresenzeModal({
                       />
                     ) : (
                       <div
-                        className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white"
+                        className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-pure-white"
                         style={{ backgroundColor: "color-mix(in srgb, var(--club) 40%, transparent)" }}
                       >
                         {giocatore.nome.charAt(0)}
@@ -555,7 +555,7 @@ export default function RegistraPresenzeModal({
                   />
                 ) : (
                   <div
-                    className="flex h-14 w-14 items-center justify-center rounded-full text-base font-bold text-white"
+                    className="flex h-14 w-14 items-center justify-center rounded-full text-base font-bold text-pure-white"
                     style={{ backgroundColor: "color-mix(in srgb, var(--club) 40%, transparent)" }}
                   >
                     {giustificazioneAperta.giocatore.nome.charAt(0)}

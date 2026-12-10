@@ -461,7 +461,7 @@ function FaseProspetto({
   return (
     <div className="overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900">
       <div
-        className="flex flex-col gap-3 px-4 py-4 text-white sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5"
+        className="flex flex-col gap-3 px-4 py-4 text-pure-white sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5"
         style={{ backgroundColor: fase.colore ?? coloreClub }}
       >
         <button
@@ -500,7 +500,7 @@ function FaseProspetto({
                 type="button"
                 onClick={onDeleteFase}
                 title="Elimina mesociclo"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-red-500/60"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-pure-white transition hover:bg-red-500/60"
               >
                 <Trash2 size={15} />
               </button>
@@ -614,7 +614,7 @@ function SettimanaCard({
 
         {intensita && (
           <span
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-pure-white"
             style={{ backgroundColor: INTENSITA_COLOR[intensita] }}
           >
             {INTENSITA_LABEL[intensita]}

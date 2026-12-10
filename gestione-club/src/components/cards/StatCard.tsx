@@ -29,7 +29,7 @@ export function StatCard({
         className={cn(
           "flex h-12 w-12 shrink-0 items-center justify-center rounded-full",
           iconColor === "red"
-            ? "bg-red-600 text-white"
+            ? "bg-red-600 text-pure-white"
             : "bg-zinc-800 text-zinc-300"
         )}
       >

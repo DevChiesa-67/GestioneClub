@@ -238,7 +238,7 @@ function DettagliTab({
           <div className="flex justify-end md:col-span-2">
             <button
               disabled={isPending}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-pure-white disabled:opacity-60 sm:w-auto"
             >
               {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
               Aggiorna dettagli
@@ -491,7 +491,7 @@ function LogTab({
 
             <button
               disabled={isPending}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-pure-white disabled:opacity-60"
             >
               {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
               Aggiungi valutazione

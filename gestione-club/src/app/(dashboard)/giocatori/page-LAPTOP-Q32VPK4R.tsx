@@ -175,8 +175,8 @@ export default async function GiocatoriPage() {
                 <span
                   className={`absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-bold ${
                     g.attivo
-                      ? "bg-emerald-500/90 text-white"
-                      : "bg-zinc-600/90 text-white"
+                      ? "bg-emerald-500/90 text-pure-white"
+                      : "bg-zinc-600/90 text-pure-white"
                   }`}
                 >
                   {g.attivo ? "Attivo" : "Non attivo"}
@@ -241,7 +241,7 @@ export default async function GiocatoriPage() {
                     className={`grid h-10 w-10 place-items-center rounded-xl border text-sm font-black shadow-lg backdrop-blur transition ${
                       g.accademia
                         ? "border-amber-300 bg-amber-400 text-black"
-                        : "border-white/20 bg-black/65 text-white hover:border-amber-300 hover:text-amber-300"
+                        : "border-white/20 bg-black/65 text-pure-white hover:border-amber-300 hover:text-amber-300"
                     }`}
                   >
                     A

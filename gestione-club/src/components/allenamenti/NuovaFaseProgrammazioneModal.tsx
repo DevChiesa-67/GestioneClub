@@ -210,7 +210,7 @@ export default function NuovaFaseProgrammazioneModal({
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-scrim p-4 backdrop-blur-[2px]">
       <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-3xl bg-zinc-950 shadow-2xl">
         <div
-          className="flex items-center justify-between px-6 py-5 text-white"
+          className="flex items-center justify-between px-6 py-5 text-on-club"
           style={{ backgroundColor: brand }}
         >
           <div>
@@ -483,7 +483,7 @@ export default function NuovaFaseProgrammazioneModal({
             <button
               type="submit"
               disabled={loading || !programmazione}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold text-on-club disabled:opacity-60"
               style={{ backgroundColor: brand }}
             >
               {loading ? (

@@ -948,7 +948,7 @@ function SedutaPreviewCard({
                       className={`border border-zinc-800 px-3 py-2 text-right font-bold ${
                         speciale
                           ? "bg-sky-900/30 text-sky-200"
-                          : "text-white"
+                          : "text-pure-white"
                       }`}
                     >
                       {calcolaTempoTotaleImportato(lavoro)} min

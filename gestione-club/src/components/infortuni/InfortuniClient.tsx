@@ -147,7 +147,7 @@ Infortuni </h2>
           <select
             name="giocatore_id"
             required
-            className="min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-base text-white outline-none transition focus:border-zinc-500 sm:text-sm"
+            className="min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-base text-pure-white outline-none transition focus:border-zinc-500 sm:text-sm"
           >
             <option value="">Seleziona giocatore</option>
 
@@ -168,7 +168,7 @@ Infortuni </h2>
             name="tipo_infortunio"
             required
             placeholder="Es. Distorsione caviglia"
-            className="min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-base text-white outline-none transition placeholder:text-zinc-600 focus:border-zinc-500 sm:text-sm"
+            className="min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-base text-pure-white outline-none transition placeholder:text-zinc-600 focus:border-zinc-500 sm:text-sm"
           />
         </div>
 
@@ -197,7 +197,7 @@ Infortuni </h2>
           <select
             name="stato"
             defaultValue="infortunato"
-            className="min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-base text-white outline-none transition focus:border-zinc-500 sm:text-sm"
+            className="min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-base text-pure-white outline-none transition focus:border-zinc-500 sm:text-sm"
           >
             {stati.map((stato) => (
               <option key={stato.value} value={stato.value}>
@@ -210,7 +210,7 @@ Infortuni </h2>
         <div className="flex items-end justify-end">
           <button
             disabled={isPending}
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-pure-white transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {isPending && (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -234,7 +234,7 @@ Infortuni </h2>
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Cerca giocatore o tipo infortunio..."
-          className="min-w-0 w-full bg-transparent text-base text-white outline-none placeholder:text-zinc-500 sm:text-sm"
+          className="min-w-0 w-full bg-transparent text-base text-pure-white outline-none placeholder:text-zinc-500 sm:text-sm"
         />
       </div>
 
@@ -244,7 +244,7 @@ Infortuni </h2>
         onChange={(event) =>
           setVisualizzazione(event.target.value as "attivi" | "tutti")
         }
-        className="min-h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-base text-white outline-none transition focus:border-zinc-600 sm:text-sm"
+        className="min-h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-base text-pure-white outline-none transition focus:border-zinc-600 sm:text-sm"
       >
         <option value="attivi">Infortuni non rientrati</option>
         <option value="tutti">Tutti gli infortuni</option>
@@ -262,7 +262,7 @@ Infortuni </h2>
             {/* GIOCATORE + STATO */}
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="truncate text-base font-semibold text-white">
+                <p className="truncate text-base font-semibold text-pure-white">
                   {item.giocatori?.cognome}{" "}
                   {item.giocatori?.nome}
                 </p>
@@ -305,7 +305,7 @@ Infortuni </h2>
                   </span>
                 </div>
 
-                <p className="mt-1.5 text-sm font-medium text-white">
+                <p className="mt-1.5 text-sm font-medium text-pure-white">
                   {formatDate(item.data_infortunio)}
                 </p>
               </div>
@@ -318,7 +318,7 @@ Infortuni </h2>
                   </span>
                 </div>
 
-                <p className="mt-1.5 text-sm font-medium text-white">
+                <p className="mt-1.5 text-sm font-medium text-pure-white">
                   {formatDate(item.data_rientro)}
                 </p>
               </div>
@@ -371,7 +371,7 @@ Infortuni </h2>
               key={item.id}
               className="border-t border-zinc-800 text-zinc-200"
             >
-              <td className="px-4 py-3 font-medium text-white">
+              <td className="px-4 py-3 font-medium text-pure-white">
                 {item.giocatori?.cognome}{" "}
                 {item.giocatori?.nome}
               </td>

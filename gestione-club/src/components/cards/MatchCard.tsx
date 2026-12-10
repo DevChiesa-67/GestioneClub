@@ -16,7 +16,7 @@ interface MatchCardProps {
 
 const statusConfig = {
   scheduled: { label: "PARTITA", className: "bg-zinc-800 text-zinc-300" },
-  live: { label: "IN CORSO", className: "bg-red-600 text-white animate-pulse" },
+  live: { label: "IN CORSO", className: "bg-red-600 text-pure-white animate-pulse" },
   completed: { label: "TERMINATA", className: "bg-zinc-700 text-zinc-400" },
 };
 

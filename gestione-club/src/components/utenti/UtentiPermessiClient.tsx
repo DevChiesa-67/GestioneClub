@@ -916,7 +916,7 @@ export default function UtentiPermessiClient({
                             }
                             className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
                               visibile
-                                ? "border-emerald-500/40 bg-emerald-500/10 text-white"
+                                ? "border-emerald-500/40 bg-emerald-500/10 text-pure-white"
                                 : "border-zinc-800 bg-zinc-950 text-zinc-500 hover:text-zinc-300"
                             }`}
                             title={colonna.key}
@@ -1661,7 +1661,7 @@ export default function UtentiPermessiClient({
                 type="button"
                 onClick={() => void confermaEliminaUtente()}
                 disabled={Boolean(eliminandoUtenteId)}
-                className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-pure-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {eliminandoUtenteId && (
                   <Loader2 className="h-4 w-4 animate-spin" />

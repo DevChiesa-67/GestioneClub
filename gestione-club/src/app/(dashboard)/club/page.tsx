@@ -812,7 +812,7 @@ export default async function ClubPage() {
     <button
       type="submit"
       form="delete-club-form"
-      className="rounded-2xl border border-red-500/60 bg-red-500/5 px-6 py-4 text-base font-black text-red-400 transition hover:bg-red-500 hover:text-white"
+      className="rounded-2xl border border-red-500/60 bg-red-500/5 px-6 py-4 text-base font-black text-red-400 transition hover:bg-red-500 hover:text-pure-white"
     >
       🗑 Elimina club definitivamente
     </button>
@@ -828,7 +828,7 @@ export default async function ClubPage() {
 
                   <details className="relative">
                     <summary
-                      className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl text-xl text-white transition"
+                      className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl text-xl text-on-club transition"
                       style={{
                         backgroundColor: coloreGestionale,
                       }}

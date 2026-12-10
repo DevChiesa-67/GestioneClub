@@ -296,7 +296,7 @@ function PartitaCard({
           <div className="flex min-w-0 flex-col items-center pt-1">
             {partita.risultato ? (
               <div
-                className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border px-2 text-base font-black text-white"
+                className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border px-2 text-base font-black text-pure-white"
                 style={{
                   borderColor: "color-mix(in srgb, var(--club) 40%, transparent)",
                   backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
@@ -377,7 +377,7 @@ function PartitaCard({
         <div className="flex flex-col items-center justify-center">
           {partita.risultato ? (
             <div
-              className="rounded-2xl border px-6 py-3 text-3xl font-black text-white"
+              className="rounded-2xl border px-6 py-3 text-3xl font-black text-pure-white"
               style={{
                 borderColor: "color-mix(in srgb, var(--club) 40%, transparent)",
                 backgroundColor: "color-mix(in srgb, var(--club) 9%, transparent)",
@@ -388,7 +388,7 @@ function PartitaCard({
           ) : (
             <>
               <div
-                className="rounded-2xl border px-6 py-3 text-4xl font-black tracking-tight text-white"
+                className="rounded-2xl border px-6 py-3 text-4xl font-black tracking-tight text-pure-white"
                 style={{
                   borderColor: "color-mix(in srgb, var(--club) 27%, transparent)",
                   backgroundColor: "color-mix(in srgb, var(--club) 7%, transparent)",

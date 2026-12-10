@@ -89,7 +89,7 @@ export default function ModificaSedutaModal({
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-scrim p-4 backdrop-blur-[2px]">
       <div className="w-full max-w-2xl overflow-hidden rounded-3xl bg-zinc-950 shadow-2xl">
         <div
-          className="flex items-center justify-between px-6 py-5 text-white"
+          className="flex items-center justify-between px-6 py-5 text-on-club"
           style={{ backgroundColor: brand }}
         >
           <div>
@@ -238,7 +238,7 @@ export default function ModificaSedutaModal({
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold text-on-club disabled:opacity-60"
               style={{ backgroundColor: brand }}
             >
               {loading ? (

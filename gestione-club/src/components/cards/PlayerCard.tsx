@@ -22,9 +22,9 @@ function getDaysUntil(dateStr: string): number {
 
 function expiryBadge(days: number) {
   if (days <= 10)
-    return { label: `${days} giorni`, className: "bg-red-600 text-white" };
+    return { label: `${days} giorni`, className: "bg-red-600 text-pure-white" };
   if (days <= 20)
-    return { label: `${days} giorni`, className: "bg-orange-500 text-white" };
+    return { label: `${days} giorni`, className: "bg-orange-500 text-pure-white" };
   return { label: `${days} giorni`, className: "bg-zinc-700 text-zinc-300" };
 }
 
@@ -74,7 +74,7 @@ export function PlayerCard({
           </div>
         )}
         {number !== undefined && (
-          <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white ring-2 ring-zinc-900">
+          <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-pure-white ring-2 ring-zinc-900">
             {number}
           </span>
         )}

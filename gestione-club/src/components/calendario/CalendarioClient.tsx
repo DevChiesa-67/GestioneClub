@@ -729,7 +729,7 @@ function VistaSettimana({
 
               <span
                 className={`flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-sm font-black ${
-                  isOggi ? "text-white" : "text-zinc-200"
+                  isOggi ? "text-on-club" : "text-zinc-200"
                 }`}
                 style={isOggi ? { backgroundColor: coloreClub } : undefined}
               >

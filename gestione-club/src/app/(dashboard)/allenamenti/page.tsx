@@ -238,12 +238,12 @@ const STATI_PRESENZA: {
 ];
 
 const COLORE_STATO: Record<StatoPresenza, string> = {
-  P: "bg-green-600 border-green-500 text-white",
+  P: "bg-green-600 border-green-500 text-pure-white",
   PM: "bg-yellow-400 border-yellow-300 text-black",
-  PP: "bg-orange-500 border-orange-400 text-white",
-  I: "bg-sky-500 border-sky-400 text-white",
-  AG: "bg-red-400 border-red-300 text-white",
-  AI: "bg-red-800 border-red-700 text-white",
+  PP: "bg-orange-500 border-orange-400 text-pure-white",
+  I: "bg-sky-500 border-sky-400 text-pure-white",
+  AG: "bg-red-400 border-red-300 text-pure-white",
+  AI: "bg-red-800 border-red-700 text-pure-white",
 };
 
 const COLORE_H2O = "#38bdf8";
@@ -3330,7 +3330,7 @@ export default function Page() {
                 type="button"
                 onClick={() => void eliminaCicloPalestra()}
                 disabled={eliminandoCicloPalestra}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-black text-white hover:bg-red-500 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-black text-pure-white hover:bg-red-500 disabled:opacity-60"
               >
                 {eliminandoCicloPalestra ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

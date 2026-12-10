@@ -448,7 +448,7 @@ if (!res.ok) {
                 <button
                   type="button"
                   onClick={apriNuovaSquadra}
-                  className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-white transition hover:scale-[1.02] hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-on-club transition hover:scale-[1.02] hover:opacity-90"
                   style={{
                     backgroundColor: clubColor,
                     boxShadow: `0 0 16px ${clubColor}55`,
@@ -564,7 +564,7 @@ if (!res.ok) {
                       type="button"
                       onClick={creaSquadra}
                       disabled={loading}
-                      className="h-10 rounded-xl px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
+                      className="h-10 rounded-xl px-4 text-sm font-semibold text-on-club transition hover:opacity-90 disabled:opacity-60"
                       style={{
                         backgroundColor: clubColor,
                         boxShadow: `0 0 16px ${clubColor}40`,
