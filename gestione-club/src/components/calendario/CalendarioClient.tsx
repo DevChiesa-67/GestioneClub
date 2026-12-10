@@ -5,7 +5,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  CalendarDays,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -195,6 +194,29 @@ function coloreEvento(evento: EventoCalendario, coloreClub: string): string {
   const config = CONFIG_TIPI[evento.tipo];
 
   return config.colore || coloreClub;
+}
+
+/**
+ * Titolo breve per la vista mese: parole intere fino a ~14 caratteri,
+ * mai tagliate a metà con i puntini. Il titolo completo è nel dettaglio.
+ */
+function titoloBreve(evento: EventoCalendario): string {
+  let testo = evento.titolo.trim();
+  if (evento.tipo === "partita") {
+    const parti = testo.split(/\s+vs\.?\s+/i);
+    if (parti.length === 2) testo = `vs ${parti[1]}`;
+  }
+  const parole = testo.split(/\s+/);
+  const scelte: string[] = [];
+  for (const parola of parole) {
+    const prova = [...scelte, parola].join(" ");
+    if (prova.length > 14 && scelte.length) break;
+    scelte.push(parola);
+  }
+  // Niente congiunzioni o articoli in coda ("Mischia e" -> "Mischia").
+  const VUOTE = new Set(["e", "ed", "di", "a", "da", "in", "con", "per", "il", "la", "lo", "le", "i", "gli", "del", "della", "al", "alla", "&", "-"]);
+  while (scelte.length > 1 && VUOTE.has(scelte[scelte.length - 1].toLowerCase())) scelte.pop();
+  return scelte.join(" ");
 }
 
 function orarioEvento(evento: EventoCalendario): string | null {
@@ -390,14 +412,8 @@ export default function CalendarioClient({
       <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-xl font-bold text-white sm:text-2xl">
-              <CalendarDays size={22} style={{ color: "var(--club-ink)" }} />
-              Calendario
-            </h2>
-
-            <p className="mt-1 text-sm text-zinc-400">
-              Allenamenti, partite ed eventi
-              {nomeClub ? ` di ${nomeClub}` : ""} in un&apos;unica vista.
+            <p className="text-sm text-muted">
+              Allenamenti, partite ed eventi{nomeClub ? ` di ${nomeClub}` : ""} in un&apos;unica vista.
             </p>
           </div>
 
@@ -566,9 +582,13 @@ function VistaMese({
   onApriGiorno: (giorno: string) => void;
 }) {
   const MAX_VISIBILI = 3;
+  const [aperto, setAperto] = useState<EventoCalendario | null>(null);
 
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-card">
+      {aperto && (
+        <DettaglioEvento evento={aperto} coloreClub={coloreClub} onChiudi={() => setAperto(null)} />
+      )}
       <div className="grid grid-cols-7 border-b border-white/10">
         {GIORNI_SETTIMANA.map((giorno) => (
           <div
@@ -598,14 +618,13 @@ function VistaMese({
               <button
                 type="button"
                 onClick={() => onApriGiorno(giorno)}
-                className={`mb-1 flex h-6 w-6 items-center justify-center rounded-lg text-xs font-bold transition sm:text-xs ${
+                className={`mb-1 flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold transition ${
                   isOggi
-                    ? "text-white"
+                    ? "bg-club text-on-club"
                     : fuoriMese
                       ? "text-zinc-600 hover:bg-white/5"
                       : "text-zinc-300 hover:bg-white/10 hover:text-white"
                 }`}
-                style={isOggi ? { backgroundColor: coloreClub } : undefined}
                 aria-label={`Apri ${etichettaGiornoLungo(giorno)}`}
               >
                 {data.getDate()}
@@ -636,13 +655,14 @@ function VistaMese({
                 )}
               </div>
 
-              {/* DESKTOP: chip con icona, orario e titolo */}
-              <div className="hidden flex-col gap-1 sm:flex">
+              {/* DESKTOP: chip con orario e titolo breve, dettaglio al clic */}
+              <div className="@container hidden flex-col gap-1 sm:flex">
                 {eventi.slice(0, MAX_VISIBILI).map((evento) => (
                   <ChipEvento
                     key={`${evento.tipo}-${evento.id}`}
                     evento={evento}
                     coloreClub={coloreClub}
+                    onApri={setAperto}
                   />
                 ))}
 
@@ -650,7 +670,7 @@ function VistaMese({
                   <button
                     type="button"
                     onClick={() => onApriGiorno(giorno)}
-                    className="px-1 text-left text-xs font-semibold text-zinc-500 transition hover:text-white"
+                    className="min-h-6 px-1 text-left text-xs font-semibold text-muted transition hover:text-ink"
                   >
                     +{extra} altri
                   </button>
@@ -810,56 +830,75 @@ function VistaGiorno({
 function ChipEvento({
   evento,
   coloreClub,
+  onApri,
 }: {
   evento: EventoCalendario;
   coloreClub: string;
+  onApri: (evento: EventoCalendario) => void;
 }) {
   const colore = coloreEvento(evento, coloreClub);
-  const Icona = CONFIG_TIPI[evento.tipo].icon;
-
-  const contenuto = (
-    <>
-      <Icona size={11} className="shrink-0" style={{ color: colore }} />
-
-      {evento.oraInizio && (
-        <span className="shrink-0 tabular-nums text-zinc-400">
-          {evento.oraInizio}
-        </span>
-      )}
-
-      <span className="truncate">{evento.titolo}</span>
-    </>
-  );
-
-  const classi =
-    "flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-zinc-100 transition hover:brightness-125";
-
-  const stile = {
-    backgroundColor: `${colore}26`,
-    borderLeft: `2px solid ${colore}`,
-  };
-
-  if (!evento.href) {
-    return (
-      <div
-        className={classi}
-        style={stile}
-        title={`${CONFIG_TIPI[evento.tipo].label}: ${evento.titolo}`}
-      >
-        {contenuto}
-      </div>
-    );
-  }
+  const config = CONFIG_TIPI[evento.tipo];
 
   return (
-    <Link
-      href={evento.href}
-      className={classi}
-      style={stile}
-      title={`${CONFIG_TIPI[evento.tipo].label}: ${evento.titolo}`}
+    <button
+      type="button"
+      onClick={() => onApri(evento)}
+      aria-label={`${config.label}: ${evento.titolo}${evento.oraInizio ? `, ore ${evento.oraInizio}` : ""}. Apri dettaglio`}
+      className="flex w-full flex-col rounded-md py-0.5 pl-1.5 pr-1 text-left text-xs font-medium leading-tight text-ink transition hover:brightness-95 @[8.5rem]:flex-row @[8.5rem]:items-baseline @[8.5rem]:gap-1"
+      style={{
+        backgroundColor: `color-mix(in srgb, ${colore} 14%, transparent)`,
+        borderLeft: `3px solid ${colore}`,
+      }}
     >
-      {contenuto}
-    </Link>
+      {evento.oraInizio && (
+        <span className="tabular shrink-0 font-semibold">{evento.oraInizio}</span>
+      )}
+      <span className="min-w-0 hyphens-auto">{titoloBreve(evento)}</span>
+    </button>
+  );
+}
+
+/** Dettaglio dell'impegno aperto dalla vista mese. */
+function DettaglioEvento({
+  evento,
+  coloreClub,
+  onChiudi,
+}: {
+  evento: EventoCalendario;
+  coloreClub: string;
+  onChiudi: () => void;
+}) {
+  useEffect(() => {
+    function esc(e: KeyboardEvent) {
+      if (e.key === "Escape") onChiudi();
+    }
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [onChiudi]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-scrim p-3 sm:items-center" onClick={onChiudi}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Dettaglio: ${evento.titolo}`}
+        className="w-full max-w-md rounded-2xl border border-line bg-card p-4 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-muted">{etichettaGiornoLungo(evento.dataInizio)}</p>
+          <button
+            type="button"
+            onClick={onChiudi}
+            aria-label="Chiudi dettaglio"
+            className="tap flex items-center justify-center rounded-xl text-muted hover:bg-raised hover:text-ink"
+          >
+            ✕
+          </button>
+        </div>
+        <RigaEvento evento={evento} coloreClub={coloreClub} />
+      </div>
+    </div>
   );
 }
 
