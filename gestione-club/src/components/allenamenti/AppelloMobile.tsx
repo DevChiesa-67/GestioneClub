@@ -72,7 +72,6 @@ export function AppelloMobile({
       else if (s && ASSENTI.includes(s)) assenti += 1;
     }
     return { presenti, assenti, daSegnare: giocatori.length - presenti - assenti };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [giocatori, bozza, statoSalvato]);
 
   const modifiche = Object.entries(bozza)
