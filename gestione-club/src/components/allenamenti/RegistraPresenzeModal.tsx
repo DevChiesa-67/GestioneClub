@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Clock, Dumbbell, Pencil, Trash2, X } from "lucide-react";
 
 import { DateInput } from "@/components/ui/DateInput";
+import { AppelloMobile } from "@/components/allenamenti/AppelloMobile";
 
 export type StatoPresenza = "PM" | "PP" | "P" | "I" | "AG" | "AI";
 
@@ -202,9 +203,47 @@ export default function RegistraPresenzeModal({
     }
   }
 
+  const titoloSeduta =
+    allenamentiDelGiorno
+      .map((a) => a.tipo_allenamento || a.titolo || "Seduta")
+      .join(" + ") || "Nessuna seduta";
+
+  async function salvaAppello(
+    modifiche: { giocatoreId: string; stato: StatoPresenza | null }[],
+  ) {
+    if (!allenamentoRiferimento) return;
+    // In sequenza: poche decine di righe, e l'ordine resta prevedibile.
+    for (const m of modifiche) {
+      if (m.stato) {
+        await salvaPresenza(allenamentoRiferimento, m.giocatoreId, m.stato);
+      } else {
+        await eliminaPresenza(allenamentoRiferimento.id, m.giocatoreId);
+      }
+    }
+  }
+
   return (
+    <>
+    {/* Telefono: appello a tutto schermo, usabile con una mano. */}
+    <div className="fixed inset-0 z-[60] sm:hidden">
+      <AppelloMobile
+        titoloSeduta={titoloSeduta}
+        data={data}
+        dateDisponibili={dateConSeduta}
+        onCambiaData={setData}
+        formattaData={formattaData}
+        giocatori={allenamentoRiferimento ? giocatori : []}
+        statoSalvato={(id) =>
+          allenamentoRiferimento ? statoGiocatore(allenamentoRiferimento.id, id) : undefined
+        }
+        etichettaStato={(st) => statiPresenza.find((x) => x.sigla === st)?.label ?? st}
+        modificabile={isAdmin && !!allenamentoRiferimento}
+        onSalva={salvaAppello}
+        onChiudi={onClose}
+      />
+    </div>
     <div
-      className="relative max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-2xl border bg-zinc-950 shadow-2xl"
+      className="relative hidden max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-2xl border bg-zinc-950 shadow-2xl sm:block"
       style={{ borderColor: "color-mix(in srgb, var(--club) 33%, transparent)" }}
     >
       <div className="flex items-center justify-between border-b border-zinc-800 p-5">
@@ -589,5 +628,6 @@ export default function RegistraPresenzeModal({
         </div>
       )}
     </div>
+    </>
   );
 }
