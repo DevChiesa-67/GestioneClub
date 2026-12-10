@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import ImportaDatiPerformanceClient from "@/components/performance/ImportaDatiPerformanceClient";
 
 export default async function ImportaDatiPerformancePage() {
@@ -14,11 +14,7 @@ export default async function ImportaDatiPerformancePage() {
     throw new Error("Utente non autenticato.");
   }
 
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("id, tipo_profilo, last_club_id, last_squadra_id")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError || !profilo?.last_club_id) {
     throw new Error("Profilo o club corrente non trovato.");
@@ -110,7 +106,7 @@ export default async function ImportaDatiPerformancePage() {
   return (
     <div className="w-full min-w-0 max-w-full overflow-hidden">
       <ImportaDatiPerformanceClient
-        profilo={profilo}
+        profilo={{ ...profilo, last_club_id: profilo.last_club_id ?? "" }}
         isAdmin={isAdmin}
         club={{
           nome: club.nome ?? "Club",

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import { puoGestireInfortuni } from "@/lib/permessi/infortuni";
 import { AppCard } from "@/components/ui/AppCard";
 import InfortunioDetailClient from "@/components/infortuni/InfortunioDetailClient";
@@ -28,11 +28,7 @@ export default async function InfortunioDetailPage({ params }: PageProps) {
     throw new Error("Utente non autenticato.");
   }
 
-  const { data: profilo } = await supabase
-    .from("profili")
-    .select("tipo_profilo,last_club_id")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo } = await getProfiloContesto();
 
   if (!profilo?.last_club_id) {
     throw new Error("Club attivo non trovato.");

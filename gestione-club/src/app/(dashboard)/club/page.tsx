@@ -3,7 +3,7 @@ import { urlImmagine } from "@/lib/immagini";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase-server";
 import { ridimensionaLogo } from "@/lib/immagini-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { AppCard } from "@/components/ui/AppCard";
 import { AppButton } from "@/components/ui/AppButton";
@@ -194,11 +194,7 @@ async function aggiornaClub(formData: FormData) {
     throw new Error("Utente non autenticato.");
   }
 
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("tipo_profilo")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError) throw new Error(profiloError.message);
 
@@ -279,11 +275,7 @@ async function creaSquadra(formData: FormData) {
     throw new Error("Utente non autenticato.");
   }
 
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("tipo_profilo")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError) throw new Error(profiloError.message);
 
@@ -339,11 +331,7 @@ export default async function ClubPage() {
   let isAdmin = false;
 
   if (user) {
-    const { data: profiloCorrente } = await supabase
-      .from("profili")
-      .select("tipo_profilo")
-      .eq("auth_user_id", user.id)
-      .single();
+    const { data: profiloCorrente } = await getProfiloContesto();
 
     isAdmin =
       String(profiloCorrente?.tipo_profilo || "").toLowerCase() === "admin";
@@ -387,11 +375,7 @@ export default async function ClubPage() {
     throw new Error("Utente non autenticato.");
   }
 
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("tipo_profilo")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError) throw new Error(profiloError.message);
 

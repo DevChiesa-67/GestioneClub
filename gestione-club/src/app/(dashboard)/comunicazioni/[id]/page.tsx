@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import { comunicazioneVisibilePerProfilo } from "@/lib/comunicazioni/destinatari";
 
 type PageProps = {
@@ -66,11 +66,7 @@ export default async function ComunicazionePage({ params }: PageProps) {
   }
 
   // 1. Profilo corrente
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("id,tipo_profilo,last_club_id,last_squadra_id")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError || !profilo?.last_club_id) {
     notFound();

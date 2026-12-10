@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import ProgrammazioneClient from "@/components/allenamenti/ProgrammazioneClient";
 
 export default async function ProgrammazionePage() {
@@ -13,11 +13,7 @@ export default async function ProgrammazionePage() {
     throw new Error("Utente non autenticato");
   }
 
-  const { data: profilo } = await supabase
-    .from("profili")
-    .select("id,tipo_profilo,last_club_id,last_squadra_id")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo } = await getProfiloContesto();
 
   if (!profilo?.last_club_id) {
     throw new Error("Nessun club attivo selezionato");

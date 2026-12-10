@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import { AppCard } from "@/components/ui/AppCard";
 import UtentiPermessiClient from "@/components/utenti/UtentiPermessiClient";
 import { PAGINE_GESTIONALE } from "@/lib/permessi/pagine-gestionale";
@@ -21,16 +21,7 @@ export default async function UtentiPermessiPage() {
     redirect("/login");
   }
 
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select(`
-      id,
-      tipo_profilo,
-      last_club_id,
-      last_squadra_id
-    `)
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError || !profilo) {
     return (

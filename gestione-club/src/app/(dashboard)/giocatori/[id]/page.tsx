@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase-server";
 import { normalizzaCategoria, normalizzaRuolo, repartoGiocatore } from "@/lib/giocatori/ruoli";
 import { urlImmagine } from "@/lib/immagini";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Pencil, User } from "lucide-react";
@@ -60,11 +60,7 @@ export default async function GiocatoreDetailPage({
    * - last_club_id
    * - last_squadra_id
    */
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("id, last_club_id, last_squadra_id, tipo_profilo")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError || !profilo?.last_club_id) {
     return (

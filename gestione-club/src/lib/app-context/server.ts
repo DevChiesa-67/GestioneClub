@@ -57,20 +57,53 @@ export const getServerUser = cache(async () => {
   return user;
 });
 
+/** Legge il "sub" dal token di sessione senza chiamate di rete. */
+function idUtenteDalToken(token: string | undefined | null): string | null {
+  if (!token) return null;
+  try {
+    const payload = token.split(".")[1];
+    if (!payload) return null;
+    const json = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+    return typeof json.sub === "string" ? json.sub : null;
+  } catch {
+    return null;
+  }
+}
+
+const SELECT_PROFILO =
+  "id,nome,cognome,email,tipo_profilo,club_id,last_club_id,last_squadra_id";
+
+/*
+ * Caricamento in DUE giri di rete paralleli invece di quattro in fila:
+ *  1. getUser() (validazione) ‖ profilo (letto con l'id del token di sessione)
+ *  2. club ‖ squadre ‖ permessi ‖ giocatore collegato (sull'ultimo club/
+ *     squadra salvati nel profilo; si ricaricano solo se non più validi).
+ * Il profilo letto al giro 1 viene usato solo se getUser() conferma lo
+ * stesso utente: la sicurezza resta quella di prima (RLS + getUser).
+ */
 export const getAppContext = cache(
   async (): Promise<AppContextData | null> => {
-    const user = await getServerUser();
-    if (!user) return null;
-
     const supabase = await getSupabaseServer();
 
-    const { data: profilo, error: profiloError } = await supabase
-      .from("profili")
-      .select(
-        "id,nome,cognome,email,tipo_profilo,club_id,last_club_id,last_squadra_id"
-      )
-      .eq("auth_user_id", user.id)
-      .single();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    const idDaToken = idUtenteDalToken(session?.access_token);
+
+    const caricaProfilo = (authUserId: string) =>
+      supabase.from("profili").select(SELECT_PROFILO).eq("auth_user_id", authUserId).single();
+
+    const [user, profiloAnticipato] = await Promise.all([
+      getServerUser(),
+      idDaToken ? caricaProfilo(idDaToken) : Promise.resolve(null),
+    ]);
+
+    if (!user) return null;
+
+    const { data: profilo, error: profiloError } =
+      profiloAnticipato && idDaToken === user.id
+        ? profiloAnticipato
+        : await caricaProfilo(user.id);
 
     if (profiloError || !profilo) {
       console.error("Contesto app: profilo non trovato", profiloError);
@@ -84,8 +117,7 @@ export const getAppContext = cache(
 
     /*
      * Club accessibili. select("*") rende il codice indipendente dalla
-     * presenza della colonna colore_primario (aggiunta da migrazione):
-     * se manca si usa colore_flag.
+     * presenza della colonna colore_primario: se manca si usa colore_flag.
      */
     let clubsQuery = supabase
       .from("club")
@@ -94,9 +126,7 @@ export const getAppContext = cache(
       .order("created_at", { ascending: true });
 
     if (!isAdmin) {
-      const ids: string[] = Array.isArray(profilo.club_id)
-        ? profilo.club_id
-        : [];
+      const ids: string[] = Array.isArray(profilo.club_id) ? [...profilo.club_id] : [];
       if (profilo.last_club_id && !ids.includes(profilo.last_club_id)) {
         ids.push(profilo.last_club_id);
       }
@@ -106,44 +136,64 @@ export const getAppContext = cache(
       );
     }
 
-    const { data: clubRows } = await clubsQuery;
-    const clubs = ((clubRows ?? []) as ClubRow[]).map(mapClub);
+    const caricaSquadre = (clubId: string) =>
+      supabase
+        .from("squadre")
+        .select("id,nome,categoria,stagione")
+        .eq("club_id", clubId)
+        .order("nome", { ascending: true });
 
+    const caricaPermessi = (clubId: string) =>
+      isAdmin || !tipoProfilo
+        ? Promise.resolve({ data: null })
+        : supabase
+            .from("permessi_pagine_tipo_profilo")
+            .select("pagina_key")
+            .eq("club_id", clubId)
+            .eq("tipo_profilo", tipoProfilo)
+            .eq("can_view", true);
+
+    const caricaGiocatore = (clubId: string, squadraId: string | null) => {
+      if (!isGiocatore) return Promise.resolve({ data: null });
+      let query = supabase
+        .from("giocatori")
+        .select("id")
+        .eq("club_id", clubId)
+        .eq("id_atleta", profilo.id);
+      if (squadraId) query = query.eq("squadra_id", squadraId);
+      return query.limit(1).maybeSingle();
+    };
+
+    const ultimoClub: string | null = profilo.last_club_id ?? null;
+
+    const [clubsRes, squadreAnticipate, permessiAnticipati, giocatoreAnticipato] =
+      await Promise.all([
+        clubsQuery,
+        ultimoClub ? caricaSquadre(ultimoClub) : Promise.resolve(null),
+        ultimoClub ? caricaPermessi(ultimoClub) : Promise.resolve(null),
+        ultimoClub ? caricaGiocatore(ultimoClub, profilo.last_squadra_id ?? null) : Promise.resolve(null),
+      ]);
+
+    const clubs = ((clubsRes.data ?? []) as ClubRow[]).map(mapClub);
     const club =
-      clubs.find((item) => item.id === profilo.last_club_id) ??
-      clubs[0] ??
-      null;
+      clubs.find((item) => item.id === profilo.last_club_id) ?? clubs[0] ?? null;
 
     let squadre: AppSquadra[] = [];
-    let permessi: string[] | null = null;
+    let permessi: string[] | null = isAdmin ? null : [];
     let giocatoreId: string | null = null;
 
     if (club) {
-      const [squadreRes, permessiRes] = await Promise.all([
-        supabase
-          .from("squadre")
-          .select("id,nome,categoria,stagione")
-          .eq("club_id", club.id)
-          .order("nome", { ascending: true }),
-        isAdmin || !tipoProfilo
-          ? Promise.resolve({ data: null })
-          : supabase
-              .from("permessi_pagine_tipo_profilo")
-              .select("pagina_key")
-              .eq("club_id", club.id)
-              .eq("tipo_profilo", tipoProfilo)
-              .eq("can_view", true),
-      ]);
+      const stessoClub = club.id === ultimoClub;
+      const [squadreRes, permessiRes] = stessoClub
+        ? [squadreAnticipate!, permessiAnticipati!]
+        : await Promise.all([caricaSquadre(club.id), caricaPermessi(club.id)]);
 
       squadre = (squadreRes.data ?? []) as AppSquadra[];
-
       if (!isAdmin) {
         permessi = ((permessiRes.data ?? []) as { pagina_key: string }[]).map(
           (row) => row.pagina_key
         );
       }
-    } else if (!isAdmin) {
-      permessi = [];
     }
 
     const squadra =
@@ -151,9 +201,18 @@ export const getAppContext = cache(
       squadre[0] ??
       null;
 
+    if (isGiocatore && club) {
+      const stessaScelta =
+        club.id === ultimoClub && (squadra?.id ?? null) === (profilo.last_squadra_id ?? null);
+      const res = stessaScelta
+        ? giocatoreAnticipato
+        : await caricaGiocatore(club.id, squadra?.id ?? null);
+      giocatoreId = (res?.data as { id: string } | null)?.id ?? null;
+    }
+
     /*
      * Allinea profili.last_club_id / last_squadra_id se puntano a un club
-     * o una squadra non piu' validi (prima lo facevano Topbar e
+     * o una squadra non più validi (prima lo facevano Topbar e
      * ClubSwitcher, ognuno con le proprie query).
      */
     const clubIdCorretto = club?.id ?? null;
@@ -173,19 +232,6 @@ export const getAppContext = cache(
         .eq("auth_user_id", user.id);
 
       if (error) console.error("Contesto app: allineamento profilo", error);
-    }
-
-    if (isGiocatore && club) {
-      let query = supabase
-        .from("giocatori")
-        .select("id")
-        .eq("club_id", club.id)
-        .eq("id_atleta", profilo.id);
-
-      if (squadra) query = query.eq("squadra_id", squadra.id);
-
-      const { data } = await query.limit(1).maybeSingle();
-      giocatoreId = data?.id ?? null;
     }
 
     return {
@@ -221,3 +267,28 @@ export const getCachedAuthUser = cache(async () => {
   const supabase = await getSupabaseServer();
   return supabase.auth.getUser();
 });
+
+/**
+ * Profilo nella stessa forma della riga "profili" (snake_case), ricavato
+ * dal contesto già caricato nel layout: le pagine server che leggevano di
+ * nuovo il profilo non fanno più quella query.
+ */
+export async function getProfiloContesto() {
+  const ctx = await getAppContext();
+  if (!ctx) {
+    return { data: null, error: { message: "Profilo non trovato" } } as const;
+  }
+  return {
+    data: {
+      id: ctx.profilo.id,
+      auth_user_id: ctx.profilo.authUserId,
+      nome: ctx.profilo.nome,
+      cognome: ctx.profilo.cognome,
+      email: ctx.profilo.email,
+      tipo_profilo: ctx.profilo.tipoProfilo,
+      last_club_id: ctx.profilo.lastClubId,
+      last_squadra_id: ctx.profilo.lastSquadraId,
+    },
+    error: null,
+  } as const;
+}

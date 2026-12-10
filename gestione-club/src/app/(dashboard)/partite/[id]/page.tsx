@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import { AppCard } from "@/components/ui/AppCard";
 import PartitaEditorClient from "@/components/partite/PartitaEditorClient";
 
@@ -19,11 +19,7 @@ export default async function PartitaDetailPage({ params }: PageProps) {
     return <AppCard>Accesso non autorizzato.</AppCard>;
   }
 
-  const { data: profilo } = await supabase
-    .from("profili")
-    .select("id,tipo_profilo,last_club_id,last_squadra_id")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo } = await getProfiloContesto();
 
   if (!profilo?.last_club_id) {
     return <AppCard>Nessun club attivo selezionato.</AppCard>;

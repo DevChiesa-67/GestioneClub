@@ -12,7 +12,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Check,
   ChevronsUpDown,
@@ -95,10 +95,23 @@ function VoceMenu({
   compatta: boolean;
 }) {
   const Icon = item.icon;
+  const router = useRouter();
+  /*
+   * Niente prefetch automatico: ogni voce visibile faceva rendere al
+   * server l'intera pagina (con le sue query Supabase) a ogni apertura.
+   * Si precarica solo quando l'utente mostra l'intenzione (hover/focus).
+   */
+  const intento = {
+    prefetch: false as const,
+    onMouseEnter: () => router.prefetch(item.href),
+    onFocus: () => router.prefetch(item.href),
+    onTouchStart: () => router.prefetch(item.href),
+  };
 
   if (compatta) {
     return (
       <Link
+        {...intento}
         href={item.href}
         aria-label={item.label}
         aria-current={attiva ? "page" : undefined}
@@ -121,6 +134,7 @@ function VoceMenu({
 
   return (
     <Link
+      {...intento}
       href={item.href}
       aria-current={attiva ? "page" : undefined}
       className={cn(
@@ -318,6 +332,7 @@ export function Sidebar({
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={false}
                       onClick={() => setMenuUtenteAperto(false)}
                       className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm text-ink hover:bg-raised"
                     >

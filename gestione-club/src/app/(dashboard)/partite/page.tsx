@@ -1,6 +1,6 @@
 import { AppCard } from "@/components/ui/AppCard";
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import { creaSupabaseAdminOpzionale } from "@/lib/supabase-admin";
 import { CreaPartitaPopup } from "@/components/partite/CreaPartitaPopup";
 import { CreaEventoPopup } from "@/components/partite/CreaEventoPopup";
@@ -130,11 +130,7 @@ export default async function Page() {
     );
   }
 
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("last_club_id, last_squadra_id, tipo_profilo")
-    .eq("auth_user_id", user.id)
-    .single<ProfiloCorrente>();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError || !profilo?.last_club_id) {
     return (

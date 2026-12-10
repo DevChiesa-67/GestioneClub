@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { AppContextProvider } from "@/lib/app-context/client";
@@ -17,6 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
     if (!logo) return {};
     return { icons: { icon: logo, shortcut: logo, apple: logo } };
   } catch (error) {
+    // Gli errori interni di Next (rendering dinamico) vanno rilanciati.
+    unstable_rethrow(error);
     console.error("Errore generazione favicon dinamica:", error);
     return {};
   }

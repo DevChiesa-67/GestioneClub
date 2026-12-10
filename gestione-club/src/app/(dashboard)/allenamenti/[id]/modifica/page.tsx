@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import ModificaAllenamentoClient from "@/components/allenamenti/ModificaAllenamentoClient";
 
 export default async function ModificaAllenamentoPage({
@@ -24,11 +24,7 @@ export default async function ModificaAllenamentoPage({
     redirect("/login");
   }
 
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("id, tipo_profilo, last_club_id")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError || !profilo?.last_club_id) {
     return (

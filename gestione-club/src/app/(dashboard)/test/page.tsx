@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import TestPageClient from "@/components/test/TestPageClient";
 
 export default async function TestPage() {
@@ -13,11 +13,7 @@ export default async function TestPage() {
     return null;
   }
 
-  const { data: profilo } = await supabase
-    .from("profili")
-    .select("id,tipo_profilo,last_club_id,last_squadra_id")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo } = await getProfiloContesto();
 
   const isAdmin = String(profilo?.tipo_profilo || "").toLowerCase() === "admin";
 

@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/layout/PageHeader";
 import FileVideoClient from "@/components/file/FileVideoClient";
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 
 export default async function Page() {
   const supabase = await createClient();
@@ -12,11 +12,7 @@ export default async function Page() {
 
   if (!user) return null;
 
-  const { data: profilo } = await supabase
-    .from("profili")
-    .select("id,last_club_id,last_squadra_id,tipo_profilo")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo } = await getProfiloContesto();
 
   if (!profilo?.last_club_id) {
     return <div className="p-6 text-zinc-400">Seleziona prima un club.</div>;

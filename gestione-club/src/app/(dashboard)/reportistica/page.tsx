@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Plus, LayoutDashboard, Users, Activity, FlaskConical } from "lucide-react";
 
 import { createClient } from "@/lib/supabase-server";
-import { getCachedAuthUser } from "@/lib/app-context/server";
+import { getCachedAuthUser, getProfiloContesto } from "@/lib/app-context/server";
 import { AppCard } from "@/components/ui/AppCard";
 import ReportisticaListaClient from "@/components/reportistica/ReportisticaListaClient";
 
@@ -40,11 +40,7 @@ export default async function ReportisticaPage() {
     redirect("/login");
   }
 
-  const { data: profilo, error: profiloError } = await supabase
-    .from("profili")
-    .select("id, tipo_profilo, last_club_id")
-    .eq("auth_user_id", user.id)
-    .single();
+  const { data: profilo, error: profiloError } = await getProfiloContesto();
 
   if (profiloError || !profilo) {
     return (
