@@ -202,8 +202,47 @@ export default async function PartitaDetailPage({ params }: PageProps) {
     giocatoriEffettivi = soloAttivi ?? [];
   }
 
+  /*
+   * Stato dei giocatori per i controlli prima della pubblicazione:
+   * infortuni aperti e ultimo ACWR (sola lettura).
+   */
+  const idsGiocatori = giocatoriEffettivi.map((g) => g.id);
+  const statoGiocatori: Record<string, { infortunato: boolean; acwr: number | null }> = {};
+
+  if (canViewConvocazioni && idsGiocatori.length > 0) {
+    const daAcwr = new Date();
+    daAcwr.setDate(daAcwr.getDate() - 14);
+
+    const [infortuniRes, acwrRes] = await Promise.all([
+      supabase
+        .from("infortuni")
+        .select("giocatore_id")
+        .eq("club_id", profilo.last_club_id)
+        .neq("stato", "rientrato")
+        .in("giocatore_id", idsGiocatori),
+      supabase
+        .from("catapult_acwr")
+        .select("giocatore_id, data, acwr_ewma")
+        .eq("club_id", profilo.last_club_id)
+        .in("giocatore_id", idsGiocatori)
+        .gte("data", daAcwr.toISOString().slice(0, 10))
+        .order("data", { ascending: true }),
+    ]);
+
+    for (const id of idsGiocatori) statoGiocatori[id] = { infortunato: false, acwr: null };
+    for (const r of (infortuniRes.data ?? []) as { giocatore_id: string }[]) {
+      if (statoGiocatori[r.giocatore_id]) statoGiocatori[r.giocatore_id].infortunato = true;
+    }
+    for (const r of (acwrRes.data ?? []) as { giocatore_id: string; acwr_ewma: number | null }[]) {
+      if (statoGiocatori[r.giocatore_id] && r.acwr_ewma != null) {
+        statoGiocatori[r.giocatore_id].acwr = Math.round(Number(r.acwr_ewma) * 100) / 100;
+      }
+    }
+  }
+
   return (
     <PartitaEditorClient
+      statoGiocatori={statoGiocatori}
       partita={partita}
       statistiche={statistiche}
       giocatori={giocatoriEffettivi}

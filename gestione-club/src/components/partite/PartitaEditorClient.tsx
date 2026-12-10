@@ -4,20 +4,14 @@ import { urlImmagine } from "@/lib/immagini";
 import {
   useEffect,
   useMemo,
-  useRef,
   useState,
   useTransition,
 } from "react";
 import { useRouter } from "next/navigation";
-import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
   AlertTriangle,
-  ChevronDown,
   CircleDot,
-  Eraser,
-  Eye,
-  FileText,
   Goal,
   Layers,
   Megaphone,
@@ -46,6 +40,7 @@ import ModificaDettagliPartitaModal, {
   type SquadraPartitaOption,
 } from "@/components/partite/ModificaDettagliPartitaModal";
 import PdfPreviewModal from "@/components/allenamenti/PdfPreviewModal";
+import { FormazioneRugby, type StatoGiocatore } from "@/components/partite/FormazioneRugby";
 import type {
   PdfConvocazioniGenerato,
   RigaFormazionePdf,
@@ -171,17 +166,6 @@ type ConvocazioneState = {
   note: string | null;
 };
 
-function ruoliDisponibili(giocatore?: Giocatore | null) {
-  if (!giocatore) return [];
-
-  return Array.from(
-    new Set(
-      [giocatore.ruolo_1, giocatore.ruolo_2].filter(
-        (ruolo): ruolo is string => Boolean(ruolo && ruolo.trim())
-      )
-    )
-  );
-}
 
 type Props = {
   partita: Partita;
@@ -192,6 +176,7 @@ type Props = {
   coloreClub: string;
   isAdmin: boolean;
   canViewConvocazioni: boolean;
+  statoGiocatori?: Record<string, StatoGiocatore>;
 };
 
 const formazione: {
@@ -224,33 +209,6 @@ const formazione: {
  * - centro = mediani
  * - parte bassa = trequarti / estremo
  */
-const fieldPosition: Record<number, string> = {
-  // Pacchetto di mischia (1-10) spostato più a sinistra rispetto al
-  // centro campo. Il 6 resta clampato più vicino al centro rispetto
-  // agli altri per evitare che la card esca dal bordo del campo.
-  1: "left-[20%] top-[7%]",
-  2: "left-[38%] top-[7%]",
-  3: "left-[56%] top-[7%]",
-
-  4: "left-[29%] top-[17%]",
-  5: "left-[47%] top-[17%]",
-
-  6: "left-[14%] top-[26%]",
-  7: "left-[68%] top-[26%]",
-  8: "left-[38%] top-[29%]",
-
-  9: "left-[38%] top-[44%]",
-  10: "left-[38%] top-[59%]",
-
-  11: "left-[12%] top-[72%]",
-  // 12 posizionato spazialmente a metà strada tra il 10 e il 13, sulla
-  // linea diagonale che li collega.
-  12: "left-[52%] top-[60%]",
-  13: "left-[66%] top-[66%]",
-  14: "left-[88%] top-[72%]",
-
-  15: "left-[50%] top-[82%]",
-};
 
 function nomeGiocatore(giocatore?: Giocatore | null) {
   if (!giocatore) return "Non assegnato";
@@ -303,36 +261,6 @@ function nomeGiocatoreConAnno(giocatore?: Giocatore | null) {
     : nomeGiocatore(giocatore);
 }
 
-function AvatarGiocatore({
-  giocatore,
-  size = 24,
-}: {
-  giocatore: Giocatore;
-  size?: number;
-}) {
-  if (giocatore.foto_url) {
-    return (
-      <Image
-        src={urlImmagine(giocatore.foto_url, 400)}
-        alt={nomeGiocatore(giocatore)}
-        width={size}
-        height={size}
-        unoptimized
-        className="shrink-0 rounded-full object-cover ring-1 ring-white/10"
-        style={{ height: size, width: size }}
-      />
-    );
-  }
-
-  return (
-    <span
-      className="flex shrink-0 items-center justify-center rounded-full bg-zinc-800 text-zinc-500 ring-1 ring-white/10"
-      style={{ height: size, width: size }}
-    >
-      <UserRound size={Math.round(size * 0.6)} />
-    </span>
-  );
-}
 
 /**
  * Scheda giocatore (foto + nome e cognome) mostrata come tooltip dopo
@@ -342,39 +270,6 @@ function AvatarGiocatore({
  * un containing block diverso dal viewport per un semplice
  * `position: fixed` interno, spostando il tooltip nel posto sbagliato.
  */
-function GiocatoreTooltip({
-  giocatore,
-  x,
-  y,
-}: {
-  giocatore: Giocatore;
-  x: number;
-  y: number;
-}) {
-  if (typeof document === "undefined") return null;
-
-  return createPortal(
-    <div
-      className="pointer-events-none fixed z-[70] flex items-center gap-3 rounded-2xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 shadow-2xl"
-      style={{ left: x, top: y }}
-    >
-      <AvatarGiocatore giocatore={giocatore} size={44} />
-
-      <span className="flex flex-col">
-        <span className="whitespace-nowrap text-sm font-bold text-white">
-          {nomeGiocatore(giocatore)}
-        </span>
-
-        {annoNascita(giocatore) && (
-          <span className="whitespace-nowrap text-xs font-semibold text-zinc-400">
-            {annoNascita(giocatore)}
-          </span>
-        )}
-      </span>
-    </div>,
-    document.body
-  );
-}
 
 /**
  * Selettore giocatore con foto + nome e cognome, usato al posto di un
@@ -389,253 +284,6 @@ function GiocatoreTooltip({
  * sovrapponendosi in un groviglio illeggibile. Con lo stato in comune,
  * aprirne uno chiude sempre automaticamente quello aperto in precedenza.
  */
-function GiocatoreSelect({
-  id,
-  giocatori,
-  value,
-  onChange,
-  openId,
-  onOpenChange,
-  placeholder = "Seleziona giocatore",
-  compact = false,
-  openDirection = "down",
-  visualTrigger = false,
-}: {
-  id: string;
-  giocatori: Giocatore[];
-  value: string;
-  onChange: (giocatoreId: string) => void;
-  openId: string | null;
-  onOpenChange: (id: string | null) => void;
-  placeholder?: string;
-  compact?: boolean;
-  /** Rende invisibile il bottone nativo: il selettore copre la card
-   * grafica e si apre cliccando ritratto, numero o ruolo. */
-  visualTrigger?: boolean;
-  /** "up" per le card vicine al bordo basso del campo (es. ali/estremo),
-   * così l'elenco si apre sopra il bottone invece di finire tagliato dal
-   * bordo del campo/della pagina. */
-  openDirection?: "up" | "down";
-}) {
-  const open = openId === id;
-
-  const selezionato = giocatori.find((g) => g.id === value) ?? null;
-
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-
-  // Chiude il menu quando si clicca al di fuori: un listener sul document
-  // invece del solito overlay "fixed inset-0", perché le card sul campo
-  // vivono dentro contenitori con `transform` (-translate-x-1/2), che
-  // creano un containing block diverso dal viewport per gli elementi
-  // "fixed" — un overlay del genere finirebbe per coprire solo l'area
-  // della card che lo contiene, non l'intero schermo, e i click sulle
-  // altre card o fuori dal campo non lo richiuderebbero.
-  useEffect(() => {
-    if (!open) return;
-
-    function chiudiSeFuori(event: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        onOpenChange(null);
-      }
-    }
-
-    document.addEventListener("mousedown", chiudiSeFuori);
-    return () => document.removeEventListener("mousedown", chiudiSeFuori);
-  }, [open, onOpenChange]);
-
-  const [tooltip, setTooltip] = useState<{
-    giocatore: Giocatore;
-    x: number;
-    y: number;
-  } | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (hoverTimerRef.current) {
-        clearTimeout(hoverTimerRef.current);
-      }
-    };
-  }, []);
-
-  function annullaTimerTooltip() {
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = null;
-    }
-  }
-
-  function programmaTooltip(
-    giocatore: Giocatore,
-    target: HTMLElement
-  ) {
-    annullaTimerTooltip();
-
-    hoverTimerRef.current = setTimeout(() => {
-      const rect = target.getBoundingClientRect();
-
-      setTooltip({
-        giocatore,
-        x: rect.left,
-        y: rect.bottom + 6,
-      });
-    }, 1000);
-  }
-
-  function nascondiTooltip() {
-    annullaTimerTooltip();
-    setTooltip(null);
-  }
-
-  return (
-    <div
-      ref={containerRef}
-      className={
-        visualTrigger
-          ? "absolute inset-0 z-10 min-w-0"
-          : "relative min-w-0"
-      }
-    >
-      <button
-        type="button"
-        aria-label={
-          visualTrigger
-            ? `Seleziona giocatore per ${placeholder}`
-            : undefined
-        }
-        onClick={() => onOpenChange(open ? null : id)}
-        onMouseEnter={(event) =>
-          selezionato &&
-          programmaTooltip(selezionato, event.currentTarget)
-        }
-        onMouseLeave={nascondiTooltip}
-        className={`${
-          visualTrigger
-            ? "h-full w-full cursor-pointer rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-            : "flex w-full min-w-0 items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-left text-white outline-none transition hover:border-zinc-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-zinc-800"
-        } ${
-          compact
-            ? "px-1.5 py-1.5 text-xs"
-            : "px-2 py-2 text-xs sm:px-3 sm:py-2.5 sm:text-sm"
-        }`}
-      >
-        {!visualTrigger && (selezionato ? (
-          <>
-            <span className="min-w-0 flex-1 truncate font-semibold">
-              {nomeGiocatore(selezionato)}
-            </span>
-
-            {/*
-              L'anno resta fuori dal truncate del nome: su una card del
-              campo lo spazio e' pochissimo e a tagliarsi deve essere il
-              cognome, non l'informazione che serve al controllo 2008.
-            */}
-            {annoNascita(selezionato) && (
-              <span
-                className={`shrink-0 font-bold ${
-                  annoNascita(selezionato) === ANNO_SOGLIA
-                    ? "text-amber-400"
-                    : "text-zinc-500"
-                } ${compact ? "text-xs" : "text-xs sm:text-xs"}`}
-              >
-                {annoNascita(selezionato)}
-              </span>
-            )}
-          </>
-        ) : (
-          <span className="min-w-0 flex-1 truncate text-zinc-500">
-            {placeholder}
-          </span>
-        ))}
-
-        {!visualTrigger && (
-          <ChevronDown
-            size={compact ? 12 : 14}
-            className={`shrink-0 text-zinc-500 transition-transform ${
-              open ? "rotate-180" : ""
-            }`}
-          />
-        )}
-      </button>
-
-      {open && (
-        <>
-          <div
-            className={`absolute left-0 z-50 max-h-64 w-max min-w-full max-w-[240px] overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 p-1.5 shadow-2xl ${
-              openDirection === "up" ? "bottom-full mb-1" : "mt-1"
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => {
-                onChange("");
-                onOpenChange(null);
-                nascondiTooltip();
-              }}
-              className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold text-zinc-500 transition hover:bg-white/5"
-            >
-              {placeholder}
-            </button>
-
-            {giocatori.map((giocatore) => (
-              <button
-                key={giocatore.id}
-                type="button"
-                onClick={() => {
-                  onChange(giocatore.id);
-                  onOpenChange(null);
-                  nascondiTooltip();
-                }}
-                onMouseEnter={(event) =>
-                  programmaTooltip(giocatore, event.currentTarget)
-                }
-                onMouseLeave={nascondiTooltip}
-                className={`flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold transition hover:bg-white/5 ${
-                  giocatore.id === value
-                    ? "text-white"
-                    : "text-zinc-300"
-                }`}
-              >
-                <span className="min-w-0 flex-1 truncate">
-                  {nomeGiocatore(giocatore)}
-                </span>
-
-                {annoNascita(giocatore) && (
-                  <span
-                    className={`shrink-0 text-xs font-bold ${
-                      annoNascita(giocatore) === ANNO_SOGLIA
-                        ? "text-amber-400"
-                        : "text-zinc-500"
-                    }`}
-                  >
-                    {annoNascita(giocatore)}
-                  </span>
-                )}
-              </button>
-            ))}
-
-            {giocatori.length === 0 && (
-              <p className="px-2 py-3 text-center text-xs text-zinc-600">
-                Nessun giocatore disponibile
-              </p>
-            )}
-          </div>
-        </>
-      )}
-
-      {tooltip && (
-        <GiocatoreTooltip
-          giocatore={tooltip.giocatore}
-          x={tooltip.x}
-          y={tooltip.y}
-        />
-      )}
-    </div>
-  );
-}
 
 function normalizeRel<T>(rel: T | T[] | null): T | null {
   if (Array.isArray(rel)) {
@@ -736,6 +384,7 @@ export default function PartitaEditorClient({
   coloreClub,
   isAdmin,
   canViewConvocazioni,
+  statoGiocatori = {},
 }: Props) {
   const router = useRouter();
   const { showToast } = useToast();
@@ -771,9 +420,6 @@ export default function PartitaEditorClient({
   // Un solo id alla volta: garantisce che aprire un GiocatoreSelect
   // chiuda automaticamente quello eventualmente già aperto altrove
   // nella pagina (es. sul campo, dove le 15 card sono molto vicine).
-  const [openGiocatoreSelectId, setOpenGiocatoreSelectId] = useState<
-    string | null
-  >(null);
 
   function handleEliminaPartita() {
     const conferma = window.confirm(
@@ -1057,35 +703,7 @@ export default function PartitaEditorClient({
     });
   }
 
-  function aggiungiInPanchina(
-    giocatoreId: string
-  ) {
-    if (!giocatoreId) return;
 
-    const convocazioneEsistente =
-      convocazioniState.find(
-        (item) =>
-          item.giocatore_id === giocatoreId
-      );
-
-    aggiornaConvocazione(
-      giocatoreId,
-      {
-        convocato: true,
-        titolare: false,
-        posizione: "panchina",
-        numero_maglia:
-          convocazioneEsistente?.numero_maglia ??
-          null,
-        ordine:
-          convocazioneEsistente?.ordine ??
-          null,
-        ruolo_panchina:
-          convocazioneEsistente?.ruolo_panchina ??
-          null,
-      }
-    );
-  }
   function normalizzaRuolo(value: string | null | undefined) {
   const normalizzato = value
     ?.toLowerCase()
@@ -1101,117 +719,7 @@ export default function PartitaEditorClient({
   return normalizzato;
 }
 
-const ruoliCompatibili: Record<PosizioneRugby, string[]> = {
-  // 1
-  pilone_sx: [
-    "pilone_sx",
-  ],
 
-  // 2
-  tallonatore: [
-    "tallonatore",
-  ],
-
-  // 3
-  pilone_dx: [
-    "pilone_dx",
-  ],
-
-  // 4 e 5
-  seconda_linea_sx: [
-    "seconda_linea",
-  ],
-
-  seconda_linea_dx: [
-    "seconda_linea",
-  ],
-
-  // 6
-  terza_linea_sx: [
-    "flanker_blind_side",
-    "flanker_open_side",
-  ],
-
-  // 7
-  terza_linea_dx: [
-    "flanker_open_side",
-    "flanker_blind_side",
-  ],
-
-  // 8
-  numero_8: [
-    "numero_8",
-    "flanker_blind_side",
-    "flanker_open_side",
-  ],
-
-  // 9
-  mediano_mischia: [
-    "mediano_mischia",
-  ],
-
-  // 10
-  mediano_apertura: [
-    "mediano_apertura",
-  ],
-
-  // 11
-  ala_sx: [
-    "ala",
-  ],
-
-  // 12
-  primo_centro: [
-    "primo_centro",
-  ],
-
-  // 13
-  secondo_centro: [
-    "secondo_centro",
-    "primo_centro",
-  ],
-
-  // 14
-  ala_dx: [
-    "ala",
-  ],
-
-  // 15
-  estremo: [
-    "estremo",
-  ],
-
-  panchina: [],
-};
-
-function giocatoriPerPosizione(
-  giocatori: Giocatore[],
-  posizione: PosizioneRugby
-) {
-  const compatibili =
-    ruoliCompatibili[posizione] ?? [];
-
-  return giocatori.filter((giocatore) => {
-    const ruolo1 = normalizzaRuolo(
-      giocatore.ruolo_1
-    );
-
-    const ruolo2 = normalizzaRuolo(
-      giocatore.ruolo_2
-    );
-
-    // Un giocatore senza ruolo impostato non va nascosto: non potendo
-    // sapere se è compatibile, lo mostriamo in ogni posizione.
-    if (!ruolo1 && !ruolo2) {
-      return true;
-    }
-
-    return (
-      compatibili.includes(ruolo1 ?? "") ||
-      compatibili.includes(ruolo2 ?? "")
-    );
-  });
-}
   function rimuoviDallaPanchina(
     giocatoreId: string
   ) {
@@ -1328,6 +836,35 @@ function giocatoriPerPosizione(
             ? error.message
             : "Errore durante il salvataggio."
         );
+      }
+    });
+  }
+
+  /**
+   * Pubblica: salva le convocazioni e apre l'anteprima da cui inviare la
+   * comunicazione alla squadra. Se i controlli segnalano problemi chiede
+   * conferma prima di procedere.
+   */
+  function pubblicaConvocazione() {
+    const titolariVuoti = titolari.filter((slot) => !slot.giocatore).length;
+    const avvisi: string[] = [];
+    if (titolariVuoti > 0) avvisi.push(`${titolariVuoti} titolari mancanti`);
+    if (troppiAnnoSoglia) avvisi.push(messaggioAnnoSoglia);
+    if (
+      avvisi.length > 0 &&
+      !window.confirm(`Attenzione: ${avvisi.join(", ")}. Pubblicare comunque?`)
+    ) {
+      return;
+    }
+
+    setMessage(null);
+    startTransition(async () => {
+      try {
+        await salvaConvocazioniPartita(partita.id, convocazioniState);
+        setMessage("Convocazioni salvate. Controlla l'anteprima e invia la comunicazione.");
+        setShowAnteprima(true);
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : "Errore durante il salvataggio.");
       }
     });
   }
@@ -2242,1217 +1779,69 @@ function giocatoriPerPosizione(
           TAB CONVOCAZIONI
       ====================================================== */}
       {canViewConvocazioni && tab === "convocazioni" && (
-        <div className="space-y-4 sm:space-y-6">
-          <div
-            className="
-              rounded-2xl
-              border border-zinc-800
-              bg-zinc-950
-              p-4
-              sm:rounded-3xl
-              sm:p-5
-            "
-            style={{
-              boxShadow: `0 0 32px color-mix(in srgb, var(--club) 7%, transparent)`,
+        <div id="convocazioni" className="scroll-mt-6">
+          <FormazioneRugby
+            titolari={titolari.map((slot) => ({
+              posizione: slot.posizione,
+              label: slot.label,
+              numero: slot.numero,
+              giocatore: slot.giocatore ?? null,
+              capitano: slot.convocazione?.capitano,
+              vicecapitano: slot.convocazione?.vicecapitano,
+            }))}
+            panchina={panchinaOrdinata.map((giocatore) => ({
+              giocatore,
+              numero:
+                convocazioniState.find((item) => item.giocatore_id === giocatore.id)
+                  ?.numero_maglia ?? null,
+            }))}
+            disponibili={giocatoriDisponibiliPanchina}
+            statoGiocatori={statoGiocatori}
+            ruoliDi={(id) => {
+              const g = giocatoriMap.get(id);
+              return [normalizzaRuolo(g?.ruolo_1), normalizzaRuolo(g?.ruolo_2)].filter(
+                (r): r is string => !!r
+              );
             }}
-          >
-            {/* HEADER CONVOCAZIONI */}
-            <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <h2 className="text-lg font-black text-white sm:text-xl">
-                  Formazione titolare
-                </h2>
-
-                <p className="mt-1 text-sm leading-6 text-zinc-400">
-                  Desktop: panchina a sinistra e
-                  campo rugby. Mobile: elenco
-                  ordinato da 1 a 15.
-                </p>
-
-                {/* AVVISO LIMITE GIOCATORI 2008 */}
-                {troppiAnnoSoglia && (
-                  <p
-                    role="alert"
-                    className="
-                      mt-3
-                      inline-flex
-                      items-center
-                      gap-2
-                      rounded-xl
-                      border border-red-900/70
-                      bg-red-950/40
-                      px-3
-                      py-2
-                      text-sm
-                      font-bold
-                      text-red-300
-                    "
-                  >
-                    <AlertTriangle className="h-4 w-4 shrink-0 text-red-500" />
-                    {messaggioAnnoSoglia}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAnteprima(true)}
-                  className="
-                    inline-flex
-                    w-full
-                    shrink-0
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-xl
-                    border border-zinc-800
-                    px-5
-                    py-3
-                    text-sm
-                    font-bold
-                    text-zinc-200
-                    transition
-                    hover:bg-white/5
-                    sm:w-auto
-                  "
-                >
-                  <Eye className="h-4 w-4" />
-                  Anteprima
-                </button>
-
-                <button
-                  type="button"
-                  onClick={apriAnteprimaPdfFormazione}
-                  disabled={numeroConvocati === 0}
-                  title="Anteprima del PDF della formazione, con download"
-                  className="
-                    inline-flex
-                    w-full
-                    shrink-0
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-xl
-                    border border-zinc-800
-                    px-5
-                    py-3
-                    text-sm
-                    font-bold
-                    text-zinc-200
-                    transition
-                    hover:bg-white/5
-                    disabled:cursor-not-allowed
-                    disabled:opacity-40
-                    sm:w-auto
-                  "
-                >
-                  <FileText className="h-4 w-4" />
-                  PDF formazione
-                </button>
-
-                {isAdmin && (
-                <button
-                  type="button"
-                  onClick={pulisciFormazione}
-                  disabled={isPending || numeroConvocati === 0}
-                  title="Toglie tutti i giocatori da titolari e panchina"
-                  className="
-                    inline-flex
-                    w-full
-                    shrink-0
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-xl
-                    border border-red-900/70
-                    bg-red-950/30
-                    px-5
-                    py-3
-                    text-sm
-                    font-bold
-                    text-red-300
-                    transition
-                    hover:bg-red-950/60
-                    disabled:cursor-not-allowed
-                    disabled:opacity-40
-                    sm:w-auto
-                  "
-                >
-                  <Eraser className="h-4 w-4" />
-                  Pulisci formazione
-                </button>
-                )}
-
-                {isAdmin && (
-                <button
-                  type="button"
-                  onClick={salvaConvocazioni}
-                  disabled={isPending}
-                  className="
-                    inline-flex
-                    w-full
-                    shrink-0
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-xl
-                    px-5
-                    py-3
-                    text-sm
-                    font-bold
-                    text-zinc-950
-                    disabled:opacity-60
-                    sm:w-auto
-                  "
-                  style={{
-                    backgroundColor: "var(--club)",
-                  }}
-                >
-                  <Save className="h-4 w-4" />
-
-                  {isPending
-                    ? "Salvataggio..."
-                    : "Salva convocazioni"}
-                </button>
-                )}
-              </div>
-            </div>
-
-            {/* Solo l'admin può modificare le convocazioni: il fieldset
-                disabilita nativamente tutti gli input/select/button al
-                suo interno (GiocatoreSelect, numero maglia, ruolo
-                panchina, capitano/vicecapitano, aggiungi/rimuovi
-                giocatore, ecc.), a qualunque profondità nel DOM.
-                display:contents evita che il fieldset alteri il layout
-                (grid/space-y) dei figli diretti. */}
-            <fieldset disabled={!isAdmin} className="contents">
-
-            {/* =================================================
-                MOBILE/TABLET: TITOLARI 1-15
-                (elenco impilato: usato finché lo spazio
-                orizzontale non basta a mostrare il campo
-                senza sovrapporre le card dei giocatori)
-            ================================================== */}
-            <div className="space-y-3 xl:hidden">
-              {titolari.map((slot) => (
-                <div
-                  key={slot.posizione}
-                  className="
-                    rounded-2xl
-                    border border-zinc-800
-                    bg-zinc-900
-                    p-3
-                  "
-                >
-                  <div className="mb-3 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p
-                        className="text-lg font-black"
-                        style={{
-                          color: "var(--club-ink)",
-                        }}
-                      >
-                        #{slot.numero}
-                      </p>
-
-                      <p className="truncate text-xs font-bold uppercase text-zinc-400">
-                        {slot.label}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      disabled={!slot.giocatore}
-                      onClick={() =>
-                        slot.convocazione &&
-                        ciclaCapitano(
-                          slot.convocazione
-                            .giocatore_id
-                        )
-                      }
-                      title={
-                        slot.convocazione?.capitano
-                          ? "Capitano (clicca per Vicecapitano)"
-                          : slot.convocazione
-                              ?.vicecapitano
-                          ? "Vicecapitano (clicca per rimuovere)"
-                          : "Imposta capitano"
-                      }
-                      className="
-                        relative
-                        flex
-                        h-11
-                        w-11
-                        shrink-0
-                        items-center
-                        justify-center
-                        rounded-xl
-                        disabled:cursor-not-allowed
-                        disabled:opacity-40
-                      "
-                    >
-                      <Shirt
-                        className="h-7 w-7"
-                        style={{
-                          color: slot.convocazione
-                            ?.capitano
-                            ? "#facc15"
-                            : slot.convocazione
-                                ?.vicecapitano
-                            ? "#a1a1aa"
-                            : "#71717a",
-                        }}
-                        fill={
-                          slot.convocazione
-                            ?.capitano ||
-                          slot.convocazione
-                            ?.vicecapitano
-                            ? "currentColor"
-                            : "none"
-                        }
-                      />
-
-                      {(slot.convocazione
-                        ?.capitano ||
-                        slot.convocazione
-                          ?.vicecapitano) && (
-                        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-black text-zinc-950">
-                          {slot.convocazione
-                            ?.capitano
-                            ? "C"
-                            : "VC"}
-                        </span>
-                      )}
-                    </button>
-                  </div>
-
-                  <GiocatoreSelect
-                    id={`titolare-mobile-${slot.posizione}`}
-                    openId={openGiocatoreSelectId}
-                    onOpenChange={setOpenGiocatoreSelectId}
-                    giocatori={giocatoriPerPosizione(
-                      giocatori,
-                      slot.posizione
-                    )}
-                    value={
-                      slot.convocazione
-                        ?.giocatore_id ?? ""
-                    }
-                    onChange={(giocatoreId) => {
-                      if (!giocatoreId) {
-                        return;
-                      }
-
-                      assegnaGiocatore(
-                        slot.posizione,
-                        giocatoreId,
-                        slot.numero
-                      );
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* =================================================
-                DESKTOP (xl+):
-                CAMPO SOPRA (largo a piena larghezza) +
-                PANCHINA SOTTO.
-                Sotto xl lo spazio non basta a mostrare il
-                campo senza sovrapporre le card: si usa
-                l'elenco impilato sopra.
-            ================================================== */}
-            <div
-              className="
-                hidden
-                xl:flex
-                xl:flex-col
-                xl:gap-5
-                2xl:gap-6
-              "
-            >
-              {/* ===============================================
-                  PANCHINA DESKTOP (ordinata dopo il campo)
-              ================================================ */}
-              <aside className="order-2 min-w-0">
-                <div
-                  className="
-                    rounded-3xl
-                    border border-zinc-800
-                    bg-zinc-950
-                    p-4
-                  "
-                >
-                  <div className="mb-4">
-                    <div className="flex items-center gap-2">
-                      <Users
-                        className="h-5 w-5"
-                        style={{
-                          color: "var(--club-ink)",
-                        }}
-                      />
-
-                      <h3 className="text-lg font-black text-white">
-                        Panchina
-                      </h3>
-                    </div>
-
-                    <p className="mt-2 text-sm leading-6 text-zinc-400">
-                      Aggiungi i giocatori
-                      convocati dalla panchina.
-                    </p>
-                  </div>
-
-                  {/* AGGIUNGI */}
-                  <div
-                    className="
-                      rounded-2xl
-                      border
-                      border-dashed
-                      p-3
-                    "
-                    style={{
-                      borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
-                      backgroundColor: "color-mix(in srgb, var(--club) 5%, transparent)",
-                    }}
-                  >
-                    <p
-                      className="
-                        mb-2
-                        text-xs
-                        font-black
-                        uppercase
-                        tracking-widest
-                      "
-                      style={{
-                        color: "var(--club-ink)",
-                      }}
-                    >
-                      Aggiungi giocatore
-                    </p>
-
-                    <GiocatoreSelect
-                      id="panchina-aggiungi-desktop"
-                      openId={openGiocatoreSelectId}
-                      onOpenChange={setOpenGiocatoreSelectId}
-                      giocatori={giocatoriDisponibiliPanchina}
-                      value=""
-                      onChange={(giocatoreId) => {
-                        if (!giocatoreId) {
-                          return;
-                        }
-
-                        aggiungiInPanchina(
-                          giocatoreId
-                        );
-                      }}
-                    />
-                  </div>
-
-                  {/* ELENCO PANCHINA */}
-                  <div
-                    className="
-                      mt-4
-                      max-h-[700px]
-                      space-y-3
-                      overflow-y-auto
-                      pr-1
-                      [-ms-overflow-style:none]
-                      [scrollbar-width:thin]
-                    "
-                  >
-                    {giocatoriPanchina.map(
-                      (giocatore) => {
-                        const convocazione =
-                          convocazioniState.find(
-                            (item) =>
-                              item.giocatore_id ===
-                              giocatore.id
-                          );
-
-                        if (!convocazione) {
-                          return null;
-                        }
-
-                        return (
-                          <div
-                            key={giocatore.id}
-                            className="
-                              rounded-2xl
-                              border border-zinc-800
-                              bg-zinc-900
-                              p-3
-                            "
-                          >
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="min-w-0">
-                                <p className="truncate text-sm font-black text-white">
-                                  {nomeGiocatoreConAnno(
-                                    giocatore
-                                  )}
-                                </p>
-
-                                <p className="mt-1 truncate text-xs text-zinc-500">
-                                  {giocatore.ruolo_1 ||
-                                    giocatore.reparto ||
-                                    "Ruolo non indicato"}
-                                </p>
-                              </div>
-
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  rimuoviDallaPanchina(
-                                    giocatore.id
-                                  )
-                                }
-                                className="
-                                  shrink-0
-                                  rounded-lg
-                                  border border-zinc-700
-                                  px-2
-                                  py-1
-                                  text-xs
-                                  font-bold
-                                  text-zinc-300
-                                  transition
-                                  hover:border-zinc-500
-                                  hover:text-white
-                                "
-                              >
-                                Rimuovi
-                              </button>
-                            </div>
-
-                            <div className="mt-3 grid grid-cols-[0.7fr_1.3fr] gap-2">
-                              <label className="min-w-0">
-                                <span className="mb-1 block text-xs font-bold uppercase text-zinc-500">
-                                  Numero
-                                </span>
-
-                                <input
-                                  type="number"
-                                  min={16}
-                                  max={99}
-                                  inputMode="numeric"
-                                  value={
-                                    convocazione.numero_maglia ??
-                                    ""
-                                  }
-                                  onChange={(event) =>
-                                    aggiornaConvocazione(
-                                      giocatore.id,
-                                      {
-                                        numero_maglia:
-                                          event.target
-                                            .value
-                                            ? Number(
-                                                event
-                                                  .target
-                                                  .value
-                                              )
-                                            : null,
-                                      }
-                                    )
-                                  }
-                                  className="
-                                    w-full
-                                    min-w-0
-                                    rounded-xl
-                                    border border-zinc-800
-                                    bg-zinc-950
-                                    px-3
-                                    py-2
-                                    text-sm
-                                    font-bold
-                                    text-white
-                                    outline-none
-                                  "
-                                />
-                              </label>
-
-                              <label className="min-w-0">
-                                <span className="mb-1 block text-xs font-bold uppercase text-zinc-500">
-                                  Ruolo
-                                </span>
-
-                                <select
-                                  value={
-                                    convocazione.ruolo_panchina ??
-                                    ""
-                                  }
-                                  onChange={(event) =>
-                                    aggiornaConvocazione(
-                                      giocatore.id,
-                                      {
-                                        ruolo_panchina:
-                                          event.target
-                                            .value ||
-                                          null,
-                                      }
-                                    )
-                                  }
-                                  className="
-                                    w-full
-                                    min-w-0
-                                    rounded-xl
-                                    border border-zinc-800
-                                    bg-zinc-950
-                                    px-3
-                                    py-2
-                                    text-sm
-                                    font-bold
-                                    text-white
-                                    outline-none
-                                  "
-                                >
-                                  <option value="">
-                                    Seleziona ruolo
-                                  </option>
-
-                                  {ruoliDisponibili(
-                                    giocatore
-                                  ).map((ruolo) => (
-                                    <option
-                                      key={ruolo}
-                                      value={ruolo}
-                                    >
-                                      {ruolo}
-                                    </option>
-                                  ))}
-                                </select>
-                              </label>
-                            </div>
-                          </div>
-                        );
-                      }
-                    )}
-
-                    {giocatoriPanchina.length ===
-                      0 && (
-                      <div
-                        className="
-                          rounded-2xl
-                          border
-                          border-dashed
-                          border-zinc-800
-                          px-4
-                          py-8
-                          text-center
-                        "
-                      >
-                        <Users className="mx-auto h-6 w-6 text-zinc-600" />
-
-                        <p className="mt-2 text-sm font-bold text-zinc-500">
-                          Nessun giocatore
-                        </p>
-
-                        <p className="mt-1 text-xs leading-5 text-zinc-600">
-                          Usa il menu sopra per
-                          aggiungere la panchina.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </aside>
-
-              {/* ===============================================
-                  CAMPO DESKTOP (ordinato prima della panchina,
-                  a piena larghezza del contenitore)
-              ================================================ */}
-              <div className="order-1 min-w-0 xl:w-full">
-                <div
-                  className="
-                    @container
-                    relative
-                    h-[800px]
-                    w-full
-                    overflow-hidden
-                    rounded-[2rem]
-                    border border-emerald-300/15
-                    bg-[#031b16]
-                    shadow-[0_34px_90px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)]
-                    2xl:h-[920px]
-                  "
-                >
-                  {/* FONDALE E CAMPO PROSPETTICO */}
-                  <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(16,185,129,0.18),transparent_38%),linear-gradient(180deg,#064236_0%,#032b23_52%,#021813_100%)]" />
-                    <div className="absolute inset-0 opacity-20 [background-image:repeating-linear-gradient(135deg,transparent_0,transparent_28px,rgba(255,255,255,0.045)_29px,transparent_30px)]" />
-
-                    <div
-                      className="absolute inset-x-[3%] inset-y-[3%] overflow-hidden border border-emerald-100/20 bg-[linear-gradient(180deg,rgba(16,100,67,0.62),rgba(4,54,42,0.78))] shadow-[0_28px_60px_rgba(0,0,0,0.45),inset_0_0_70px_rgba(16,185,129,0.12)]"
-                      style={{
-                        clipPath:
-                          "polygon(10% 0, 90% 0, 100% 100%, 0 100%)",
-                      }}
-                    >
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 1000 1000"
-                        preserveAspectRatio="none"
-                        className="absolute inset-0 h-full w-full"
-                      >
-                        <g
-                          fill="none"
-                          stroke="rgba(255,255,255,0.30)"
-                          strokeWidth="1.5"
-                          vectorEffect="non-scaling-stroke"
-                        >
-                          <path d="M100 0 L900 0 L1000 1000 L0 1000 Z" />
-                          <path d="M93 70 H907" strokeWidth="2" />
-                          <path d="M87 130 H913" strokeDasharray="5 5" />
-                          <path d="M73 270 H927" />
-                          <path d="M60 400 H940" strokeDasharray="5 5" />
-                          <path d="M50 500 H950" strokeWidth="2" />
-                          <path d="M40 600 H960" strokeDasharray="5 5" />
-                          <path d="M27 730 H973" />
-                          <path d="M13 870 H987" strokeDasharray="5 5" />
-                          <path d="M7 930 H993" strokeWidth="2" />
-                          {/* Linee dei 5 metri dalle touche */}
-                          <path d="M140 0 L50 1000" strokeDasharray="5 5" />
-                          <path d="M860 0 L950 1000" strokeDasharray="5 5" />
-
-                          {/* Linee dei 15 metri dalle touche */}
-                          <path d="M220 0 L150 1000" strokeDasharray="5 5" />
-                          <path d="M780 0 L850 1000" strokeDasharray="5 5" />
-
-                          {/* Pali a H sulle due linee di meta */}
-                          <path d="M474 0 V48 M526 0 V48 M474 31 H526" strokeWidth="2.5" />
-                          <path d="M468 1000 V952 M532 1000 V952 M468 969 H532" strokeWidth="2.5" />
-                        </g>
-
-                        <g
-                          fill="rgba(255,255,255,0.48)"
-                          fontSize="15"
-                          fontWeight="800"
-                          letterSpacing="2"
-                        >
-                          <text x="760" y="34" textAnchor="middle">
-                            META AVVERSARIA
-                          </text>
-                          <text x="225" y="978" textAnchor="middle">
-                            META NOSTRA
-                          </text>
-                        </g>
-                      </svg>
-                    </div>
-
-                    <div className="absolute inset-x-[12%] bottom-0 h-24 bg-emerald-300/10 blur-3xl" />
-                  </div>
-
-                  {/* GIOCATORI */}
-                  <div className="relative z-10 h-full w-full">
-                    {titolari.map((slot) => (
-                      <div
-                        key={slot.posizione}
-                        className={`
-                          absolute
-                          z-0
-                          w-[108px]
-                          -translate-x-1/2
-                          focus-within:z-50
-                          @xs:w-[114px]
-                          @sm:w-[124px]
-                          @md:w-[134px]
-                          @lg:w-[144px]
-                          @2xl:w-[154px]
-                          @4xl:w-[166px]
-                          ${fieldPosition[slot.numero]}
-                        `}
-                      >
-                        <div
-                          className="
-                            relative
-                            flex
-                            flex-col
-                            items-center
-                          "
-                        >
-                          <GiocatoreSelect
-                            id={`titolare-campo-${slot.posizione}`}
-                            openId={openGiocatoreSelectId}
-                            onOpenChange={setOpenGiocatoreSelectId}
-                            giocatori={giocatoriPerPosizione(
-                              giocatori,
-                              slot.posizione
-                            )}
-                            value={
-                              slot.convocazione?.giocatore_id ?? ""
-                            }
-                            onChange={(giocatoreId) => {
-                              if (!giocatoreId) return;
-
-                              assegnaGiocatore(
-                                slot.posizione,
-                                giocatoreId,
-                                slot.numero
-                              );
-                            }}
-                            placeholder={slot.label}
-                            compact
-                            visualTrigger
-                            openDirection={
-                              slot.numero >= 11 ? "up" : "down"
-                            }
-                          />
-
-                          <div className="relative mb-[-7px] flex h-14 w-14 items-center justify-center @sm:h-16 @sm:w-16 @lg:h-[72px] @lg:w-[72px] @2xl:h-20 @2xl:w-20">
-                            <div
-                              className="absolute inset-[8%] rotate-6 rounded-[28%_28%_42%_42%] opacity-90 shadow-[0_12px_30px_rgba(0,0,0,0.55)]"
-                              style={{ backgroundColor: "var(--club)" }}
-                            />
-
-                            {slot.giocatore ? (
-                              <div className="relative h-full w-full overflow-hidden rounded-[45%_45%_38%_38%] border-2 border-white/20 bg-zinc-900 shadow-[0_14px_24px_rgba(0,0,0,0.55)]">
-                                {slot.giocatore.foto_url ? (
-                                  <Image
-                                    src={urlImmagine(slot.giocatore.foto_url, 400)}
-                                    alt={nomeGiocatore(slot.giocatore)}
-                                    fill
-                                    unoptimized
-                                    sizes="96px"
-                                    className="object-cover object-top"
-                                  />
-                                ) : (
-                                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-b from-zinc-700 to-zinc-950 text-zinc-400">
-                                    <UserRound className="h-1/2 w-1/2" />
-                                  </div>
-                                )}
-                                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent" />
-                              </div>
-                            ) : (
-                              <div className="relative flex h-full w-full items-center justify-center rounded-[45%_45%_38%_38%] border border-dashed border-white/25 bg-black/30 text-white/35 backdrop-blur-sm">
-                                <UserRound className="h-1/2 w-1/2" />
-                              </div>
-                            )}
-
-                            <button
-                              type="button"
-                              disabled={!slot.giocatore}
-                              onClick={() =>
-                                slot.convocazione &&
-                                ciclaCapitano(
-                                  slot.convocazione
-                                    .giocatore_id
-                                )
-                              }
-                              title={
-                                slot.convocazione
-                                  ?.capitano
-                                  ? "Capitano (clicca per Vicecapitano)"
-                                  : slot.convocazione
-                                      ?.vicecapitano
-                                  ? "Vicecapitano (clicca per rimuovere)"
-                                  : "Imposta capitano"
-                              }
-                              className="
-                                absolute
-                                -right-1
-                                top-0
-                                z-20
-                                flex
-                                h-7
-                                w-7
-                                items-center
-                                justify-center
-                                rounded-full
-                                border border-white/15
-                                bg-zinc-950/90
-                                shadow-lg
-                                disabled:cursor-not-allowed
-                                disabled:opacity-40
-                              "
-                            >
-                              <Shirt
-                                className="h-4 w-4 @sm:h-5 @sm:w-5 @lg:h-6 @lg:w-6"
-                                style={{
-                                  color: slot
-                                    .convocazione
-                                    ?.capitano
-                                    ? "#facc15"
-                                    : slot
-                                        .convocazione
-                                        ?.vicecapitano
-                                    ? "#a1a1aa"
-                                    : "#71717a",
-                                }}
-                                fill={
-                                  slot.convocazione
-                                    ?.capitano ||
-                                  slot.convocazione
-                                    ?.vicecapitano
-                                    ? "currentColor"
-                                    : "none"
-                                }
-                              />
-
-                              {(slot.convocazione
-                                ?.capitano ||
-                                slot.convocazione
-                                  ?.vicecapitano) && (
-                                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-black text-zinc-950 @lg:text-xs">
-                                  {slot.convocazione
-                                    ?.capitano
-                                    ? "C"
-                                    : "VC"}
-                                </span>
-                              )}
-                            </button>
-                          </div>
-
-                          <div className="relative z-10 mb-1 w-full rounded-lg border border-white/10 bg-zinc-950/90 px-2 py-1 text-center shadow-[0_10px_24px_rgba(0,0,0,0.5)] backdrop-blur-md">
-                            <p className="truncate text-xs font-black uppercase leading-tight text-white @sm:text-xs @lg:text-xs">
-                              <span style={{ color: "var(--club-ink)" }}>
-                                {slot.numero}
-                              </span>{" "}
-                              {slot.giocatore
-                                ? slot.giocatore.cognome ||
-                                  slot.giocatore.nome
-                                : slot.label}
-                            </p>
-                            {slot.giocatore && (
-                              <>
-                                <p className="mt-0.5 hidden truncate text-xs font-bold uppercase tracking-wide text-white/45 @md:block">
-                                  {slot.label}
-                                </p>
-                                {annoNascita(slot.giocatore) && (
-                                  <p className="mt-0.5 text-xs font-black leading-none text-white/65">
-                                    {annoNascita(slot.giocatore)}
-                                  </p>
-                                )}
-                              </>
-                            )}
-                          </div>
-
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* =================================================
-                MOBILE/TABLET: PANCHINA
-            ================================================== */}
-            <div className="mt-4 xl:hidden">
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
-                <div className="mb-4">
-                  <div className="flex items-center gap-2">
-                    <Users
-                      className="h-5 w-5"
-                      style={{
-                        color: "var(--club-ink)",
-                      }}
-                    />
-
-                    <h2 className="text-lg font-black text-white">
-                      Panchina
-                    </h2>
-                  </div>
-
-                  <p className="mt-1 text-sm leading-6 text-zinc-400">
-                    Aggiungi solo i giocatori che
-                    vuoi convocare in panchina.
-                  </p>
-                </div>
-
-                {/* AGGIUNGI MOBILE */}
-                <div
-                  className="
-                    rounded-2xl
-                    border
-                    border-dashed
-                    p-3
-                  "
-                  style={{
-                    borderColor: "color-mix(in srgb, var(--club) 33%, transparent)",
-                    backgroundColor: "color-mix(in srgb, var(--club) 5%, transparent)",
-                  }}
-                >
-                  <p
-                    className="
-                      mb-2
-                      text-xs
-                      font-black
-                      uppercase
-                      tracking-widest
-                    "
-                    style={{
-                      color: "var(--club-ink)",
-                    }}
-                  >
-                    Aggiungi giocatore
-                  </p>
-
-                  <GiocatoreSelect
-                    id="panchina-aggiungi-mobile"
-                    openId={openGiocatoreSelectId}
-                    onOpenChange={setOpenGiocatoreSelectId}
-                    giocatori={giocatoriDisponibiliPanchina}
-                    value=""
-                    onChange={(giocatoreId) => {
-                      if (!giocatoreId) {
-                        return;
-                      }
-
-                      aggiungiInPanchina(
-                        giocatoreId
-                      );
-                    }}
-                    placeholder="Seleziona giocatore da aggiungere"
-                  />
-                </div>
-
-                {/* LISTA MOBILE */}
-                <div className="mt-4 space-y-3">
-                  {giocatoriPanchina.map(
-                    (giocatore) => {
-                      const convocazione =
-                        convocazioniState.find(
-                          (item) =>
-                            item.giocatore_id ===
-                            giocatore.id
-                        );
-
-                      if (!convocazione) {
-                        return null;
-                      }
-
-                      return (
-                        <div
-                          key={giocatore.id}
-                          className="
-                            rounded-2xl
-                            border border-zinc-800
-                            bg-zinc-900
-                            p-4
-                          "
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="truncate font-black text-white">
-                                {nomeGiocatoreConAnno(
-                                  giocatore
-                                )}
-                              </p>
-
-                              <p className="mt-1 truncate text-xs text-zinc-400">
-                                {giocatore.ruolo_1 ||
-                                  giocatore.reparto ||
-                                  "Ruolo non indicato"}
-                              </p>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={() =>
-                                rimuoviDallaPanchina(
-                                  giocatore.id
-                                )
-                              }
-                              className="
-                                flex
-                                h-9
-                                shrink-0
-                                items-center
-                                justify-center
-                                rounded-lg
-                                border border-zinc-700
-                                px-3
-                                text-xs
-                                font-bold
-                                text-zinc-300
-                              "
-                            >
-                              Rimuovi
-                            </button>
-                          </div>
-
-                          <div className="mt-4 grid grid-cols-[0.7fr_1.3fr] gap-2">
-                            <label className="min-w-0">
-                              <span className="mb-1 block text-xs text-zinc-400">
-                                Numero
-                              </span>
-
-                              <input
-                                type="number"
-                                min={16}
-                                max={99}
-                                inputMode="numeric"
-                                value={
-                                  convocazione.numero_maglia ??
-                                  ""
-                                }
-                                onChange={(event) =>
-                                  aggiornaConvocazione(
-                                    giocatore.id,
-                                    {
-                                      numero_maglia:
-                                        event
-                                          .target
-                                          .value
-                                          ? Number(
-                                              event
-                                                .target
-                                                .value
-                                            )
-                                          : null,
-                                    }
-                                  )
-                                }
-                                className="
-                                  w-full
-                                  rounded-xl
-                                  border border-zinc-800
-                                  bg-zinc-950
-                                  px-3
-                                  py-2
-                                  text-white
-                                  outline-none
-                                "
-                              />
-                            </label>
-
-                            <label className="min-w-0">
-                              <span className="mb-1 block text-xs text-zinc-400">
-                                Ruolo
-                              </span>
-
-                              <select
-                                value={
-                                  convocazione.ruolo_panchina ??
-                                  ""
-                                }
-                                onChange={(event) =>
-                                  aggiornaConvocazione(
-                                    giocatore.id,
-                                    {
-                                      ruolo_panchina:
-                                        event
-                                          .target
-                                          .value ||
-                                        null,
-                                    }
-                                  )
-                                }
-                                className="
-                                  w-full
-                                  rounded-xl
-                                  border border-zinc-800
-                                  bg-zinc-950
-                                  px-3
-                                  py-2
-                                  text-white
-                                  outline-none
-                                "
-                              >
-                                <option value="">
-                                  Seleziona ruolo
-                                </option>
-
-                                {ruoliDisponibili(
-                                  giocatore
-                                ).map((ruolo) => (
-                                  <option
-                                    key={ruolo}
-                                    value={ruolo}
-                                  >
-                                    {ruolo}
-                                  </option>
-                                ))}
-                              </select>
-                            </label>
-                          </div>
-                        </div>
-                      );
-                    }
-                  )}
-
-                  {giocatoriPanchina.length ===
-                    0 && (
-                    <div className="rounded-2xl border border-dashed border-zinc-800 px-4 py-8 text-center">
-                      <Users className="mx-auto h-6 w-6 text-zinc-600" />
-
-                      <p className="mt-2 text-sm font-bold text-zinc-500">
-                        Nessun giocatore in
-                        panchina
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                {/* PULISCI MOBILE */}
-                {isAdmin && (
-                <button
-                  type="button"
-                  onClick={pulisciFormazione}
-                  disabled={isPending || numeroConvocati === 0}
-                  className="
-                    mt-5
-                    inline-flex
-                    w-full
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-xl
-                    border border-red-900/70
-                    bg-red-950/30
-                    px-5
-                    py-3
-                    text-sm
-                    font-bold
-                    text-red-300
-                    transition
-                    hover:bg-red-950/60
-                    disabled:cursor-not-allowed
-                    disabled:opacity-40
-                  "
-                >
-                  <Eraser className="h-4 w-4" />
-                  Pulisci formazione
-                </button>
-                )}
-
-                {/* SALVA MOBILE */}
-                {isAdmin && (
-                <button
-                  type="button"
-                  onClick={salvaConvocazioni}
-                  disabled={isPending}
-                  className="
-                    mt-3
-                    inline-flex
-                    w-full
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-xl
-                    px-5
-                    py-3
-                    text-sm
-                    font-bold
-                    text-zinc-950
-                    disabled:opacity-60
-                  "
-                  style={{
-                    backgroundColor: "var(--club)",
-                  }}
-                >
-                  <Save className="h-4 w-4" />
-
-                  {isPending
-                    ? "Salvataggio..."
-                    : "Salva convocazioni"}
-                </button>
-                )}
-              </div>
-            </div>
-            </fieldset>
-          </div>
+            modificabile={isAdmin}
+            inCorso={isPending}
+            avvisoExtra={troppiAnnoSoglia ? messaggioAnnoSoglia : null}
+            onTitolare={(posizione, giocatoreId, numero) =>
+              assegnaGiocatore(posizione as PosizioneRugby, giocatoreId, numero)
+            }
+            onScambia={(a, b) => {
+              const idA = convocazioniState.find((c) => c.posizione === a.posizione)?.giocatore_id;
+              const idB = convocazioniState.find((c) => c.posizione === b.posizione)?.giocatore_id;
+              if (!idA || !idB) return;
+              setConvocazioniState((prev) =>
+                prev.map((item) => {
+                  if (item.giocatore_id === idA) {
+                    return { ...item, posizione: b.posizione as PosizioneRugby, numero_maglia: b.numero, ordine: b.numero };
+                  }
+                  if (item.giocatore_id === idB) {
+                    return { ...item, posizione: a.posizione as PosizioneRugby, numero_maglia: a.numero, ordine: a.numero };
+                  }
+                  return item;
+                })
+              );
+            }}
+            onPanchina={(giocatoreId, numero) =>
+              aggiornaConvocazione(giocatoreId, {
+                convocato: true,
+                titolare: false,
+                posizione: "panchina",
+                numero_maglia: numero,
+                ordine: numero,
+              })
+            }
+            onFuori={rimuoviDallaPanchina}
+            onCapitano={ciclaCapitano}
+            onSalvaBozza={salvaConvocazioni}
+            onPubblica={pubblicaConvocazione}
+            onPulisci={pulisciFormazione}
+            onAnteprima={() => setShowAnteprima(true)}
+            onPdf={() => void apriAnteprimaPdfFormazione()}
+          />
         </div>
       )}
 
