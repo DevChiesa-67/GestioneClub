@@ -1,5 +1,12 @@
 "use client";
 
+import {
+  CATEGORIE,
+  RUOLI,
+  normalizzaCategoria,
+  normalizzaRuolo,
+  repartoGiocatore,
+} from "@/lib/giocatori/ruoli";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Camera, Upload, X } from "lucide-react";
@@ -17,21 +24,8 @@ type Squadra = {
 
 const tabs = ["Anagrafica", "Sportivi", "Contatti", "Documenti", "Note"];
 
-const ruoliCampo = [
-  "Pilone sx",
-  "Tallonatore",
-  "Pilone dx",
-  "Seconda Linea",
-  "Flanker Blind side",
-  "Flanker Open side",
-  "N° 8",
-  "Mediano Mischia",
-  "Mediano Apertura",
-  "Primo centro",
-  "Secondo centro",
-  "Ala",
-  "Estremo",
-];
+// Valori fissi (nomenclatura rugby): vedi lib/giocatori/ruoli.ts
+const ruoliCampo = RUOLI.map((r) => r.valore);
 
 export default function ModificaGiocatorePage() {
   const router = useRouter();
@@ -171,13 +165,15 @@ export default function ModificaGiocatorePage() {
         nome: giocatore.nome ?? "",
         cognome: giocatore.cognome ?? "",
         data_nascita: giocatore.data_nascita ?? "",
-        categoria: giocatore.categoria ?? "",
+        // Valori liberi esistenti ("U18", "N° 8"…) portati ai valori fissi.
+        categoria: normalizzaCategoria(giocatore.categoria) ?? "",
         email: giocatore.email ?? "",
         telefono: giocatore.telefono ?? "",
         squadra_id: giocatore.squadra_id ?? "",
-        ruolo_1: giocatore.ruolo_1 ?? "",
-        ruolo_2: giocatore.ruolo_2 ?? "",
-        reparto: giocatore.reparto ?? "",
+        ruolo_1: normalizzaRuolo(giocatore.ruolo_1) ?? "",
+        ruolo_2: normalizzaRuolo(giocatore.ruolo_2) ?? "",
+        reparto:
+          repartoGiocatore(giocatore.ruolo_1, giocatore.ruolo_2, giocatore.reparto) ?? "",
         mano_piede_dominante: giocatore.mano_piede_dominante ?? "",
         genitore: giocatore.genitore ?? "",
         telefono_genitore: giocatore.telefono_genitore ?? "",
@@ -512,10 +508,11 @@ export default function ModificaGiocatorePage() {
                     onChange={(v) => updateField("data_nascita", v)}
                   />
 
-                  <Input
+                  <Select
                     label="Categoria"
                     value={form.categoria}
                     onChange={(v) => updateField("categoria", v)}
+                    options={CATEGORIE.map((c) => ({ value: c, label: c }))}
                   />
                 </FormGrid>
 
@@ -580,10 +577,17 @@ export default function ModificaGiocatorePage() {
                   <Select
                     label="Ruolo 1"
                     value={form.ruolo_1}
-                    onChange={(v) => updateField("ruolo_1", v)}
+                    onChange={(v) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        ruolo_1: v,
+                        // Reparto derivato dal ruolo principale.
+                        reparto: repartoGiocatore(v, prev.ruolo_2, null) ?? "",
+                      }))
+                    }
                     options={ruoliCampo.map((ruolo) => ({
                       value: ruolo,
-                      label: ruolo,
+                      label: `${ruolo} (${RUOLI.find((r) => r.valore === ruolo)?.numero})`,
                     }))}
                   />
 
@@ -593,14 +597,15 @@ export default function ModificaGiocatorePage() {
                     onChange={(v) => updateField("ruolo_2", v)}
                     options={ruoliCampo.map((ruolo) => ({
                       value: ruolo,
-                      label: ruolo,
+                      label: `${ruolo} (${RUOLI.find((r) => r.valore === ruolo)?.numero})`,
                     }))}
                   />
 
                   <Input
-                    label="Reparto"
+                    label="Reparto (dal ruolo)"
                     value={form.reparto}
-                    onChange={(v) => updateField("reparto", v)}
+                    onChange={() => {}}
+                    disabled
                   />
 
                   <Select

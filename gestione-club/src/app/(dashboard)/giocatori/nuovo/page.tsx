@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  CATEGORIE,
+  RUOLI,
+  repartoGiocatore,
+} from "@/lib/giocatori/ruoli";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Camera, Upload, X } from "lucide-react";
@@ -16,21 +21,8 @@ type Squadra = {
 
 const tabs = ["Anagrafica", "Sportivi", "Contatti", "Documenti", "Note"];
 
-const ruoliCampo = [
-  "Pilone sx",
-  "Tallonatore",
-  "Pilone dx",
-  "Seconda Linea",
-  "Flanker Blind side",
-  "Flanker Open side",
-  "N° 8",
-  "Mediano Mischia",
-  "Mediano Apertura",
-  "Primo centro",
-  "Secondo centro",
-  "Ala",
-  "Estremo",
-];
+// Valori fissi (nomenclatura rugby): vedi lib/giocatori/ruoli.ts
+const ruoliCampo = RUOLI.map((r) => r.valore);
 
 export default function NuovoGiocatorePage() {
   const router = useRouter();
@@ -381,10 +373,11 @@ export default function NuovoGiocatorePage() {
                     onChange={(v) => updateField("data_nascita", v)}
                   />
 
-                  <Input
+                  <Select
                     label="Categoria"
                     value={form.categoria}
                     onChange={(v) => updateField("categoria", v)}
+                    options={CATEGORIE.map((c) => ({ value: c, label: c }))}
                   />
                 </FormGrid>
               </Section>
@@ -406,10 +399,17 @@ export default function NuovoGiocatorePage() {
                   <Select
                     label="Ruolo 1"
                     value={form.ruolo_1}
-                    onChange={(v) => updateField("ruolo_1", v)}
+                    onChange={(v) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        ruolo_1: v,
+                        // Reparto derivato dal ruolo principale.
+                        reparto: repartoGiocatore(v, prev.ruolo_2, null) ?? "",
+                      }))
+                    }
                     options={ruoliCampo.map((ruolo) => ({
                       value: ruolo,
-                      label: ruolo,
+                      label: `${ruolo} (${RUOLI.find((r) => r.valore === ruolo)?.numero})`,
                     }))}
                   />
 
@@ -419,14 +419,15 @@ export default function NuovoGiocatorePage() {
                     onChange={(v) => updateField("ruolo_2", v)}
                     options={ruoliCampo.map((ruolo) => ({
                       value: ruolo,
-                      label: ruolo,
+                      label: `${ruolo} (${RUOLI.find((r) => r.valore === ruolo)?.numero})`,
                     }))}
                   />
 
                   <Input
-                    label="Reparto"
+                    label="Reparto (dal ruolo)"
                     value={form.reparto}
-                    onChange={(v) => updateField("reparto", v)}
+                    onChange={() => {}}
+                    disabled
                   />
 
                   <Select

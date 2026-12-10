@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase-server";
+import { normalizzaCategoria, normalizzaRuolo, repartoGiocatore } from "@/lib/giocatori/ruoli";
 import { urlImmagine } from "@/lib/immagini";
 import { getCachedAuthUser } from "@/lib/app-context/server";
 import Link from "next/link";
@@ -248,11 +249,11 @@ export default async function GiocatoreDetailPage({
 
               <div className="lg:hidden">
                 <p className="text-lg font-bold text-white">
-                  {giocatore.categoria ?? "Categoria non impostata"}
+                  {normalizzaCategoria(giocatore.categoria) ?? giocatore.categoria ?? "Categoria non impostata"}
                 </p>
 
                 <p className="mt-1 text-sm text-zinc-400">
-                  {giocatore.reparto ?? "Reparto non impostato"}
+                  {repartoGiocatore(giocatore.ruolo_1, giocatore.ruolo_2, giocatore.reparto) ?? "Reparto non impostato"}
                 </p>
               </div>
 
@@ -297,13 +298,13 @@ export default async function GiocatoreDetailPage({
             </div>
 
             <p className="mt-4 hidden text-lg text-zinc-400 lg:block">
-              {giocatore.categoria ?? "Categoria non impostata"} ·{" "}
-              {giocatore.reparto ?? "Reparto non impostato"}
+              {normalizzaCategoria(giocatore.categoria) ?? giocatore.categoria ?? "Categoria non impostata"} ·{" "}
+              {repartoGiocatore(giocatore.ruolo_1, giocatore.ruolo_2, giocatore.reparto) ?? "Reparto non impostato"}
             </p>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
-              <InfoCard title="Ruolo 1°" value={giocatore.ruolo_1} />
-              <InfoCard title="Ruolo 2°" value={giocatore.ruolo_2} />
+              <InfoCard title="Ruolo 1°" value={normalizzaRuolo(giocatore.ruolo_1) ?? giocatore.ruolo_1} />
+              <InfoCard title="Ruolo 2°" value={normalizzaRuolo(giocatore.ruolo_2) ?? giocatore.ruolo_2} />
               <InfoCard
                 title="Data nascita"
                 value={formatDataIT(giocatore.data_nascita)}
